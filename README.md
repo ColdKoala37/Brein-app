@@ -1,8 +1,17 @@
 # Brein
 
-Een persoonlijke mindmap op zwart: je brein in het midden, met takken voor projecten, ideeën en gedachten die als een cirkel uitdijen. De app is één webpagina zonder server. Je eigen gegevens staan apart, in een privé-bestand `brein.json` op GitHub.
+Een persoonlijke app op zwart voor je projecten, ideeën en gedachten. Per project zie je waar je staat en wat de volgende stap is. De app is één webpagina zonder server. Je eigen gegevens staan apart, in een privé-bestand `brein.json` op GitHub.
 
 Zonder sleutel toont de app een voorbeeldbrein (`voorbeeld.json`).
+
+## Indeling
+
+- **Projecten** is het startscherm: per project een kaart met waar je staat, de volgende stap en het aantal notities. Filter op Loopt, Stil, Klaar of Alles. Kies Bord om alles in kolommen te zien: Idee, Loopt, Stil en Klaar.
+- **Ideeën** toont kaartjes in twee kolommen. Vastgezette ideeën staan bovenaan.
+- **Stroom** toont gedachten, notities en nieuwe items op datum, met de nieuwste eerst.
+- **Kaart** is de mindmap, met je brein in het midden.
+
+Tik op een kaart voor alle details en notities. Op een telefoon staan de tabbladen onderin. Op een scherm van minstens 900 pixels breed, zoals een pc of een liggende iPad, toont de app drie kolommen: menu, lijst en details.
 
 ## Gebruiken
 
@@ -10,7 +19,7 @@ Zonder sleutel toont de app een voorbeeldbrein (`voorbeeld.json`).
 2. Zet hem op je beginscherm. Op iPhone en iPad: Safari, Deel, Zet op beginscherm. Open de app daarna via het icoon.
 3. Tik op het instellingenicoon en vul je GitHub-gebruiker, opslagplaats, bestand en leessleutel in.
 
-Met één vinger schuif je de kaart, met twee vingers zoom je. Op een computer sleep je met de muis en zoom je met Ctrl en het scrollwiel. Zoeken kan in titels, stand van zaken, volgende stappen en notities.
+Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van zaken, volgende stappen, omschrijvingen en notities. Op de kaart schuif je met één vinger en zoom je met twee. Op een computer sleep je met de muis en zoom je met Ctrl en het scrollwiel.
 
 ## Je eigen brein koppelen
 
@@ -28,7 +37,9 @@ Met één vinger schuif je de kaart, met twee vingers zoom je. Op een computer s
   "titel": "Mijn brein",
   "bijgewerkt": "2026-12-17",
   "takken": [
-    { "id": "projecten", "naam": "Projecten", "kleur": "#FF8A4C" }
+    { "id": "projecten", "naam": "Projecten", "kleur": "#FF8A4C" },
+    { "id": "ideeen", "naam": "Ideeën", "kleur": "#FFD447" },
+    { "id": "gedachten", "naam": "Gedachten", "kleur": "#5EE6F5" }
   ],
   "items": [
     {
@@ -36,18 +47,29 @@ Met één vinger schuif je de kaart, met twee vingers zoom je. Op een computer s
       "tak": "projecten",
       "titel": "Scriptie",
       "status": "loopt",
+      "sinds": "2026-11-02",
       "waar": "De methode staat in concept.",
       "volgende": "Feedback verwerken.",
-      "tekst": "Korte omschrijving, vooral bij ideeën en gedachten.",
       "notities": [{ "datum": "2026-12-15", "tekst": "Twee extra bronnen gevonden." }]
+    },
+    {
+      "id": "widget",
+      "tak": "ideeen",
+      "titel": "Widget met projecten",
+      "vast": true,
+      "sinds": "2026-12-16",
+      "tekst": "Een widget op het beginscherm met de lopende projecten."
     }
   ]
 }
 ```
 
-- `status` is `loopt`, `stil` of `klaar` en mag ontbreken.
-- `waar`, `volgende`, `tekst` en `notities` zijn niet verplicht. Een item met een van die velden klapt open.
-- Zet notities met de oudste eerst. De app toont de nieuwste acht.
+- De tabbladen gebruiken de tak-ids `projecten`, `ideeen` en `gedachten`. Items in een andere tak staan in de Stroom, bij Zoeken en op de Kaart. Met een `status` tellen ze ook als project.
+- `status` is `loopt`, `stil` of `klaar`. Een project zonder status telt als lopend.
+- `sinds` is de datum waarop het item erbij kwam. De Stroom en de volgorde gebruiken die datum, dus vul hem altijd in.
+- `vast: true` zet een idee bovenaan bij Ideeën.
+- `waar`, `volgende`, `tekst` en `notities` zijn niet verplicht.
+- Zet notities met de oudste eerst. De projectpagina toont ze allemaal, de kaart de nieuwste acht.
 
 ## Privacy
 

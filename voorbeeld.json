@@ -13,6 +13,7 @@
       "tak": "projecten",
       "titel": "Scriptie",
       "status": "loopt",
+      "sinds": "2026-11-02",
       "waar": "De methode staat in concept.",
       "volgende": "Feedback verwerken.",
       "notities": [
@@ -25,31 +26,66 @@
       "tak": "projecten",
       "titel": "Fotoboek 2026",
       "status": "loopt",
+      "sinds": "2026-10-20",
       "waar": "Tot en met augustus gekozen.",
-      "volgende": "Het najaar uitkiezen."
+      "volgende": "Het najaar uitkiezen.",
+      "notities": [
+        { "datum": "2026-12-12", "tekst": "De foto's van de zomer staan in een aparte map." }
+      ]
     },
     {
       "id": "kast",
       "tak": "projecten",
       "titel": "Kast opknappen",
       "status": "stil",
+      "sinds": "2026-09-14",
       "waar": "Geschuurd, nog niet gelakt.",
       "volgende": "Lak kopen."
+    },
+    {
+      "id": "zolder",
+      "tak": "projecten",
+      "titel": "Zolder opruimen",
+      "status": "klaar",
+      "sinds": "2026-08-01",
+      "waar": "Alles is uitgezocht en weggebracht."
     },
     {
       "id": "widget",
       "tak": "ideeen",
       "titel": "Widget met projecten",
+      "vast": true,
+      "sinds": "2026-12-16",
       "tekst": "Een widget op het beginscherm met de lopende projecten."
     },
-    { "id": "podcast", "tak": "ideeen", "titel": "Podcastidee" },
-    { "id": "spraak", "tak": "ideeen", "titel": "Spraak als invoer" },
+    {
+      "id": "spraak",
+      "tak": "ideeen",
+      "titel": "Spraak als invoer",
+      "sinds": "2026-12-14",
+      "tekst": "Gedachten inspreken in plaats van typen."
+    },
+    { "id": "podcast", "tak": "ideeen", "titel": "Podcastidee", "sinds": "2026-12-09" },
+    {
+      "id": "leeslijst",
+      "tak": "ideeen",
+      "titel": "Leeslijst bijhouden",
+      "sinds": "2026-12-06",
+      "tekst": "Boeken die ik wil lezen, met de reden erbij."
+    },
     {
       "id": "wandelen",
       "tak": "gedachten",
       "titel": "Helder na wandelen",
+      "sinds": "2026-12-15",
       "tekst": "Na een wandeling denk ik scherper na over lastige keuzes."
     },
-    { "id": "uitstellen", "tak": "gedachten", "titel": "Klusjes uitstellen" }
+    {
+      "id": "uitstellen",
+      "tak": "gedachten",
+      "titel": "Klusjes uitstellen",
+      "sinds": "2026-12-11",
+      "tekst": "Kleine klusjes schuif ik op tot ze groot voelen."
+    }
   ]
 }
