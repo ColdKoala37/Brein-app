@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brein</title>
+<meta name="description" content="Brein: een persoonlijke mindmap op zwart met je projecten, ideeën en gedachten rond je brein.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brein">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icoon-192.png">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#000;color:#F5F6F7}
+body{font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:#F5F6F7}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.round{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #2A2A2E;background:#000;color:#F5F6F7;display:flex;align-items:center;justify-content:center}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+#app{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;background:#000}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px) 6px calc(env(safe-area-inset-left) + 20px)}
+h1{margin:0;font:700 30px/1.05 "Space Grotesk",Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sub{margin:4px 0 0;font-size:13px;line-height:16px;color:#8E939A}
+.tools{flex:none;display:flex;align-items:center;gap:8px}
+</style>
+<header class="nosel">
+<div><h1 id="titel">Brein</h1><p id="sub">Laden…</p></div>
+<div class="tools">
+<button id="overview" class="round" type="button" aria-label="Toon het hele brein" title="Toon het hele brein"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.5"/></svg></button>
+<button id="collapse" class="round" type="button" aria-label="Klap alles in" title="Klap alles in"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M10 14l-7 7M14 10l7-7"/></svg></button>
+<button id="gear" class="round" type="button" aria-label="Instellingen" title="Instellingen" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+</div>
+</header>
+
+<style>
+#stage{position:relative;flex:1;min-height:0;display:flex}
+#vp{flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none}
+#vp::-webkit-scrollbar{display:none}
+@media (pointer:fine){#vp{cursor:grab}#vp.drag{cursor:grabbing}}
+#canvas{position:relative}
+#origin{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#links{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.n{position:absolute;left:0;top:0;margin:0;white-space:nowrap;text-align:left}
+.n[disabled]{pointer-events:none}
+.hit{box-shadow:0 0 0 3px #FFFFFF}
+.kroot{width:104px;height:104px;padding:0;border-radius:50%;border:0;background:#fff;color:#000;text-align:center;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 44px rgba(255,255,255,.22);font:700 18px/1.05 "Space Grotesk",Inter,sans-serif}
+.kbranch{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;border:2px solid;font:700 16px/1 "Space Grotesk",Inter,sans-serif}
+.cnt{padding:1px 7px;border-radius:999px;font:600 12px/1.4 Inter,sans-serif}
+.kproject{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:13px;font-size:15px;font-weight:600}
+.kitem{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:12px;background:#0D0D0D;font-size:14px;font-weight:600}
+.dot{flex:none;width:7px;height:7px;border-radius:50%}
+.stil{font-size:12px;font-weight:400;color:#8E939A}
+.more{display:inline-flex}.more[hidden]{display:none}
+.ktoggle{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:11px;background:#000;font-size:13px;font-weight:600}
+.kdetail{width:160px;white-space:normal;padding:9px 12px 10px;border-radius:12px;background:#0A0A0A}
+.kdetail b{display:block;font-size:12px;line-height:16px}
+.kdetail span{display:block;margin-top:2px;font-size:13px;line-height:18px}
+.knote{width:150px;white-space:normal;padding:8px 10px;border-radius:10px;border:0;background:#121214}
+.knote small{display:block;font-size:12px;line-height:16px;color:#8E939A}
+.knote small:empty{display:none}
+.knote span{display:block;margin-top:1px;font-size:13px;line-height:17px;color:#E6E8EB}
+.wide .kroot{width:124px;height:124px;font-size:21px}
+.wide .kdetail{width:190px}
+.wide .knote{width:170px}
+.zoom{position:absolute;right:calc(env(safe-area-inset-right) + 14px);bottom:14px;display:flex;flex-direction:column;gap:8px}
+.zoom .round{background:#0A0A0A}
+</style>
+<div id="stage" class="nosel">
+<div id="vp" role="region" aria-label="Mindmap van je brein">
+<div id="canvas"><div id="origin"><svg id="links" aria-hidden="true"></svg></div></div>
+</div>
+<div class="zoom">
+<button id="zin" class="round" type="button" aria-label="Inzoomen" title="Inzoomen"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<button id="zout" class="round" type="button" aria-label="Uitzoomen" title="Uitzoomen"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+</div>
+</div>
+
+<style>
+footer{flex:none;padding:10px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 16px);border-top:1px solid #1C1C1E;background:#000}
+.ask{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 16px;border-radius:24px;background:#141416;color:#8E939A}
+.ask:focus-within{box-shadow:0 0 0 2px #fff}
+.ask input{flex:1;height:100%;padding:0;border:0;background:transparent;font:inherit;font-size:16px;color:#F5F6F7;outline:none;-webkit-appearance:none;appearance:none}
+.ask input::placeholder{color:#8E939A}
+.ask input::-webkit-search-cancel-button{-webkit-appearance:none}
+.qn{flex:none;font-size:13px;color:#8E939A;white-space:nowrap}
+.qn:empty{display:none}
+#q-wis{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#2A2A2E;color:#F5F6F7;display:flex;align-items:center;justify-content:center}
+#q-wis[hidden]{display:none}
+#toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 82px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1C1C1E;color:#F5F6F7;font-size:14px;line-height:20px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+<footer>
+<label class="ask"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Zoek in je brein" aria-label="Zoek in je brein"><span id="q-n" class="qn" aria-live="polite"></span><button id="q-wis" type="button" aria-label="Zoekterm wissen" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<style>
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top);background:rgba(0,0,0,.72)}
+.sheet[hidden]{display:none}
+.panel{position:relative;width:100%;max-width:520px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);border:1px solid #232327;border-bottom:0;border-radius:20px 20px 0 0;background:#0E0E10;outline:none}
+@media (min-width:700px){.sheet{align-items:center}.panel{border-bottom:1px solid #232327;border-radius:20px;padding-bottom:22px}}
+.panel h2{margin:0 52px 6px 0;font:700 24px/1.15 "Space Grotesk",Inter,sans-serif;color:#fff}
+.lead{margin:0 0 16px;font-size:15px;line-height:22px;color:#C9CDD2}
+.panel label{display:block;margin:0 0 12px;font-size:13px;font-weight:600;color:#C9CDD2}
+.panel input{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border:1px solid #2A2A2E;border-radius:12px;background:#000;color:#F5F6F7;font:inherit;font-size:16px;font-weight:400}
+.panel input:focus{outline:none;border-color:#fff}
+.panel input::placeholder{color:#6E737A}
+.msg{min-height:20px;margin:2px 0 12px;font-size:14px;line-height:20px;color:#FF8A80}
+.msg.ok{color:#7CF29A}
+.primary{width:100%;height:50px;border:0;border-radius:25px;background:#fff;color:#000;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row button{flex:1 1 140px;height:44px;border:1px solid #2A2A2E;border-radius:22px;background:#000;color:#F5F6F7;font-size:14px;font-weight:600}
+.row button[hidden]{display:none}
+.hulp{margin-top:14px;font-size:14px;line-height:21px;color:#C9CDD2}
+.hulp summary{display:flex;align-items:center;min-height:44px;font-weight:600;color:#F5F6F7;cursor:pointer}
+.hulp ol{margin:2px 0 0;padding-left:20px}
+.hulp li{margin:5px 0}
+.veilig{margin:14px 0 0;font-size:13px;line-height:19px;color:#8E939A}
+.close{position:absolute;top:14px;right:14px}
+</style>
+<div id="sheet" class="sheet" hidden>
+<div id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-t" tabindex="-1">
+<h2 id="sheet-t">Koppel je brein</h2>
+<p class="lead">De app leest je bestand <b>brein.json</b> uit een privé-opslagplaats op GitHub. Daarvoor vul je één keer per apparaat een leessleutel in.</p>
+<form id="form" autocomplete="off" novalidate>
+<label for="f-eig">GitHub-gebruiker<input id="f-eig" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Bijvoorbeeld ColdKoala37"></label>
+<label for="f-ops">Opslagplaats<input id="f-ops" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Brein-data"></label>
+<label for="f-pad">Bestand<input id="f-pad" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="brein.json"></label>
+<label for="f-sl">Leessleutel<input id="f-sl" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Plak hier je leessleutel"></label>
+<p id="f-msg" class="msg" role="status" aria-live="polite"></p>
+<button type="submit" class="primary">Opslaan en laden</button>
+</form>
+<div class="row">
+<button type="button" id="b-ververs" hidden>Nu verversen</button>
+<button type="button" id="b-voorbeeld">Bekijk het voorbeeld</button>
+<button type="button" id="b-wis" hidden>Sleutel wissen</button>
+</div>
+<details class="hulp">
+<summary>Zo maak je een leessleutel</summary>
+<ol>
+<li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> en log in.</li>
+<li>Geef de sleutel een naam, zoals Brein-app, en kies een vervaldatum.</li>
+<li>Kies bij Repository access voor Only select repositories en selecteer je privé-opslagplaats, bijvoorbeeld Brein-data.</li>
+<li>Zet onder Permissions het onderdeel Contents op Read-only.</li>
+<li>Klik op Generate token, kopieer de sleutel en plak hem hierboven.</li>
+</ol>
+</details>
+<p class="veilig">De sleutel blijft op dit apparaat en gaat alleen naar GitHub. Hij kan je bestand lezen, niet wijzigen.</p>
+<button id="b-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
+const NARROW = { R: [0, 118, 200, 300, 385], KX: [1, 1, 0.68, 0.6, 0.55], KY: [1, 1, 1.3, 1.32, 1.32], CAP: [9, 3.4, 2, 2, 2], M: 14, GAP: 8 };
+const WIDE = { R: [0, 165, 300, 425, 540], KX: [1, 1.25, 1.3, 1.3, 1.3], KY: [1, 0.95, 0.85, 0.82, 0.8], CAP: [9, 9, 2.4, 2.2, 2.2], M: 28, GAP: 12 };
+const WD = [0, 4, 2.6, 1.8, 1.4], AL = [0, 0.85, 0.6, 0.45, 0.38];
+const NS = 'http://www.w3.org/2000/svg';
+const PLUS = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>';
+const MAX_NOTES = 8;
+const KEY_INST = 'brein.instellingen', KEY_CACHE = 'brein.cache', KEY_OPEN = 'brein.open', KEY_WELKOM = 'brein.welkom';
+
+const store = {
+  get: (k) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* geen opslag beschikbaar */ } },
+  del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* geen opslag beschikbaar */ } }
+};
+const rgb = (h) => { const v = parseInt(h.slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
+const rgba = (h, a) => 'rgba(' + rgb(h).join(', ') + ', ' + a + ')';
+const tint = (h, t) => 'rgb(' + rgb(h).map((v) => Math.round(v + (255 - v) * t)).join(', ') + ')';
+const shade = (h, t) => 'rgb(' + rgb(h).map((v) => Math.round(v * t)).join(', ') + ')';
+const clampS = (s) => Math.max(0.3, Math.min(1.8, s));
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
+const f1 = (v) => Math.round(v * 10) / 10;
+const dir = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+const rot = (u, t) => [u[0] * Math.cos(t) - u[1] * Math.sin(t), u[0] * Math.sin(t) + u[1] * Math.cos(t)];
+const kleurOk = (c) => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c);
+const txt = (v) => (typeof v === 'string' ? v.trim() : (typeof v === 'number' ? String(v) : ''));
+const norm = (s) => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const datum = (s, kort) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
+  if (!m || +m[2] < 1 || +m[2] > 12) return '';
+  const mn = MAANDEN[+m[2] - 1];
+  return kort ? (+m[3]) + ' ' + mn.slice(0, 3) : (+m[3]) + ' ' + mn + ' ' + m[1];
+};
+const make = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; };
+
+const app = $('app'), vp = $('vp'), canvas = $('canvas'), origin = $('origin'), svg = $('links'), sheet = $('sheet');
+const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+let DATA = [], by = {}, els = {}, paths = {}, sig = '', fade = {};
+const st = { open: {}, focus: 'root', scale: null, hits: null };
+let VW = 0, VH = 0, P = NARROW, geo = null, shown = null, anim = 0, target = null, touched = false;
+
+function boom(b) {
+  const T = [{ id: 'root', p: null, kind: 'root' }];
+  const takId = {}, takNode = {};
+  const nieuweTak = (key, naam, kleur) => {
+    const id = 't:' + key;
+    const n = { id: id, p: 'root', kind: 'branch', label: naam, c: kleurOk(kleur) ? kleur : PALET[Object.keys(takId).length % PALET.length], count: 0, zoek: norm(naam) };
+    takId[key] = id; takNode[key] = n; T.push(n);
+  };
+  (Array.isArray(b.takken) ? b.takken : []).forEach((t) => {
+    const key = t ? txt(t.id) : '';
+    if (key && !takId[key]) nieuweTak(key, txt(t.naam) || key, t.kleur);
+  });
+  const gezien = {};
+  (Array.isArray(b.items) ? b.items : []).forEach((it) => {
+    const key = it ? txt(it.id) : '', titel = it ? txt(it.titel) : '';
+    if (!key || !titel || gezien[key]) return;
+    gezien[key] = true;
+    const tk = txt(it.tak) || 'overig';
+    if (!takId[tk]) nieuweTak(tk, tk === 'overig' ? 'Overig' : tk, null);
+    const tak = takNode[tk];
+    tak.count += 1;
+    const c = tak.c, id = 'i:' + key;
+    const status = it.status === 'stil' || it.status === 'klaar' || it.status === 'loopt' ? it.status : null;
+    const rust = status === 'stil' || status === 'klaar';
+    const waar = txt(it.waar), volgende = txt(it.volgende), tekst = txt(it.tekst);
+    const notes = (Array.isArray(it.notities) ? it.notities : []).filter((x) => x && txt(x.tekst));
+    const vol = waar || volgende || tekst || notes.length;
+    T.push({ id: id, p: tak.id, kind: vol ? 'project' : 'item', label: titel, c: c, status: status, zoek: norm(titel) });
+    if (waar) T.push({ id: id + ':waar', p: id, kind: 'detail', c: c, head: 'Waar sta ik', text: waar, dim: rust, zoek: norm(waar) });
+    if (volgende) T.push({ id: id + ':stap', p: id, kind: 'detail', c: c, head: 'Volgende stap', text: volgende, step: true, dim: rust, zoek: norm(volgende) });
+    if (tekst) T.push({ id: id + ':tekst', p: id, kind: 'detail', c: c, head: 'Omschrijving', text: tekst, dim: rust, zoek: norm(tekst) });
+    if (notes.length) {
+      const nid = id + ':not';
+      T.push({ id: nid, p: id, kind: 'toggle', c: c, label: 'Notities', count: notes.length });
+      for (let k = notes.length - 1; k >= Math.max(0, notes.length - MAX_NOTES); k -= 1) {
+        T.push({ id: nid + ':' + k, p: nid, kind: 'note', c: c, date: datum(notes[k].datum, true), text: txt(notes[k].tekst), zoek: norm(notes[k].tekst) });
+      }
+      if (notes.length > MAX_NOTES) {
+        const rest = notes.length - MAX_NOTES;
+        T.push({ id: nid + ':meer', p: nid, kind: 'note', c: c, date: '', text: 'En nog ' + rest + (rest === 1 ? ' oudere notitie' : ' oudere notities'), zoek: '' });
+      }
+    }
+  });
+  return T;
+}
+
+function mount(T) {
+  finish();
+  Object.keys(els).forEach((k) => { els[k].remove(); });
+  Object.keys(paths).forEach((k) => { paths[k].remove(); });
+  DATA = T; by = {}; els = {}; paths = {};
+  T.forEach((n) => { by[n.id] = n; n.kids = []; });
+  T.forEach((n) => { if (n.p && by[n.p]) by[n.p].kids.push(n); });
+  T.forEach((n) => { let d = 0, a = n; while (a.p && by[a.p]) { d += 1; a = by[a.p]; } n.d = Math.min(d, 4); });
+  T.forEach((n) => {
+    const c = n.c || '#FFFFFF';
+    const b = make('button', 'n k' + n.kind);
+    b.type = 'button';
+    if (n.kind === 'root') { b.innerHTML = 'Mijn<br>brein'; b.setAttribute('aria-label', 'Mijn brein, toon alles'); }
+    if (n.kind === 'branch') {
+      Object.assign(b.style, { borderColor: c, background: shade(c, 0.17), color: c });
+      const k = make('span', 'cnt', String(n.count));
+      Object.assign(k.style, { background: rgba(c, 0.14), color: tint(c, 0.35) });
+      b.append(make('span', '', n.label), k);
+    }
+    if (n.kind === 'project' || n.kind === 'item') {
+      const rust = n.status === 'stil' || n.status === 'klaar';
+      if (rust) Object.assign(b.style, { border: '1px dashed #4A4A4F', background: '#000000', color: '#9AA0A6' });
+      else Object.assign(b.style, { border: '1px solid ' + rgba(c, 0.45), background: n.kind === 'project' ? '#0D0D0D' : '#0B0B0B', color: tint(c, 0.35) });
+      if (n.status) {
+        const dot = make('span', 'dot');
+        dot.style.background = n.status === 'stil' ? '#5F646B' : (n.status === 'klaar' ? '#8B9CFF' : '#7CF29A');
+        dot.setAttribute('aria-hidden', 'true');
+        b.append(dot);
+      }
+      b.append(make('span', '', n.label));
+      if (rust) b.append(make('span', 'stil', n.status));
+    }
+    if (n.kind === 'toggle') {
+      Object.assign(b.style, { border: '1px solid ' + rgba(c, 0.32), color: tint(c, 0.35) });
+      const k = make('span', 'cnt', String(n.count));
+      k.style.background = rgba(c, 0.14);
+      b.append(make('span', '', n.label), k);
+    }
+    if (n.kind === 'detail') {
+      b.style.border = '1px solid ' + (n.dim ? '#3A3A3E' : rgba(c, 0.32));
+      const h = make('b', '', n.head);
+      h.style.color = n.step ? '#7CF29A' : (n.dim ? '#B8BCC2' : c);
+      const t = make('span', '', n.text);
+      t.style.color = n.dim ? '#C9CDD2' : '#E6E8EB';
+      b.append(h, t);
+    }
+    if (n.kind === 'note') b.append(make('small', '', n.date), make('span', '', n.text));
+    if (n.kids.length && (n.kind === 'project' || n.kind === 'toggle')) { const m = make('span', 'more'); m.innerHTML = PLUS; b.append(m); }
+    b.addEventListener('click', () => tap(n.id));
+    origin.append(b);
+    els[n.id] = b;
+    if (n.p) {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('stroke', rgba(c, AL[n.d]));
+      p.setAttribute('stroke-width', String(WD[n.d]));
+      svg.append(p);
+      paths[n.id] = p;
+    }
+  });
+  Object.keys(st.open).forEach((k) => { if (!by[k]) delete st.open[k]; });
+  if (st.focus !== 'root' && st.focus !== 'zoek' && !by[st.focus]) st.focus = 'root';
+  if (st.hits) st.hits = st.hits.filter((h) => by[h]);
+}
+
+function measure() {
+  VW = vp.clientWidth || 390;
+  VH = vp.clientHeight || 640;
+  const wide = VW >= 760 && VH >= 520 && VW >= VH * 0.9;
+  P = wide ? WIDE : NARROW;
+  app.classList.toggle('wide', wide);
+}
+
+function layout() {
+  const open = st.open, vis = {}, dep = {};
+  const walk = (n, d, show) => { vis[n.id] = show; dep[n.id] = d; n.kids.forEach((k) => walk(k, d + 1, show && (n.kind === 'root' || !!open[n.id]))); };
+  walk(by.root, 0, true);
+  const vk = (n) => n.kids.filter((k) => vis[k.id]);
+  const leaves = (n) => { const ks = vk(n); return ks.length ? ks.reduce((a, k) => a + leaves(k), 0) : 1; };
+  const pos = {};
+  const put = (n, a0, a1) => {
+    const mid = (a0 + a1) / 2, d = Math.min(dep[n.id], 4);
+    pos[n.id] = n.kind === 'root' ? [0, 0] : [P.R[d] * P.KX[d] * Math.cos(mid), P.R[d] * P.KY[d] * Math.sin(mid)];
+    const ks = vk(n);
+    if (!ks.length) return;
+    const tot = ks.reduce((a, k) => a + leaves(k), 0);
+    let b0 = a0, b1 = a1;
+    if (n.kind !== 'root') { const span = Math.min(a1 - a0, P.CAP[d]); b0 = mid - span / 2; b1 = mid + span / 2; }
+    let a = b0;
+    ks.forEach((k) => { const w = (b1 - b0) * leaves(k) / tot; put(k, a, a + w); a += w; });
+  };
+  const first = DATA.find((n) => n.kind === 'branch');
+  const pw = first ? leaves(first) / leaves(by.root) * Math.PI * 2 : 0, s0 = -Math.PI / 2 - pw / 2;
+  put(by.root, s0, s0 + Math.PI * 2);
+  const V = DATA.filter((n) => vis[n.id]), box = {};
+  V.forEach((n) => { const e = els[n.id]; box[n.id] = [e.offsetWidth || 80, e.offsetHeight || 36]; });
+  for (let it = 0; it < 160; it += 1) {
+    let moved = false;
+    for (let i = 0; i < V.length; i += 1) {
+      for (let j = i + 1; j < V.length; j += 1) {
+        const A = V[i], B = V[j], pa = pos[A.id], pb = pos[B.id], sa = box[A.id], sb = box[B.id];
+        const dx = pb[0] - pa[0], dy = pb[1] - pa[1];
+        const ox = (sa[0] + sb[0]) / 2 + P.GAP - Math.abs(dx), oy = (sa[1] + sb[1]) / 2 + P.GAP - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          moved = true;
+          let mx = 0, my = 0;
+          if (ox < oy) mx = (dx >= 0 ? 1 : -1) * ox; else my = (dy >= 0 ? 1 : -1) * oy;
+          const fa = A.kind === 'root' ? 0 : (B.kind === 'root' ? 1 : 0.5);
+          pa[0] -= mx * fa; pa[1] -= my * fa; pb[0] += mx * (1 - fa); pb[1] += my * (1 - fa);
+        }
+      }
+    }
+    if (!moved) break;
+  }
+  const at = (n) => { let a = n; while (!vis[a.id]) a = by[a.p]; return pos[a.id]; };
+  const out = {};
+  DATA.forEach((n) => { const v = !!vis[n.id], q = v ? pos[n.id] : at(n); out[n.id] = { x: q[0], y: q[1], o: v ? 1 : 0 }; });
+  let ex = 1, ey = 1;
+  V.forEach((n) => { const q = pos[n.id], s = box[n.id]; ex = Math.max(ex, Math.abs(q[0]) + s[0] / 2); ey = Math.max(ey, Math.abs(q[1]) + s[1] / 2); });
+  return { pos: out, vis: vis, box: box, V: V, ex: ex, ey: ey };
+}
+
+function aim(L) {
+  let fit = L.V;
+  const f = st.focus;
+  if (f === 'zoek' && st.hits && st.hits.length) {
+    const hs = {};
+    st.hits.forEach((h) => { hs[h] = true; });
+    const sub = L.V.filter((n) => hs[n.id]);
+    if (sub.length) fit = sub;
+  } else if (f !== 'root' && f !== 'zoek' && L.vis[f]) {
+    const sub = [];
+    const add = (n) => { if (L.vis[n.id]) { sub.push(n); n.kids.forEach(add); } };
+    add(by[f]);
+    fit = sub;
+  }
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  fit.forEach((n) => { const q = L.pos[n.id], s = L.box[n.id]; x0 = Math.min(x0, q.x - s[0] / 2); x1 = Math.max(x1, q.x + s[0] / 2); y0 = Math.min(y0, q.y - s[1] / 2); y1 = Math.max(y1, q.y + s[1] / 2); });
+  const whole = fit === L.V;
+  const mx = Math.max(Math.abs(x0), Math.abs(x1), 1), my = Math.max(Math.abs(y0), Math.abs(y1), 1);
+  const auto = whole ? Math.min(1, (VW / 2 - P.M) / mx, (VH / 2 - P.M) / my) : Math.min(1, (VW - 2 * P.M) / Math.max(1, x1 - x0), (VH - 2 * P.M) / Math.max(1, y1 - y0));
+  return { s: clampS(st.scale || auto), x: whole ? 0 : (x0 + x1) / 2, y: whole ? 0 : (y0 + y1) / 2 };
+}
+
+function setView(s, ex, ey) {
+  const cw = Math.round(2 * ex * s + VW), ch = Math.round(2 * ey * s + VH);
+  canvas.style.width = cw + 'px';
+  canvas.style.height = ch + 'px';
+  origin.style.left = cw / 2 + 'px';
+  origin.style.top = ch / 2 + 'px';
+  origin.style.transform = 'scale(' + s + ')';
+  geo = { cw: cw, ch: ch, s: s };
+}
+function center() { return { x: (vp.scrollLeft + VW / 2 - geo.cw / 2) / geo.s, y: (vp.scrollTop + VH / 2 - geo.ch / 2) / geo.s }; }
+function toMap(mx, my) { return { x: (vp.scrollLeft + mx - geo.cw / 2) / geo.s, y: (vp.scrollTop + my - geo.ch / 2) / geo.s }; }
+function look(c) { vp.scrollLeft = geo.cw / 2 + c.x * geo.s - VW / 2; vp.scrollTop = geo.ch / 2 + c.y * geo.s - VH / 2; }
+const fadeOf = (id) => (fade[id] == null ? 1 : fade[id]);
+
+function drawLinks(pos) {
+  DATA.forEach((n) => {
+    if (!n.p) return;
+    const a = pos[n.p], b = pos[n.id], p = paths[n.id], o = Math.min(a.o, b.o) * fadeOf(n.id);
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    p.style.opacity = o.toFixed(3);
+    if (o < 0.01 || len < 1) { p.setAttribute('d', 'M0 0'); return; }
+    let c1, c2;
+    if (n.p === 'root') {
+      const u = dir(b.x, b.y), e1 = rot(u, -0.35), e2 = rot(u, -0.1);
+      c1 = [e1[0] * len * 0.35, e1[1] * len * 0.35]; c2 = [e2[0] * len * 0.72, e2[1] * len * 0.72];
+    } else {
+      const up = dir(a.x, a.y), k = Math.min(len * 0.4, 70);
+      c1 = [a.x + up[0] * k, a.y + up[1] * k]; c2 = [b.x + (a.x - b.x) * 0.35, b.y + (a.y - b.y) * 0.35];
+    }
+    p.setAttribute('d', 'M' + f1(a.x) + ' ' + f1(a.y) + 'C' + f1(c1[0]) + ' ' + f1(c1[1]) + ' ' + f1(c2[0]) + ' ' + f1(c2[1]) + ' ' + f1(b.x) + ' ' + f1(b.y));
+  });
+}
+
+function frame(pos, s, c, ex, ey) {
+  setView(s, ex, ey);
+  DATA.forEach((n) => {
+    const q = pos[n.id], e = els[n.id];
+    e.style.transform = 'translate(' + f1(q.x) + 'px, ' + f1(q.y) + 'px) translate(-50%, -50%)';
+    e.style.opacity = (q.o * fadeOf(n.id)).toFixed(3);
+  });
+  drawLinks(pos);
+  look(c);
+}
+
+function finish() {
+  if (!anim) return;
+  cancelAnimationFrame(anim);
+  anim = 0;
+  const T = target;
+  target = null;
+  if (!T) return;
+  if (T.zoom) { setView(T.zoom, shown.ex, shown.ey); look(T.c); }
+  else { shown = T.to; frame(T.to.pos, T.cam.s, T.cam, T.to.ex, T.to.ey); }
+}
+
+function save() { store.set(KEY_OPEN, st.open); }
+
+function render(mode) {
+  if (!DATA.length) return;
+  if (target && target.zoom) finish();
+  const old = geo && shown ? center() : null;
+  measure();
+  DATA.forEach((n) => { const m = els[n.id].querySelector('.more'); if (m) m.hidden = !!st.open[n.id]; });
+  const L = layout();
+  fade = {};
+  const hitSet = {};
+  if (st.hits && st.hits.length) {
+    const lit = {};
+    st.hits.forEach((id) => { hitSet[id] = true; let a = by[id]; while (a) { lit[a.id] = true; a = a.p ? by[a.p] : null; } });
+    DATA.forEach((n) => { fade[n.id] = lit[n.id] ? 1 : 0.28; });
+  }
+  DATA.forEach((n) => {
+    const v = !!L.vis[n.id], e = els[n.id];
+    e.disabled = !v;
+    e.tabIndex = v ? 0 : -1;
+    if (v) e.removeAttribute('aria-hidden'); else e.setAttribute('aria-hidden', 'true');
+    if (n.kids.length && n.kind !== 'root') e.setAttribute('aria-expanded', String(!!st.open[n.id]));
+    e.classList.toggle('hit', !!hitSet[n.id]);
+  });
+  const cam = mode === 'keep' && old ? { s: geo.s, x: old.x, y: old.y } : aim(L);
+  const to = { pos: L.pos, ex: L.ex, ey: L.ey };
+  if (anim) { cancelAnimationFrame(anim); anim = 0; }
+  target = null;
+  save();
+  if (mode !== 'anim' || !shown || !geo || reduce.matches) { shown = to; frame(to.pos, cam.s, cam, to.ex, to.ey); return; }
+  const from = { pos: shown.pos, s: geo.s, c: center() };
+  const EX = Math.max(shown.ex, to.ex), EY = Math.max(shown.ey, to.ey);
+  const t0 = performance.now(), D = 480;
+  target = { to: to, cam: cam };
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / D), e = ease(t);
+    if (t >= 1) { anim = 0; target = null; shown = to; frame(to.pos, cam.s, cam, to.ex, to.ey); return; }
+    const pos = {};
+    DATA.forEach((n) => { const a = from.pos[n.id] || to.pos[n.id], b = to.pos[n.id]; pos[n.id] = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, o: a.o + (b.o - a.o) * e }; });
+    const s = from.s * Math.pow(cam.s / from.s, e);
+    shown = { pos: pos, ex: EX, ey: EY };
+    frame(pos, s, { x: from.c.x + (cam.x - from.c.x) * e, y: from.c.y + (cam.y - from.c.y) * e }, EX, EY);
+    anim = requestAnimationFrame(step);
+  };
+  anim = requestAnimationFrame(step);
+}
+
+function tap(id) {
+  touched = true;
+  const n = by[id];
+  if (!n) return;
+  if (n.kind === 'root') st.focus = 'root';
+  else if (n.kids.length) {
+    if (st.open[id]) { st.open[id] = false; st.focus = n.p; } else { st.open[id] = true; st.focus = id; }
+  } else st.focus = id;
+  st.scale = null;
+  render('anim');
+  const a = document.activeElement;
+  if (a && a.disabled && els.root) els.root.focus({ preventScroll: true });
+}
+
+function zoomTo(s, p, mx, my) {
+  s = clampS(s);
+  st.scale = s;
+  setView(s, shown.ex, shown.ey);
+  vp.scrollLeft = geo.cw / 2 + p.x * s - mx;
+  vp.scrollTop = geo.ch / 2 + p.y * s - my;
+}
+
+function zoomAnim(f) {
+  touched = true;
+  finish();
+  if (!geo || !shown) return;
+  const s0 = geo.s, s1 = clampS(s0 * f), c = center(), t0 = performance.now(), D = reduce.matches ? 0 : 220;
+  st.scale = s1;
+  target = { zoom: s1, c: c };
+  const step = (now) => {
+    const t = D ? Math.min(1, (now - t0) / D) : 1;
+    setView(s0 * Math.pow(s1 / s0, ease(t)), shown.ex, shown.ey);
+    look(c);
+    if (t < 1) anim = requestAnimationFrame(step); else { anim = 0; target = null; }
+  };
+  anim = requestAnimationFrame(step);
+}
+
+const overzicht = () => { touched = true; st.focus = 'root'; st.scale = null; render('anim'); };
+$('overview').addEventListener('click', overzicht);
+$('collapse').addEventListener('click', () => {
+  touched = true;
+  wisZoek(true);
+  st.open = {};
+  st.focus = 'root';
+  st.scale = null;
+  render('anim');
+  const a = document.activeElement;
+  if (a && a.disabled && els.root) els.root.focus({ preventScroll: true });
+});
+$('zin').addEventListener('click', () => zoomAnim(1.25));
+$('zout').addEventListener('click', () => zoomAnim(0.8));
+
+let pinch = null, pend = null, praf = 0;
+vp.addEventListener('touchstart', (e) => {
+  touched = true;
+  finish();
+  if (e.touches.length === 2 && geo && shown) {
+    const r = vp.getBoundingClientRect(), a = e.touches[0], b = e.touches[1];
+    pinch = { d0: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1, s0: geo.s, p: toMap((a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top) };
+  }
+}, { passive: true });
+vp.addEventListener('touchmove', (e) => {
+  if (!pinch || e.touches.length !== 2) return;
+  if (e.cancelable) e.preventDefault();
+  const r = vp.getBoundingClientRect(), a = e.touches[0], b = e.touches[1];
+  pend = { s: pinch.s0 * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d0, mx: (a.clientX + b.clientX) / 2 - r.left, my: (a.clientY + b.clientY) / 2 - r.top };
+  if (!praf) praf = requestAnimationFrame(() => { praf = 0; if (pinch && pend) zoomTo(pend.s, pinch.p, pend.mx, pend.my); });
+}, { passive: false });
+const endPinch = (e) => { if (e.touches.length < 2) { pinch = null; pend = null; } };
+vp.addEventListener('touchend', endPinch);
+vp.addEventListener('touchcancel', endPinch);
+document.addEventListener('gesturestart', (e) => { e.preventDefault(); });
+
+vp.addEventListener('wheel', (e) => {
+  touched = true;
+  if (!(e.ctrlKey || e.metaKey) || !geo || !shown) { finish(); return; }
+  e.preventDefault();
+  finish();
+  const r = vp.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  zoomTo(geo.s * Math.exp(-Math.max(-25, Math.min(25, e.deltaY)) * 0.01), toMap(mx, my), mx, my);
+}, { passive: false });
+
+let drag = null;
+vp.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.button !== 0 || (e.target.closest && e.target.closest('button'))) return;
+  touched = true;
+  finish();
+  drag = { x: e.clientX, y: e.clientY, l: vp.scrollLeft, t: vp.scrollTop, id: e.pointerId };
+  try { vp.setPointerCapture(e.pointerId); } catch (err) { /* niet nodig */ }
+  vp.classList.add('drag');
+});
+vp.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  vp.scrollLeft = drag.l - (e.clientX - drag.x);
+  vp.scrollTop = drag.t - (e.clientY - drag.y);
+});
+const stopDrag = (e) => { if (drag && e.pointerId === drag.id) { drag = null; vp.classList.remove('drag'); } };
+vp.addEventListener('pointerup', stopDrag);
+vp.addEventListener('pointercancel', stopDrag);
+
+let tt = 0;
+const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => { t.classList.remove('on'); }, 3200); };
+
+const q = $('q'), qn = $('q-n'), qw = $('q-wis');
+let zt = 0;
+function wisZoek(stil) {
+  q.value = '';
+  qw.hidden = true;
+  qn.textContent = '';
+  clearTimeout(zt);
+  if (st.hits) { st.hits = null; if (!stil) { st.focus = 'root'; st.scale = null; render('anim'); } }
+}
+function zoek(melden) {
+  const w = norm(q.value.trim());
+  if (!w) { wisZoek(); return; }
+  if (!DATA.length) return;
+  const hits = DATA.filter((n) => n.zoek && n.zoek.indexOf(w) >= 0).map((n) => n.id);
+  qn.textContent = hits.length ? (hits.length === 1 ? '1 treffer' : hits.length + ' treffers') : 'geen treffers';
+  if (!hits.length) {
+    if (st.hits) { st.hits = null; render('anim'); }
+    if (melden) toast('Niets gevonden.');
+    return;
+  }
+  hits.forEach((id) => { let a = by[by[id].p]; while (a && a.kind !== 'root') { st.open[a.id] = true; a = by[a.p]; } });
+  st.hits = hits;
+  st.focus = 'zoek';
+  st.scale = null;
+  touched = true;
+  render('anim');
+}
+q.addEventListener('input', () => { qw.hidden = !q.value; clearTimeout(zt); zt = setTimeout(() => zoek(false), 220); });
+q.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); clearTimeout(zt); zoek(true); q.blur(); }
+  else if (e.key === 'Escape') { e.preventDefault(); wisZoek(); }
+});
+qw.addEventListener('click', () => { wisZoek(); q.focus(); });
+
+addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || !sheet.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target && e.target.closest && e.target.closest('input')) return;
+  if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAnim(1.25); }
+  else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomAnim(0.8); }
+  else if (e.key === '0' || e.key === 'Escape') overzicht();
+  else if (e.key === '/') { e.preventDefault(); q.focus(); }
+});
+
+const schoon = (i) => {
+  if (!i || typeof i !== 'object') return null;
+  const o = { eig: txt(i.eig), ops: txt(i.ops) || 'Brein-data', pad: txt(i.pad) || 'brein.json', sl: txt(i.sl) };
+  return o.eig && o.sl ? o : null;
+};
+let inst = schoon(store.get(KEY_INST)), laatst = 0, bron = '';
+
+function haal(i) {
+  const url = 'https://api.github.com/repos/' + encodeURIComponent(i.eig) + '/' + encodeURIComponent(i.ops) + '/contents/' + i.pad.split('/').map(encodeURIComponent).join('/');
+  return fetch(url, { headers: { Authorization: 'Bearer ' + i.sl, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }).then((r) => {
+    if (r.status === 401) throw new Error('De leessleutel klopt niet of is verlopen.');
+    if (r.status === 403) throw new Error('GitHub weigert de toegang. Mag deze sleutel de opslagplaats lezen?');
+    if (r.status === 404) throw new Error('Niet gevonden. Controleer de namen, en of de sleutel bij deze opslagplaats mag.');
+    if (!r.ok) throw new Error('GitHub gaf foutcode ' + r.status + '.');
+    return r.text();
+  }, () => { throw new Error('Geen verbinding met GitHub.'); }).then((t) => {
+    let j = null;
+    try { j = JSON.parse(t); } catch (e) { throw new Error('Het bestand is geen geldige JSON.'); }
+    if (!j || typeof j !== 'object' || !Array.isArray(j.items)) throw new Error('Het bestand heeft niet de vorm van een brein.');
+    return j;
+  });
+}
+function voorbeeld() {
+  return fetch('voorbeeld.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('Het voorbeeld kon niet laden.'); return r.json(); });
+}
+function toon(b, wie) {
+  bron = wie;
+  $('titel').textContent = txt(b.titel) || 'Brein';
+  $('sub').textContent = wie === 'voorbeeld' ? 'Voorbeeldinhoud' : (datum(b.bijgewerkt) ? 'Bijgewerkt ' + datum(b.bijgewerkt) : 'Je brein');
+  const s = wie + JSON.stringify(b);
+  if (s === sig && DATA.length) return;
+  const eerste = !DATA.length;
+  sig = s;
+  mount(boom(b));
+  if (!Object.keys(st.open).some((k) => st.open[k])) { const f = DATA.find((n) => n.kind === 'branch'); if (f) st.open[f.id] = true; }
+  if (q.value.trim()) zoek(false);
+  render(eerste ? 'jump' : 'keep');
+}
+function laden() {
+  if (!inst) return voorbeeld().then((b) => { toon(b, 'voorbeeld'); laatst = Date.now(); });
+  const i = inst;
+  return haal(i).then((b) => {
+    if (inst !== i) return;
+    store.set(KEY_CACHE, { b: b, t: Date.now(), van: i.eig + '/' + i.ops + '/' + i.pad });
+    toon(b, 'eigen');
+    laatst = Date.now();
+  });
+}
+
+let terug = null;
+const bericht = (m, ok) => { const e = $('f-msg'); e.textContent = m || ''; e.className = ok ? 'msg ok' : 'msg'; };
+function openSheet(m, ok) {
+  terug = document.activeElement;
+  $('f-eig').value = inst ? inst.eig : '';
+  $('f-ops').value = inst ? inst.ops : 'Brein-data';
+  $('f-pad').value = inst ? inst.pad : 'brein.json';
+  $('f-sl').value = '';
+  $('f-sl').placeholder = inst ? 'Opgeslagen; laat leeg om te houden' : 'Plak hier je leessleutel';
+  $('b-ververs').hidden = !inst;
+  $('b-wis').hidden = !inst;
+  bericht(m, ok);
+  sheet.hidden = false;
+  setTimeout(() => { $('panel').focus({ preventScroll: true }); }, 30);
+}
+function sluitSheet() {
+  sheet.hidden = true;
+  if (terug && terug.focus && document.contains(terug)) terug.focus({ preventScroll: true });
+}
+$('gear').addEventListener('click', () => openSheet());
+$('b-sluit').addEventListener('click', sluitSheet);
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sluitSheet(); });
+sheet.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); sluitSheet(); return; }
+  if (e.key !== 'Tab') return;
+  const f = Array.prototype.filter.call($('panel').querySelectorAll('button, input, summary, a[href]'), (x) => !x.disabled && x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === first || document.activeElement === $('panel'))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const n = schoon({ eig: $('f-eig').value, ops: $('f-ops').value, pad: $('f-pad').value, sl: $('f-sl').value || (inst ? inst.sl : '') });
+  if (!n) { bericht('Vul je GitHub-gebruiker en je leessleutel in.'); return; }
+  bericht('Laden…', true);
+  const oud = inst;
+  inst = n;
+  laden().then(() => {
+    store.set(KEY_INST, n);
+    store.set(KEY_WELKOM, 1);
+    $('f-sl').value = '';
+    sluitSheet();
+    toast('Je brein is geladen.');
+  }, (err) => { inst = oud; bericht(err.message); });
+});
+$('b-ververs').addEventListener('click', () => {
+  bericht('Verversen…', true);
+  laden().then(() => { bericht('Bijgewerkt.', true); }, (err) => { bericht(err.message); });
+});
+$('b-voorbeeld').addEventListener('click', () => {
+  store.set(KEY_WELKOM, 1);
+  voorbeeld().then((b) => { toon(b, 'voorbeeld'); sluitSheet(); }, (err) => { bericht(err.message); });
+});
+$('b-wis').addEventListener('click', () => {
+  store.del(KEY_INST);
+  store.del(KEY_CACHE);
+  inst = null;
+  voorbeeld().then((b) => { toon(b, 'voorbeeld'); }, () => { /* het voorbeeld is niet nodig */ });
+  openSheet('De sleutel is van dit apparaat gewist.', true);
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && inst && Date.now() - laatst > 60000) laden().catch(() => { /* de bewaarde versie blijft staan */ });
+});
+
+const start = () => {
+  const o = store.get(KEY_OPEN);
+  if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((k) => { if (o[k] === true) st.open[k] = true; });
+  const c = store.get(KEY_CACHE);
+  if (inst && c && c.b && Array.isArray(c.b.items)) toon(c.b, 'eigen');
+  laden().then(() => {
+    if (!inst && !store.get(KEY_WELKOM)) openSheet();
+  }, (err) => {
+    if (DATA.length) { toast('Verversen lukte niet. ' + err.message + ' Je ziet de laatst geladen versie.'); return; }
+    voorbeeld().then((b) => { toon(b, 'voorbeeld'); }, () => { /* geen voorbeeld */ });
+    openSheet(err.message);
+  });
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => { if (DATA.length && (Math.abs(vp.clientWidth - VW) > 1 || Math.abs(vp.clientHeight - VH) > 1)) { finish(); render(st.scale ? 'keep' : 'jump'); } });
+    ro.observe(vp);
+  } else {
+    addEventListener('resize', () => { if (DATA.length) { finish(); render(st.scale ? 'keep' : 'jump'); } });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (DATA.length) { finish(); render(touched ? 'keep' : 'jump'); } });
+};
+start();
+}
+</script>
+</body>
+</html>

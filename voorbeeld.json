@@ -1,0 +1,55 @@
+{
+  "schema": "brein/1",
+  "titel": "Voorbeeldbrein",
+  "bijgewerkt": "2026-12-17",
+  "takken": [
+    { "id": "projecten", "naam": "Projecten", "kleur": "#FF8A4C" },
+    { "id": "ideeen", "naam": "Ideeën", "kleur": "#FFD447" },
+    { "id": "gedachten", "naam": "Gedachten", "kleur": "#5EE6F5" }
+  ],
+  "items": [
+    {
+      "id": "scriptie",
+      "tak": "projecten",
+      "titel": "Scriptie",
+      "status": "loopt",
+      "waar": "De methode staat in concept.",
+      "volgende": "Feedback verwerken.",
+      "notities": [
+        { "datum": "2026-12-10", "tekst": "Begeleider wil een korter theoretisch kader." },
+        { "datum": "2026-12-15", "tekst": "Twee extra bronnen over aandacht gevonden." }
+      ]
+    },
+    {
+      "id": "fotoboek",
+      "tak": "projecten",
+      "titel": "Fotoboek 2026",
+      "status": "loopt",
+      "waar": "Tot en met augustus gekozen.",
+      "volgende": "Het najaar uitkiezen."
+    },
+    {
+      "id": "kast",
+      "tak": "projecten",
+      "titel": "Kast opknappen",
+      "status": "stil",
+      "waar": "Geschuurd, nog niet gelakt.",
+      "volgende": "Lak kopen."
+    },
+    {
+      "id": "widget",
+      "tak": "ideeen",
+      "titel": "Widget met projecten",
+      "tekst": "Een widget op het beginscherm met de lopende projecten."
+    },
+    { "id": "podcast", "tak": "ideeen", "titel": "Podcastidee" },
+    { "id": "spraak", "tak": "ideeen", "titel": "Spraak als invoer" },
+    {
+      "id": "wandelen",
+      "tak": "gedachten",
+      "titel": "Helder na wandelen",
+      "tekst": "Na een wandeling denk ik scherper na over lastige keuzes."
+    },
+    { "id": "uitstellen", "tak": "gedachten", "titel": "Klusjes uitstellen" }
+  ]
+}
