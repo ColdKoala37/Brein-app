@@ -10,7 +10,9 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_ideeen_zonder_extra_ruimte` | Ideekaartjes, vastgezet bovenaan, geen extra ruimte boven de titel |
 | `test_stroom_filters` | De stroom en het filter Gedachten |
 | `test_pc_drie_kolommen_en_bord` | Drie kolommen op de pc en het bord |
-| `test_kaart_overlapt_niet` | De kaart: alle takken open zonder overlap, en Werkstand |
+| `test_kaart_overlapt_niet` | De kaart: alle takken open zonder overlap |
+| `test_kaart_alles_open` | De knop Alles open: alles zichtbaar zonder overlap, en terug |
+| `test_kaart_opent_met_alles_open` | De instelling Kaart opent met alles open |
 | `test_zoeken_op_meer_woorden` | Zoeken op één en meer woorden, en het markeren |
 | `test_eigen_brein_en_instellingen` | Je eigen brein laden, Bijgewerkt in de instellingen, voorkeuren bewaren |
 | `test_melding_bij_verlopen_sleutel` | De melding Niet ververst sinds, en dat hij weer verdwijnt |

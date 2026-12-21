@@ -73,19 +73,56 @@ def test_kaart_overlapt_niet(maak, server):
             if knop and knop.get_attribute('aria-expanded') != 'true':
                 knop.click()
                 wacht(pg, 700)
-        overlap = pg.evaluate("""() => {
-          const r = [...document.querySelectorAll('#origin .n')].filter(e => !e.disabled && +e.style.opacity > 0.5).map(e => [e.textContent, e.getBoundingClientRect()]);
-          const uit = [];
-          for (let i = 0; i < r.length; i += 1) for (let j = i + 1; j < r.length; j += 1) {
-            const a = r[i][1], b = r[j][1];
-            if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) uit.push(r[i][0] + ' / ' + r[j][0]);
-          }
-          return uit;
-        }""")
-        assert overlap == [], formaat
-        pg.click('#werkstand')
-        wacht(pg, 700)
-        assert pg.get_attribute('#werkstand', 'aria-pressed') == 'true'
+        assert overlap(pg) == [], formaat
+
+
+ZICHTBAAR = "[...document.querySelectorAll('#origin .n')].filter(e => !e.disabled && +e.style.opacity > 0.5)"
+
+
+def overlap(pg):
+    return pg.evaluate("""() => {
+      const r = """ + ZICHTBAAR + """.map(e => [e.textContent, e.getBoundingClientRect()]);
+      const uit = [];
+      for (let i = 0; i < r.length; i += 1) for (let j = i + 1; j < r.length; j += 1) {
+        const a = r[i][1], b = r[j][1];
+        if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) uit.push(r[i][0] + ' / ' + r[j][0]);
+      }
+      return uit;
+    }""")
+
+
+def test_kaart_alles_open(maak, server):
+    for formaat in ['telefoon', 'pc']:
+        pg = maak(formaat)
+        pg.goto(server.url + '#kaart')
+        wacht(pg, 800)
+        voor = pg.evaluate('() => ' + ZICHTBAAR + '.length')
+        assert not pg.query_selector('#werkstand')
+        pg.click('#allesopen')
+        wacht(pg, 800)
+        assert pg.get_attribute('#allesopen', 'aria-pressed') == 'true'
+        # Alles zichtbaar: elk kaartje van de kaart, ook stille projecten en alle notities
+        totaal = pg.evaluate("document.querySelectorAll('#origin .n').length")
+        assert pg.evaluate('() => ' + ZICHTBAAR + '.length') == totaal, formaat
+        assert pg.evaluate("[...document.querySelectorAll('#origin .n[aria-expanded]')].every(e => e.getAttribute('aria-expanded') === 'true')")
+        assert overlap(pg) == [], formaat
+        # Nog eens tikken: terug zoals het was
+        pg.click('#allesopen')
+        wacht(pg, 800)
+        assert pg.get_attribute('#allesopen', 'aria-pressed') == 'false'
+        assert pg.evaluate('() => ' + ZICHTBAAR + '.length') == voor, formaat
+
+
+def test_kaart_opent_met_alles_open(maak, server):
+    pg = maak('telefoon', init="localStorage.setItem('brein.voorkeuren', JSON.stringify({ kaartWerk: true }));")
+    pg.goto(server.url + '#kaart')
+    wacht(pg, 900)
+    # Wie de kaart in Werkstand liet openen, krijgt nu alles open
+    assert pg.get_attribute('#allesopen', 'aria-pressed') == 'true'
+    pg.click('#k-gear')
+    wacht(pg, 200)
+    assert pg.get_attribute('#v-kalles', 'aria-checked') == 'true'
+    assert 'Werkstand' not in pg.text_content('#ipanel')
 
 
 # Zoeken

@@ -32,11 +32,11 @@ Het instellingenicoon opent deze opties. Ze gelden per apparaat.
 - **Startscherm**: het tabblad waarmee Brein opent, of het tabblad dat je het laatst gebruikte.
 - **Tekstgrootte**: klein, normaal of groot, voor de lijsten en de pagina's van projecten, ideeën en gedachten.
 - **Stil en klaar verbergen**: stille en afgeronde projecten verdwijnen overal.
-- **Kaart opent in Werkstand**: de kaart begint met je lopende projecten.
+- **Kaart opent met alles open**: alle takken, projecten en notities op de kaart staan meteen open.
 - **Scherm aan laten**: je scherm gaat niet op slot zolang Brein openstaat. Niet elk apparaat staat dit toe.
 - **Bijgewerkt**: wanneer de app je brein voor het laatst ophaalde, de datum `bijgewerkt` uit je `brein.json`, en sinds wanneer dit apparaat deze versie van de app heeft. Met **Zoek nu** kijkt de app meteen of er een nieuwe versie is, en laadt hij die.
 
-Op de kaart klapt **Werkstand** al je lopende projecten open. **Verras me** springt naar een willekeurig idee, een gedachte of een notitie.
+Op de kaart klapt **Alles open** in één keer alle takken, projecten en notities open. Tik nog eens om de kaart terug te zetten zoals hij was. **Verras me** springt naar een willekeurig idee, een gedachte of een notitie.
 
 ## Je eigen brein koppelen
 
