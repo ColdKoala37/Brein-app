@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brein</title>
 <meta name="description" content="Brein: je projecten, ideeën en gedachten op zwart, met per project waar je staat en wat de volgende stap is.">
@@ -300,6 +301,8 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .schak[aria-checked=true]{background:#7CF29A}
 .schak[aria-checked=true]::after{transform:translateX(20px)}
 .schak:disabled{opacity:.35;cursor:default}
+.iwaarde{flex:none;max-width:55%;font-size:15px;line-height:20px;font-weight:600;color:#F5F6F7;text-align:right}
+.iwaarde.rood{color:#FF8A80}
 .koppelrij{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin-top:8px;padding:10px 14px;border:1px solid #2A2A2E;border-radius:14px;background:#000;color:#F5F6F7;text-align:left}
 .tklein .inhoud{zoom:.9}
 .tgroot .inhoud{zoom:1.15}
@@ -315,7 +318,10 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <div class="irij"><span class="itxt"><span class="ititel" id="l-wakker">Scherm aan laten</span><span class="isub" id="s-wakker">Je scherm gaat niet op slot zolang Brein openstaat</span></span><button id="v-wakker" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-wakker" aria-describedby="s-wakker"></button></div>
 <p class="igroep">Koppeling</p>
 <button id="v-koppel" class="koppelrij" type="button" aria-haspopup="dialog"><span class="itxt"><span class="ititel">Koppeling met GitHub</span><span class="isub" id="v-koppel-sub"></span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-<p id="v-versie" class="veilig"></p>
+<p class="igroep">Bijgewerkt</p>
+<div id="r-opgehaald" class="irij"><span class="itxt"><span class="ititel">Je brein opgehaald</span><span class="isub" id="s-opgehaald">Elke minuut, zolang Brein openstaat</span></span><span id="v-opgehaald" class="iwaarde"></span></div>
+<div id="r-inhoud" class="irij"><span class="itxt"><span class="ititel">Inhoud bijgewerkt</span><span class="isub">De datum die Claude in brein.json zet</span></span><span id="v-inhoud" class="iwaarde"></span></div>
+<div class="irij"><span class="itxt"><span class="ititel">App-versie</span><span class="isub" id="v-appsinds"></span></span><span id="v-versie" class="iwaarde"></span></div>
 <button id="i-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </div>
@@ -354,7 +360,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 
 <script>
 {
-const VERSIE = '2026.12.21.2';
+const VERSIE = '2026.12.21.3';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -468,6 +474,19 @@ const wanneer = (t) => {
   if (d.toDateString() === gister.toDateString()) return 'gisteren ' + uur;
   return d.getDate() + ' ' + MAANDEN[d.getMonth()].slice(0, 3) + ' ' + uur;
 };
+const wanneerLang = (t) => {
+  const d = new Date(t), nu = new Date(), w = wanneer(t);
+  if (d.toDateString() === nu.toDateString()) return 'vandaag ' + w;
+  return d.getFullYear() === nu.getFullYear() ? w : d.getDate() + ' ' + MAANDEN[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear();
+};
+const KEY_APPV = 'brein.appversie';
+const appSinds = (function () {
+  const a = store.get(KEY_APPV);
+  if (a && a.v === VERSIE && typeof a.t === 'number') return a.t;
+  const t = Date.now();
+  store.set(KEY_APPV, { v: VERSIE, t: t });
+  return t;
+})();
 const WAARSCHUW = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/></svg>';
 function zetSub() {
   let h = esc(subTekst()), kort = h;
@@ -477,15 +496,29 @@ function zetSub() {
     h = knop(eigen ? 'Niet ververst sinds ' + wanneer(opgehaald) : 'Je brein laadt niet');
     kort = knop(eigen ? 'Niet ververst' : 'Laadt niet');
   }
+  if (!$('isheet').hidden) vulBijgewerkt();
   if (h + kort === vorigeSub) return;
   vorigeSub = h + kort;
   $('l-sub').innerHTML = h;
   $('k-sub').innerHTML = h;
   $('s-sub').innerHTML = kort;
 }
+const woorden = (q) => norm(q).split(/\s+/).filter(Boolean);
+/* Markeer elk zoekwoord, ook als de accenten verschillen */
 const markeer = (t, q) => {
-  const s = String(t || ''), i = q ? s.toLowerCase().indexOf(q.toLowerCase()) : -1;
-  return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
+  const s = String(t || ''), w = woorden(q || '');
+  if (!w.length) return esc(s);
+  const n = norm(s), basis = n.length === s.length ? n : s.toLowerCase();
+  if (basis.length !== s.length) return esc(s);
+  const r = [];
+  w.forEach((x) => { let i = basis.indexOf(x); while (i >= 0) { r.push([i, i + x.length]); i = basis.indexOf(x, i + x.length); } });
+  if (!r.length) return esc(s);
+  r.sort((a, b) => a[0] - b[0]);
+  const m = [];
+  r.forEach((x) => { const l = m[m.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else m.push([x[0], x[1]]); });
+  let uit = '', pos = 0;
+  m.forEach((x) => { uit += esc(s.slice(pos, x[0])) + '<mark>' + esc(s.slice(x[0], x[1])) + '</mark>'; pos = x[1]; });
+  return uit + esc(s.slice(pos));
 };
 
 const ui = { view: 'projecten', basis: 'projecten', sel: null, pfilter: 'loopt', pview: 'lijst', ifilter: 'alles', sfilter: 'alles' };
@@ -588,21 +621,35 @@ function stroomHtml() {
   });
   return h + '</ol>';
 }
+/* Zoeken: een item telt als elk woord erin voorkomt, ook verspreid over titel, velden en notities.
+   Een notitie telt als elk woord in die notitie of in de titel van het item staat, en minstens één in de notitie. */
 function zoekResultaten(q) {
-  const w = norm(q), res = [];
-  if (!w) return res;
+  const w = woorden(q), res = [];
+  if (!w.length) return res;
+  const alle = (t) => w.every((x) => t.indexOf(x) >= 0);
+  const een = (t) => w.some((x) => t.indexOf(x) >= 0);
+  const telt = (t) => w.filter((x) => t.indexOf(x) >= 0).length;
   items.forEach((it) => {
-    const velden = [it.titel, it.waar, it.volgende, it.tekst];
-    let raak = -1;
-    for (let i = 0; i < velden.length; i += 1) { if (velden[i] && norm(velden[i]).indexOf(w) >= 0) { raak = i; break; } }
-    if (raak >= 0) res.push({ groep: isProject(it) ? 'Projecten' : (isIdee(it) ? 'Ideeën' : (isGedachte(it) ? 'Gedachten' : 'Overig')), it: it, tekst: raak === 0 ? (it.volgende || it.tekst || it.waar) : velden[raak] });
-    it.notities.forEach((n) => { if (norm(n.tekst).indexOf(w) >= 0) res.push({ groep: 'Notities', it: it, tekst: n.tekst, datum: n.datum }); });
+    const velden = [it.titel, it.waar, it.volgende, it.tekst], nv = velden.map(norm), titel = nv[0];
+    const notes = it.notities.map((n) => ({ n: n, t: norm(n.tekst) }));
+    const raakNotities = notes.filter((x) => een(x.t) && alle(titel + ' ' + x.t));
+    const veldTekst = nv.join(' ');
+    if (alle(veldTekst) || (!raakNotities.length && alle(veldTekst + ' ' + notes.map((x) => x.t).join(' ')))) {
+      let best = -1, score = 0;
+      nv.forEach((t, i) => { const c = telt(t); if (c > score) { score = c; best = i; } });
+      let tekst = '';
+      if (best > 0) tekst = velden[best];
+      else if (best === 0) tekst = it.volgende || it.tekst || it.waar;
+      else { const x = notes.find((y) => een(y.t)); tekst = x ? x.n.tekst : ''; }
+      res.push({ groep: isProject(it) ? 'Projecten' : (isIdee(it) ? 'Ideeën' : (isGedachte(it) ? 'Gedachten' : 'Overig')), it: it, tekst: tekst });
+    }
+    raakNotities.forEach((x) => { res.push({ groep: 'Notities', it: it, tekst: x.n.tekst, datum: x.n.datum }); });
   });
   return res;
 }
 function zoekHtml() {
   const q = $('q').value.trim();
-  if (!q) return leeg('Zoek in titels, waar je staat, volgende stappen, omschrijvingen en notities.');
+  if (!q) return leeg('Zoek in titels, waar je staat, volgende stappen, omschrijvingen en notities. Met meer woorden vind je alles waarin elk woord voorkomt.');
   const res = zoekResultaten(q);
   if (!res.length) return leeg('Niets gevonden voor "' + q + '".');
   let h = '';
@@ -1285,6 +1332,17 @@ function wakker(handmatig) {
   }, () => { if (handmatig) $('s-wakker').textContent = 'Je apparaat staat dit nu niet toe.'; });
 }
 function slaap() { if (wakeLock) { wakeLock.release().catch(() => { /* al vrijgegeven */ }); wakeLock = null; } }
+function vulBijgewerkt() {
+  const oud = achter();
+  $('r-opgehaald').hidden = !inst;
+  $('v-opgehaald').textContent = opgehaald && bron === 'eigen' ? wanneerLang(opgehaald) : 'Nog niet';
+  $('v-opgehaald').className = 'iwaarde' + (oud ? ' rood' : '');
+  $('s-opgehaald').textContent = oud ? 'Verversen lukt nu niet. Tik bij Koppeling op Nu verversen.' : 'Elke minuut, zolang Brein openstaat';
+  $('r-inhoud').hidden = !(bron === 'eigen' && B && datum(B.bijgewerkt));
+  $('v-inhoud').textContent = B ? datum(B.bijgewerkt) : '';
+  $('v-versie').textContent = VERSIE;
+  $('v-appsinds').textContent = 'Op dit apparaat sinds ' + wanneerLang(appSinds);
+}
 function vulInstellingen() {
   $('v-start').value = vk.start;
   Array.prototype.forEach.call($('v-tekst').querySelectorAll('button'), (b) => { b.setAttribute('aria-pressed', String(b.getAttribute('data-w') === vk.tekst)); });
@@ -1294,7 +1352,7 @@ function vulInstellingen() {
   $('v-wakker').setAttribute('aria-checked', String(kanWakker && vk.wakker));
   $('s-wakker').textContent = kanWakker ? 'Je scherm gaat niet op slot zolang Brein openstaat' : 'Niet beschikbaar op dit apparaat';
   $('v-koppel-sub').textContent = inst ? 'Gekoppeld met ' + inst.eig + '/' + inst.ops + (achter() ? ', maar verversen lukt nu niet' : '') : 'Niet gekoppeld; je ziet het voorbeeld';
-  $('v-versie').textContent = 'Versie ' + VERSIE;
+  vulBijgewerkt();
 }
 function openInstellingen() {
   iterug = document.activeElement;

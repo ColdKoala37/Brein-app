@@ -1,0 +1,32 @@
+# Tests
+
+Deze tests openen de app in Chromium op het formaat van een telefoon, een iPad en een pc. Ze starten een eigen webserver en bootsen `api.github.com` na. Ze gebruiken alleen `voorbeeld.json`, dus nooit een echt brein of een echte sleutel.
+
+GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de opslagplaats. Een groen vinkje bij een versie betekent dat alles werkt, een rood kruisje dat er iets stuk is.
+
+| Test | Wat hij controleert |
+| :- | :- |
+| `test_projecten_op_telefoon` | Projectkaarten, filters, de projectpagina en terug |
+| `test_ideeen_zonder_extra_ruimte` | Ideekaartjes, vastgezet bovenaan, geen extra ruimte boven de titel |
+| `test_stroom_filters` | De stroom en het filter Gedachten |
+| `test_pc_drie_kolommen_en_bord` | Drie kolommen op de pc en het bord |
+| `test_kaart_overlapt_niet` | De kaart: alle takken open zonder overlap, en Werkstand |
+| `test_zoeken_op_meer_woorden` | Zoeken op één en meer woorden, en het markeren |
+| `test_eigen_brein_en_instellingen` | Je eigen brein laden, Bijgewerkt in de instellingen, voorkeuren bewaren |
+| `test_melding_bij_verlopen_sleutel` | De melding Niet ververst sinds, en dat hij weer verdwijnt |
+| `test_korte_storing_eerst_zonder_melding` | Bij een korte storing pas na vijf minuten een melding |
+| `test_opent_zonder_internet` | Openen zonder internet, met je laatst geladen brein |
+| `test_service_worker_laat_nieuwe_versie_door` | Een nieuwe versie komt ook met de offline-laag binnen |
+| `test_nieuwe_versie_laadt_vanzelf` | De app laadt een nieuwe versie vanzelf, zonder herlaadlus |
+| `test_alleen_eigen_site_en_github` | De app praat alleen met zichzelf en met GitHub |
+| `test_beveiligingsregel_blokkeert_andere_sites` | De beveiligingsregel blokkeert andere sites |
+
+## Zelf draaien
+
+```
+pip install -r tests/requirements.txt
+python -m playwright install chromium
+python -m pytest tests
+```
+
+Heb je al Chrome of Chromium, zet dan `BREIN_CHROME` op het pad ervan, bijvoorbeeld `/usr/bin/google-chrome`.
