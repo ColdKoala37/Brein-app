@@ -17,9 +17,23 @@ Tik op een kaart voor alle details en notities. Op een telefoon staan de tabblad
 
 1. Open de app via GitHub Pages, bijvoorbeeld `https://<gebruiker>.github.io/Brein-app/`.
 2. Zet hem op je beginscherm. Op iPhone en iPad: Safari, Deel, Zet op beginscherm. Open de app daarna via het icoon.
-3. Tik op het instellingenicoon en vul je GitHub-gebruiker, opslagplaats, bestand en leessleutel in.
+3. Tik op het instellingenicoon, kies Koppeling met GitHub en vul je GitHub-gebruiker, opslagplaats, bestand en leessleutel in.
+
+Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Een nieuwe versie van de app laadt hij vanzelf, zodra je hem even niet gebruikt. Opnieuw starten is dus niet nodig.
 
 Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van zaken, volgende stappen, omschrijvingen en notities. Op de kaart schuif je met één vinger en zoom je met twee. Op een computer sleep je met de muis en zoom je met Ctrl en het scrollwiel.
+
+## Instellingen
+
+Het instellingenicoon opent deze opties. Ze gelden per apparaat.
+
+- **Startscherm**: het tabblad waarmee Brein opent, of het tabblad dat je het laatst gebruikte.
+- **Tekstgrootte**: klein, normaal of groot, voor de lijsten en de pagina's van projecten, ideeën en gedachten.
+- **Stil en klaar verbergen**: stille en afgeronde projecten verdwijnen overal.
+- **Kaart opent in Werkstand**: de kaart begint met je lopende projecten.
+- **Scherm aan laten**: je scherm gaat niet op slot zolang Brein openstaat. Niet elk apparaat staat dit toe.
+
+Op de kaart klapt **Werkstand** al je lopende projecten open. **Verras me** springt naar een willekeurig idee, een gedachte of een notitie.
 
 ## Je eigen brein koppelen
 
@@ -81,6 +95,10 @@ Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van
 
 Zet de bestanden in een openbare opslagplaats en kies in de instellingen bij Pages voor Deploy from a branch, met `main` en `/ (root)`.
 
+Verhoog bij elke nieuwe versie `VERSIE` bovenaan het script in `index.html`, bijvoorbeeld van `2026.12.19` naar `2026.12.20`. Open apps zien dan dat er een nieuwe versie is en laden zichzelf opnieuw.
+
 ## Licenties
 
 De lettertypes Inter en Space Grotesk vallen onder de SIL Open Font License; zie de map `fonts`.
+
+Het brein-icoon is de emoji Brain uit [Noto Emoji](https://github.com/googlefonts/noto-emoji) van Google, onder de Apache-licentie 2.0; zie `LICENSE-icoon.txt`.

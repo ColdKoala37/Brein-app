@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Brein">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icoon-192.png">
-<link rel="apple-touch-icon" href="icoon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icoon-192.png?v=3">
+<link rel="apple-touch-icon" href="icoon-180.png?v=3">
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
@@ -45,7 +45,9 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .acts{flex:none;display:flex;align-items:center;gap:8px}
 .rij{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{height:36px;padding:0 13px;border:1px solid #2A2A2E;border-radius:18px;background:#000;color:#F5F6F7;font-size:14px;font-weight:600;white-space:nowrap}
+.chips.schuif{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:calc(0px - env(safe-area-inset-right) - 16px);padding-right:16px}
+.chips.schuif::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 13px;border:1px solid #2A2A2E;border-radius:18px;background:#000;color:#F5F6F7;font-size:14px;font-weight:600;white-space:nowrap}
 .chip span{opacity:.7}
 .seg{flex:none;display:flex;padding:3px;border-radius:12px;background:#141416}
 .seg button{height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#8E939A;font-size:14px;font-weight:600}
@@ -94,7 +96,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <div class="merk"><span class="logo" aria-hidden="true"></span><span>Brein</span></div>
 <button id="s-zoek" class="szoek" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Zoek in je brein</span></button>
 <nav id="s-nav" class="snav" aria-label="Hoofdmenu"></nav>
-<div class="svoet"><p id="s-sub" class="sub"></p><button id="s-gear" class="sgear" type="button" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>Instellingen</button></div>
+<div class="svoet"><p id="s-sub" class="sub"></p><button id="s-gear" class="sgear" type="button" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path stroke-linejoin="round" d="M10.42 4.57L10.78 2.07L13.22 2.07L13.58 4.57L16.14 5.63L18.16 4.12L19.88 5.84L18.37 7.86L19.43 10.42L21.93 10.78L21.93 13.22L19.43 13.58L18.37 16.14L19.88 18.16L18.16 19.88L16.14 18.37L13.58 19.43L13.22 21.93L10.78 21.93L10.42 19.43L7.86 18.37L5.84 19.88L4.12 18.16L5.63 16.14L4.57 13.58L2.07 13.22L2.07 10.78L4.57 10.42L5.63 7.86L4.12 5.84L5.84 4.12L7.86 5.63Z"/><circle cx="12" cy="12" r="3"/></svg>Instellingen</button></div>
 </aside>
 
 <style>
@@ -149,7 +151,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <div><h1 id="l-titel">Projecten</h1><p id="l-sub" class="sub">Laden…</p></div>
 <div class="acts smal">
 <button id="b-zoek" class="round" type="button" aria-label="Zoeken" title="Zoeken"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-<button id="b-gear" class="round" type="button" aria-label="Instellingen" title="Instellingen" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+<button id="b-gear" class="round" type="button" aria-label="Instellingen" title="Instellingen" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path stroke-linejoin="round" d="M10.42 4.57L10.78 2.07L13.22 2.07L13.58 4.57L16.14 5.63L18.16 4.12L19.88 5.84L18.37 7.86L19.43 10.42L21.93 10.78L21.93 13.22L19.43 13.58L18.37 16.14L19.88 18.16L18.16 19.88L16.14 18.37L13.58 19.43L13.22 21.93L10.78 21.93L10.42 19.43L7.86 18.37L5.84 19.88L4.12 18.16L5.63 16.14L4.57 13.58L2.07 13.22L2.07 10.78L4.57 10.42L5.63 7.86L4.12 5.84L5.84 4.12L7.86 5.63Z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </div>
 </div>
 <div id="l-zoekrij" class="zoekrij" hidden>
@@ -205,20 +207,27 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .kproject{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:13px;font-size:15px;font-weight:600}
 .kitem{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:12px;background:#0D0D0D;font-size:14px;font-weight:600}
 .stil{font-size:12px;font-weight:400;color:#8E939A}
+.kl{display:block;max-width:230px;overflow:hidden;text-overflow:ellipsis}
 .more{display:inline-flex}.more[hidden]{display:none}
 .ktoggle{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:11px;background:#000;font-size:13px;font-weight:600}
-.kdetail{width:160px;white-space:normal;padding:9px 12px 10px;border-radius:12px;background:#0A0A0A}
+.kdetail{width:180px;white-space:normal;padding:9px 12px 10px;border-radius:12px;background:#0A0A0A}
 .kdetail b{display:block;font-size:12px;line-height:16px}
 .kdetail span{display:block;margin-top:2px;font-size:13px;line-height:18px}
-.knote{width:150px;white-space:normal;padding:8px 10px;border-radius:10px;border:0;background:#121214}
+.knote{width:180px;white-space:normal;padding:8px 10px;border-radius:10px;border:0;background:#121214}
 .knote small{display:block;font-size:12px;line-height:16px;color:#8E939A}
 .knote small:empty{display:none}
 .knote span{display:block;margin-top:1px;font-size:13px;line-height:17px;color:#E6E8EB}
 .kbreed .kroot{width:124px;height:124px;font-size:21px}
-.kbreed .kdetail{width:190px}
-.kbreed .knote{width:170px}
-.zoom{position:absolute;right:calc(env(safe-area-inset-right) + 14px);bottom:14px;display:flex;flex-direction:column;gap:8px}
-.zoom .round{background:#0A0A0A}
+.kbreed .kdetail{width:210px}
+.kbreed .knote{width:200px}
+.kknoppen{position:absolute;right:calc(env(safe-area-inset-right) + 14px);bottom:14px;display:flex;gap:8px}
+.kknop{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border:1px solid #2A2A2E;border-radius:22px;background:#0A0A0A;color:#F5F6F7;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.7)}
+.kknop .kgroen{color:#7CF29A}
+.kknop .kgeel{color:#FFD447}
+.kknop[aria-pressed=true]{background:#7CF29A;border-color:#7CF29A;color:#000}
+.kknop[aria-pressed=true] .kgroen{color:#000}
+.n.verrast{outline:2px solid #FFD447;outline-offset:4px;animation:puls 1.1s ease-in-out 3}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(255,212,71,0)}50%{box-shadow:0 0 0 12px rgba(255,212,71,.3)}}
 </style>
 <section id="kaart" class="pane" aria-labelledby="k-titel" hidden>
 <header class="bar nosel">
@@ -227,7 +236,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <div class="acts">
 <button id="overview" class="round" type="button" aria-label="Toon het hele brein" title="Toon het hele brein"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.5"/></svg></button>
 <button id="collapse" class="round" type="button" aria-label="Klap alles in" title="Klap alles in"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M10 14l-7 7M14 10l7-7"/></svg></button>
-<button id="k-gear" class="round smal" type="button" aria-label="Instellingen" title="Instellingen" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+<button id="k-gear" class="round smal" type="button" aria-label="Instellingen" title="Instellingen" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path stroke-linejoin="round" d="M10.42 4.57L10.78 2.07L13.22 2.07L13.58 4.57L16.14 5.63L18.16 4.12L19.88 5.84L18.37 7.86L19.43 10.42L21.93 10.78L21.93 13.22L19.43 13.58L18.37 16.14L19.88 18.16L18.16 19.88L16.14 18.37L13.58 19.43L13.22 21.93L10.78 21.93L10.42 19.43L7.86 18.37L5.84 19.88L4.12 18.16L5.63 16.14L4.57 13.58L2.07 13.22L2.07 10.78L4.57 10.42L5.63 7.86L4.12 5.84L5.84 4.12L7.86 5.63Z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </div>
 </div>
 </header>
@@ -235,9 +244,9 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <div id="vp" role="region" aria-label="Mindmap van je brein">
 <div id="canvas"><div id="origin"><svg id="links" aria-hidden="true"></svg></div></div>
 </div>
-<div class="zoom">
-<button id="zin" class="round" type="button" aria-label="Inzoomen" title="Inzoomen"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-<button id="zout" class="round" type="button" aria-label="Uitzoomen" title="Uitzoomen"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<div class="kknoppen">
+<button id="werkstand" class="kknop" type="button" aria-pressed="false"><svg class="kgroen" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg><span>Werkstand</span></button>
+<button id="verras" class="kknop" type="button"><svg class="kgeel" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg><span>Verras me</span></button>
 </div>
 </div>
 </section>
@@ -247,6 +256,8 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 #toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:20;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1C1C1E;color:#F5F6F7;font-size:14px;line-height:20px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 .breed #toast{bottom:24px}
+.opkaart #toast{bottom:calc(env(safe-area-inset-bottom) + 146px)}
+.breed.opkaart #toast{bottom:84px}
 </style>
 <nav id="tabs" class="nosel" aria-label="Hoofdmenu"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -273,7 +284,39 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .hulp li{margin:5px 0}
 .veilig{margin:14px 0 0;font-size:13px;line-height:19px;color:#8E939A}
 .close{position:absolute;top:14px;right:14px}
+.ikop{margin:20px 0 2px;font-size:13px;line-height:18px;font-weight:600;color:#8E939A}
+.irij{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:10px 0;border-bottom:1px solid #1C1C1E}
+.irij.stapel{flex-direction:column;align-items:stretch;gap:10px}
+.irij.stapel .itxt{flex:none}
+.irij.stapel .seg button{flex:1}
+.itxt{flex:1 1 150px;min-width:0}
+.ititel{display:block;font-size:15px;line-height:20px;font-weight:600;color:#F5F6F7}
+.isub{display:block;margin-top:2px;font-size:13px;line-height:18px;color:#8E939A}
+.iselect{flex:none;height:40px;padding:0 10px;border:1px solid #2A2A2E;border-radius:10px;background:#000;color:#F5F6F7;font:inherit;font-size:16px}
+.schak{flex:none;position:relative;width:51px;height:31px;padding:0;border:0;border-radius:16px;background:#3A3A3E;transition:background .2s}
+.schak::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .2s}
+.schak[aria-checked=true]{background:#7CF29A}
+.schak[aria-checked=true]::after{transform:translateX(20px)}
+.schak:disabled{opacity:.35;cursor:default}
+.koppelrij{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin-top:8px;padding:10px 14px;border:1px solid #2A2A2E;border-radius:14px;background:#000;color:#F5F6F7;text-align:left}
+.tklein .inhoud{zoom:.9}
+.tgroot .inhoud{zoom:1.15}
 </style>
+<div id="isheet" class="sheet" hidden>
+<div id="ipanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="isheet-t" tabindex="-1">
+<h2 id="isheet-t">Instellingen</h2>
+<p class="ikop">Weergave</p>
+<div class="irij"><span class="itxt"><span class="ititel" id="l-start">Startscherm</span><span class="isub">Welk tabblad opent als je Brein start</span></span><select id="v-start" class="iselect" aria-labelledby="l-start"><option value="laatst">Laatst geopend</option><option value="projecten">Projecten</option><option value="ideeen">Ideeën</option><option value="stroom">Stroom</option><option value="kaart">Kaart</option></select></div>
+<div class="irij stapel"><span class="itxt"><span class="ititel" id="l-tekst">Tekstgrootte</span><span class="isub">Voor de lijsten en de pagina's van projecten, ideeën en gedachten</span></span><div id="v-tekst" class="seg" role="group" aria-labelledby="l-tekst"><button type="button" data-w="klein" aria-pressed="false">Klein</button><button type="button" data-w="normaal" aria-pressed="true">Normaal</button><button type="button" data-w="groot" aria-pressed="false">Groot</button></div></div>
+<div class="irij"><span class="itxt"><span class="ititel" id="l-verberg">Stil en klaar verbergen</span><span class="isub">Stille en afgeronde projecten verdwijnen overal</span></span><button id="v-verberg" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-verberg"></button></div>
+<div class="irij"><span class="itxt"><span class="ititel" id="l-kwerk">Kaart opent in Werkstand</span><span class="isub">De kaart begint met je lopende projecten</span></span><button id="v-kwerk" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-kwerk"></button></div>
+<div class="irij"><span class="itxt"><span class="ititel" id="l-wakker">Scherm aan laten</span><span class="isub" id="s-wakker">Je scherm gaat niet op slot zolang Brein openstaat</span></span><button id="v-wakker" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-wakker" aria-describedby="s-wakker"></button></div>
+<p class="ikop">Koppeling</p>
+<button id="v-koppel" class="koppelrij" type="button" aria-haspopup="dialog"><span class="itxt"><span class="ititel">Koppeling met GitHub</span><span class="isub" id="v-koppel-sub"></span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<p id="v-versie" class="veilig"></p>
+<button id="i-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</div>
 <div id="sheet" class="sheet" hidden>
 <div id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-t" tabindex="-1">
 <h2 id="sheet-t">Koppel je brein</h2>
@@ -301,6 +344,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <li>Klik op Generate token, kopieer de sleutel en plak hem hierboven.</li>
 </ol>
 </details>
+<p class="veilig">Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Een nieuwe versie van de app laadt hij vanzelf, zodra je hem even niet gebruikt.</p>
 <p class="veilig">De sleutel blijft op dit apparaat en gaat alleen naar GitHub. Hij kan je bestand lezen, niet wijzigen.</p>
 <button id="b-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
@@ -308,6 +352,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 
 <script>
 {
+const VERSIE = '2026.12.20.2';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -354,8 +399,19 @@ const dagLabel = (s) => {
 };
 const make = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; };
 const app = $('app');
+const KEY_VK = 'brein.voorkeuren', TEKST = { klein: 0.9, normaal: 1, groot: 1.15 };
+const vk = (function () {
+  const v = store.get(KEY_VK) || {}, o = { start: 'laatst', tekst: 'normaal', verberg: false, kaartWerk: false, wakker: false };
+  if (['laatst', 'projecten', 'ideeen', 'stroom', 'kaart'].indexOf(v.start) >= 0) o.start = v.start;
+  if (TEKST[v.tekst]) o.tekst = v.tekst;
+  o.verberg = v.verberg === true; o.kaartWerk = v.kaartWerk === true; o.wakker = v.wakker === true;
+  return o;
+})();
+const bewaarVk = () => store.set(KEY_VK, vk);
+const pasTekstToe = () => { app.classList.toggle('tklein', vk.tekst === 'klein'); app.classList.toggle('tgroot', vk.tekst === 'groot'); };
+pasTekstToe();
 
-let B = null, bron = '', sig = '', takken = [], items = [], byId = {}, takById = {};
+let B = null, bron = '', sig = '', takken = [], items = [], byId = {}, takById = {}, verborgen = 0;
 
 function prep(b) {
   takken = []; takById = {};
@@ -377,6 +433,14 @@ function prep(b) {
     x.laatst = [x.sinds].concat(notities.map((n) => n.datum)).filter(Boolean).sort().pop() || '';
     items.push(x); byId[id] = x;
   });
+  verborgen = 0;
+  if (vk.verberg) {
+    const voor = items.length;
+    items = items.filter((it) => !isRust(it));
+    verborgen = voor - items.length;
+    byId = {};
+    items.forEach((it) => { byId[it.id] = it; });
+  }
 }
 const kleurVan = (it) => (takById[it.tak] ? takById[it.tak].kleur : '#FFFFFF');
 const kleurTak = (id) => (takById[id] ? takById[id].kleur : STANDAARD[id]);
@@ -404,16 +468,16 @@ const ui = { view: 'projecten', basis: 'projecten', sel: null, pfilter: 'loopt',
   if (['loopt', 'stil', 'klaar', 'alles'].indexOf(u.pfilter) >= 0) ui.pfilter = u.pfilter;
   if (['lijst', 'bord'].indexOf(u.pview) >= 0) ui.pview = u.pview;
   if (['alles', 'vast'].indexOf(u.ifilter) >= 0) ui.ifilter = u.ifilter;
-  if (['alles', 'gedachten', 'notities'].indexOf(u.sfilter) >= 0) ui.sfilter = u.sfilter;
+  if (['alles', 'projecten', 'ideeen', 'gedachten', 'notities'].indexOf(u.sfilter) >= 0) ui.sfilter = u.sfilter;
 })();
 const bewaarUi = () => store.set(KEY_UI, { basis: ui.basis, pfilter: ui.pfilter, pview: ui.pview, ifilter: ui.ifilter, sfilter: ui.sfilter });
 const mq = window.matchMedia ? window.matchMedia('(min-width: 900px)') : { matches: false };
 const isBreed = () => !!mq.matches;
 
-function chipsHtml(soort, opties, actief, kleur) {
-  return '<div class="chips" role="group" aria-label="Filter">' + opties.map((o) => {
-    const on = o[0] === actief;
-    return '<button type="button" class="chip" data-f="' + soort + '" data-w="' + o[0] + '" aria-pressed="' + on + '"' + (on ? ' style="background:' + kleur + ';border-color:' + kleur + ';color:#000"' : '') + '>' + esc(o[1]) + (o[2] == null ? '' : ' <span>' + o[2] + '</span>') + '</button>';
+function chipsHtml(soort, opties, actief, kleur, extra) {
+  return '<div class="chips' + (extra ? ' ' + extra : '') + '" role="group" aria-label="Filter">' + opties.map((o) => {
+    const on = o[0] === actief, kl = o[3] || kleur;
+    return '<button type="button" class="chip" data-f="' + soort + '" data-w="' + o[0] + '" aria-pressed="' + on + '"' + (on ? ' style="background:' + kl + ';border-color:' + kl + ';color:#000"' : '') + '>' + esc(o[1]) + (o[2] == null ? '' : ' <span>' + o[2] + '</span>') + '</button>';
   }).join('') + '</div>';
 }
 function segHtml() {
@@ -430,10 +494,10 @@ function projectKaart(it) {
     '<span class="meta">' + notitiesTekst(it) + '</span></a>';
 }
 function zichtbareProjecten() {
-  return items.filter(isProject).filter((it) => ui.pfilter === 'alles' || statusVan(it) === ui.pfilter).sort(opRecent);
+  return items.filter(isProject).filter((it) => vk.verberg || ui.pfilter === 'alles' || statusVan(it) === ui.pfilter).sort(opRecent);
 }
 function projectenHtml() {
-  if (!items.some(isProject)) return leeg('Nog geen projecten. Stuur Claude een foto of tekst over een project, dan verschijnt het hier.');
+  if (!items.some(isProject)) return leeg(verborgen ? 'Er lopen nu geen projecten. Stille en afgeronde projecten zijn verborgen in de instellingen.' : 'Nog geen projecten. Stuur Claude een foto of tekst over een project, dan verschijnt het hier.');
   const lijst = zichtbareProjecten();
   if (!lijst.length) return leeg('Geen projecten met deze status.');
   return '<div class="kaarten">' + lijst.map(projectKaart).join('') + '</div>';
@@ -445,7 +509,7 @@ function bordHtml() {
     ['Loopt', DOT.loopt, proj.filter((it) => statusVan(it) === 'loopt').sort(opRecent), 'Niets dat loopt.'],
     ['Stil', DOT.stil, proj.filter((it) => it.status === 'stil').sort(opRecent), 'Niets stilgelegd.'],
     ['Klaar', DOT.klaar, proj.filter((it) => it.status === 'klaar').sort(opRecent), 'Nog niets afgerond.']
-  ];
+  ].filter((c) => !vk.verberg || (c[0] !== 'Stil' && c[0] !== 'Klaar'));
   return '<div class="bord">' + kolommen.map((c) => '<section class="kolom"><h2><span class="dot" aria-hidden="true" style="background:' + c[1] + '"></span><span>' + c[0] + '</span><span>' + c[2].length + '</span></h2>' +
     (c[2].length ? c[2].map((it) => {
       const k = kleurVan(it), rust = isRust(it), sub = it.volgende || it.tekst || it.waar;
@@ -468,24 +532,27 @@ function ideeenHtml() {
 }
 function stroomItems(f) {
   const uit = [];
+  const past = (it) => f === 'alles' || f === 'notities' || (f === 'projecten' && isProject(it)) || (f === 'ideeen' && isIdee(it)) || (f === 'gedachten' && isGedachte(it));
   items.forEach((it) => {
+    if (!past(it)) return;
     const k = kleurVan(it);
     if (f !== 'notities') {
       if (isGedachte(it)) uit.push({ datum: it.sinds || (it.notities[0] ? it.notities[0].datum : ''), volg: 0, it: it, k: k, label: 'Gedachte', titel: it.titel, sub: it.tekst || it.waar });
-      else if (f === 'alles' && isIdee(it)) uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: 'Idee', titel: it.titel, sub: it.tekst });
-      else if (f === 'alles' && isProject(it) && it.sinds) uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: 'Nieuw project', titel: it.titel, sub: '' });
-      else if (f === 'alles' && !isProject(it) && !isIdee(it) && !isGedachte(it)) uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: soortNaam(it), titel: it.titel, sub: it.tekst });
+      else if (isIdee(it)) uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: 'Idee', titel: it.titel, sub: it.tekst });
+      else if (isProject(it)) { if (it.sinds) uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: 'Nieuw project', titel: it.titel, sub: '' }); }
+      else uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: soortNaam(it), titel: it.titel, sub: it.tekst });
     }
-    if (f !== 'gedachten') it.notities.forEach((n) => { uit.push({ datum: n.datum, volg: n.i + 1, it: it, k: k, label: it.titel + ', notitie', titel: n.tekst, sub: '' }); });
+    it.notities.forEach((n) => { uit.push({ datum: n.datum, volg: n.i + 1, it: it, k: k, label: it.titel + ', notitie', titel: n.tekst, sub: '' }); });
   });
   return uit.sort((a, b) => {
     if (a.datum !== b.datum) { if (!a.datum) return 1; if (!b.datum) return -1; return a.datum < b.datum ? 1 : -1; }
     return b.volg - a.volg;
   });
 }
+const LEEG_STROOM = { alles: 'Nog niets in de stroom.', projecten: 'Nog niets over projecten.', ideeen: 'Nog geen ideeën. Stuur Claude een idee, dan komt het hier.', gedachten: 'Nog geen gedachten. Stuur Claude een gedachte, dan komt die hier.', notities: 'Nog geen notities.' };
 function stroomHtml() {
   const lijst = stroomItems(ui.sfilter);
-  if (!lijst.length) return leeg(ui.sfilter === 'gedachten' ? 'Nog geen gedachten. Stuur Claude een gedachte, dan komt die hier.' : 'Nog niets in de stroom.');
+  if (!lijst.length) return leeg(LEEG_STROOM[ui.sfilter] || LEEG_STROOM.alles);
   let h = '', huidige = null;
   lijst.forEach((e) => {
     if (e.datum !== huidige) { if (huidige !== null) h += '</ol>'; huidige = e.datum; h += '<h2 class="dag">' + esc(dagLabel(e.datum)) + '</h2><ol class="stroom">'; }
@@ -533,7 +600,7 @@ function renderLijst() {
   if (!B) body = leeg('Laden…');
   else if (v === 'projecten') {
     const p = items.filter(isProject), tel = (s) => p.filter((it) => statusVan(it) === s).length;
-    rij = segHtml() + chipsHtml('pfilter', [['loopt', 'Loopt', tel('loopt')], ['stil', 'Stil', tel('stil')], ['klaar', 'Klaar', tel('klaar')], ['alles', 'Alles', p.length]], ui.pfilter, kleurTak('projecten') || '#FF8A4C');
+    rij = segHtml() + (vk.verberg ? '' : chipsHtml('pfilter', [['loopt', 'Loopt', tel('loopt')], ['stil', 'Stil', tel('stil')], ['klaar', 'Klaar', tel('klaar')], ['alles', 'Alles', p.length]], ui.pfilter, kleurTak('projecten') || '#FF8A4C'));
     if (bord) rij = segHtml();
     body = bord ? bordHtml() : projectenHtml();
   } else if (v === 'ideeen') {
@@ -541,10 +608,12 @@ function renderLijst() {
     rij = chipsHtml('ifilter', [['alles', 'Alles', i.length], ['vast', 'Vastgezet', i.filter((it) => it.vast).length]], ui.ifilter, kleurTak('ideeen') || '#FFD447');
     body = ideeenHtml();
   } else if (v === 'stroom') {
-    rij = chipsHtml('sfilter', [['alles', 'Alles'], ['gedachten', 'Gedachten'], ['notities', 'Notities']], ui.sfilter, kleurTak('gedachten') || '#5EE6F5');
+    rij = chipsHtml('sfilter', [['alles', 'Alles', null, '#FFFFFF'], ['projecten', 'Projecten', null, kleurTak('projecten') || '#FF8A4C'], ['ideeen', 'Ideeën', null, kleurTak('ideeen') || '#FFD447'], ['gedachten', 'Gedachten', null, kleurTak('gedachten') || '#5EE6F5'], ['notities', 'Notities', null, '#C9CDD2']], ui.sfilter, '#FFFFFF', 'schuif');
     body = stroomHtml();
   } else if (zoek) body = zoekHtml();
   $('l-rij').innerHTML = rij;
+  const schuif = $('l-rij').querySelector('.schuif'), actiefChip = schuif && schuif.querySelector('[aria-pressed="true"]');
+  if (actiefChip) { const r1 = schuif.getBoundingClientRect(), r2 = actiefChip.getBoundingClientRect(); if (r2.right > r1.right) schuif.scrollLeft += r2.right - r1.right + 16; }
   $('l-rij').hidden = !rij;
   $('l-body').innerHTML = '<div class="inhoud' + (bord ? ' vrij' : '') + '">' + body + '</div>';
 }
@@ -608,6 +677,7 @@ function renderAll() {
   const breed = isBreed();
   app.classList.toggle('breed', breed);
   const kaart = ui.view === 'kaart', bord = ui.view === 'projecten' && ui.pview === 'bord';
+  app.classList.toggle('opkaart', kaart);
   $('lijst').hidden = kaart || (!breed && !!ui.sel);
   $('detail').hidden = kaart || (breed ? (bord && !ui.sel) : !ui.sel);
   $('kaart').hidden = !kaart;
@@ -664,8 +734,8 @@ let tt = 0;
 const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => { t.classList.remove('on'); }, 3200); };
 
 /* Kaart: de mindmap */
-const NARROW = { R: [0, 118, 200, 300, 385], KX: [1, 1, 0.68, 0.6, 0.55], KY: [1, 1, 1.3, 1.32, 1.32], CAP: [9, 3.4, 2, 2, 2], M: 14, GAP: 8 };
-const WIDE = { R: [0, 165, 300, 425, 540], KX: [1, 1.25, 1.3, 1.3, 1.3], KY: [1, 0.95, 0.85, 0.82, 0.8], CAP: [9, 9, 2.4, 2.2, 2.2], M: 28, GAP: 12 };
+const NARROW = { M: 16, GX: 30, GY: 10, GB: 22, RG: 30, BOOG: 0.16 };
+const WIDE = { M: 32, GX: 46, GY: 14, GB: 30, RG: 48, BOOG: 0.2 };
 const WD = [0, 4, 2.6, 1.8, 1.4], AL = [0, 0.85, 0.6, 0.45, 0.38];
 const NS = 'http://www.w3.org/2000/svg';
 const PLUS = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>';
@@ -673,13 +743,12 @@ const MAX_NOTES = 8;
 const clampS = (s) => Math.max(0.3, Math.min(1.8, s));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
 const f1 = (v) => Math.round(v * 10) / 10;
-const dir = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
-const rot = (u, t) => [u[0] * Math.cos(t) - u[1] * Math.sin(t), u[0] * Math.sin(t) + u[1] * Math.cos(t)];
 const kaartPane = $('kaart'), vp = $('vp'), canvas = $('canvas'), origin = $('origin'), svg = $('links');
 const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-let DATA = [], by = {}, els = {}, paths = {}, kaartVuil = true;
+let DATA = [], by = {}, els = {}, paths = {}, kaartVuil = true, werk = null, vorigeVerrassing = '', verrasT = 0;
+const rustProject = (n) => (n.kind === 'project' || n.kind === 'item') && (n.status === 'stil' || n.status === 'klaar');
 const st = { open: {}, focus: 'root', scale: null };
-let VW = 0, VH = 0, P = NARROW, geo = null, shown = null, anim = 0, target = null, touched = false;
+let VW = 0, VH = 0, P = NARROW, geo = null, shown = null, anim = 0, target = null, touched = false, BOX = {};
 
 function boom(b) {
   const T = [{ id: 'root', p: null, kind: 'root' }];
@@ -730,7 +799,7 @@ function mount(T) {
       if (rust) Object.assign(b.style, { border: '1px dashed #4A4A4F', background: '#000000', color: '#9AA0A6' });
       else Object.assign(b.style, { border: '1px solid ' + rgba(c, 0.45), background: n.kind === 'project' ? '#0D0D0D' : '#0B0B0B', color: tint(c, 0.35) });
       if (n.status) { const d = make('span', 'dot'); d.style.background = DOT[n.status]; d.setAttribute('aria-hidden', 'true'); b.append(d); }
-      b.append(make('span', '', n.label));
+      b.append(make('span', 'kl', n.label));
       if (rust) b.append(make('span', 'stil', n.status));
     }
     if (n.kind === 'toggle') {
@@ -762,6 +831,14 @@ function mount(T) {
       paths[n.id] = p;
     }
   });
+  const grootte = (n) => 1 + n.kids.reduce((a, k) => a + grootte(k), 0);
+  let rechts = 0, links = 0;
+  by.root.kids.slice().sort((a, b) => grootte(b) - grootte(a)).forEach((t) => {
+    if (rechts <= links) { t.kant = 1; rechts += grootte(t); } else { t.kant = -1; links += grootte(t); }
+  });
+  const zet = (n, k) => { n.kant = k; n.kids.forEach((c) => zet(c, k)); };
+  by.root.kids.forEach((t) => zet(t, t.kant));
+  by.root.kant = 0;
   Object.keys(st.open).forEach((k) => { if (!by[k]) delete st.open[k]; });
   if (st.focus !== 'root' && !by[st.focus]) st.focus = 'root';
 }
@@ -775,51 +852,47 @@ function measure() {
 }
 
 function layout() {
-  const open = st.open, vis = {}, dep = {};
-  const walk = (n, d, show) => { vis[n.id] = show; dep[n.id] = d; n.kids.forEach((k) => walk(k, d + 1, show && (n.kind === 'root' || !!open[n.id]))); };
-  walk(by.root, 0, true);
+  const open = st.open, vis = {};
+  const walk = (n, show) => { const zicht = show && !(werk && rustProject(n)); vis[n.id] = zicht; n.kids.forEach((k) => walk(k, zicht && (n.kind === 'root' || !!open[n.id]))); };
+  walk(by.root, true);
+  const box = {};
+  DATA.forEach((n) => { const e = els[n.id]; box[n.id] = [e.offsetWidth || 80, e.offsetHeight || 36]; });
+  const V = DATA.filter((n) => vis[n.id]);
   const vk = (n) => n.kids.filter((k) => vis[k.id]);
-  const leaves = (n) => { const ks = vk(n); return ks.length ? ks.reduce((a, k) => a + leaves(k), 0) : 1; };
-  const pos = {};
-  const put = (n, a0, a1) => {
-    const mid = (a0 + a1) / 2, d = Math.min(dep[n.id], 4);
-    pos[n.id] = n.kind === 'root' ? [0, 0] : [P.R[d] * P.KX[d] * Math.cos(mid), P.R[d] * P.KY[d] * Math.sin(mid)];
-    const ks = vk(n);
-    if (!ks.length) return;
-    const tot = ks.reduce((a, k) => a + leaves(k), 0);
-    let b0 = a0, b1 = a1;
-    if (n.kind !== 'root') { const span = Math.min(a1 - a0, P.CAP[d]); b0 = mid - span / 2; b1 = mid + span / 2; }
-    let a = b0;
-    ks.forEach((k) => { const w = (b1 - b0) * leaves(k) / tot; put(k, a, a + w); a += w; });
+  const H = {};
+  const hoogte = (n) => {
+    let som = 0;
+    vk(n).forEach((k, i) => { som += hoogte(k) + (i ? P.GY : 0); });
+    H[n.id] = Math.max(box[n.id][1], som);
+    return H[n.id];
   };
-  const first = DATA.find((n) => n.kind === 'branch');
-  const pw = first ? leaves(first) / leaves(by.root) * Math.PI * 2 : 0, s0 = -Math.PI / 2 - pw / 2;
-  put(by.root, s0, s0 + Math.PI * 2);
-  const V = DATA.filter((n) => vis[n.id]), box = {};
-  V.forEach((n) => { const e = els[n.id]; box[n.id] = [e.offsetWidth || 80, e.offsetHeight || 36]; });
-  for (let it = 0; it < 160; it += 1) {
-    let moved = false;
-    for (let i = 0; i < V.length; i += 1) {
-      for (let j = i + 1; j < V.length; j += 1) {
-        const A = V[i], Bn = V[j], pa = pos[A.id], pb = pos[Bn.id], sa = box[A.id], sb = box[Bn.id];
-        const dx = pb[0] - pa[0], dy = pb[1] - pa[1];
-        const ox = (sa[0] + sb[0]) / 2 + P.GAP - Math.abs(dx), oy = (sa[1] + sb[1]) / 2 + P.GAP - Math.abs(dy);
-        if (ox > 0 && oy > 0) {
-          moved = true;
-          let mx = 0, my = 0;
-          if (ox < oy) mx = (dx >= 0 ? 1 : -1) * ox; else my = (dy >= 0 ? 1 : -1) * oy;
-          const fa = A.kind === 'root' ? 0 : (Bn.kind === 'root' ? 1 : 0.5);
-          pa[0] -= mx * fa; pa[1] -= my * fa; pb[0] += mx * (1 - fa); pb[1] += my * (1 - fa);
-        }
-      }
-    }
-    if (!moved) break;
-  }
+  const pos = { root: [0, 0] };
+  const plaats = (n, binnen, yc, kant) => {
+    const w = box[n.id][0], ks = vk(n);
+    pos[n.id] = [binnen + kant * w / 2, yc];
+    if (!ks.length) return;
+    let tot = 0;
+    ks.forEach((k, i) => { tot += H[k.id] + (i ? P.GY : 0); });
+    let y = yc - tot / 2;
+    ks.forEach((k) => { plaats(k, binnen + kant * (w + P.GX), y + H[k.id] / 2, kant); y += H[k.id] + P.GY; });
+  };
+  const straal = box.root[0] / 2;
+  [1, -1].forEach((kant) => {
+    const rij = by.root.kids.filter((t) => t.kant === kant);
+    let tot = 0;
+    rij.forEach((t, i) => { tot += hoogte(t) + (i ? P.GB : 0); });
+    let y = -tot / 2;
+    rij.forEach((t) => {
+      const yc = y + H[t.id] / 2;
+      plaats(t, kant * (straal + P.RG + P.BOOG * Math.abs(yc)), yc, kant);
+      y += H[t.id] + P.GB;
+    });
+  });
   const at = (n) => { let a = n; while (!vis[a.id]) a = by[a.p]; return pos[a.id]; };
   const out = {};
   DATA.forEach((n) => { const v = !!vis[n.id], q = v ? pos[n.id] : at(n); out[n.id] = { x: q[0], y: q[1], o: v ? 1 : 0 }; });
   let ex = 1, ey = 1;
-  V.forEach((n) => { const q = pos[n.id], s = box[n.id]; ex = Math.max(ex, Math.abs(q[0]) + s[0] / 2); ey = Math.max(ey, Math.abs(q[1]) + s[1] / 2); });
+  V.forEach((n) => { const q = pos[n.id], z = box[n.id]; ex = Math.max(ex, Math.abs(q[0]) + z[0] / 2); ey = Math.max(ey, Math.abs(q[1]) + z[1] / 2); });
   return { pos: out, vis: vis, box: box, V: V, ex: ex, ey: ey };
 }
 
@@ -830,14 +903,16 @@ function aim(L) {
     const sub = [];
     const add = (n) => { if (L.vis[n.id]) { sub.push(n); n.kids.forEach(add); } };
     add(by[f]);
+    const ouder = by[f].p;
+    if (ouder && ouder !== 'root') sub.push(by[ouder]);
     fit = sub;
   }
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  fit.forEach((n) => { const q = L.pos[n.id], s = L.box[n.id]; x0 = Math.min(x0, q.x - s[0] / 2); x1 = Math.max(x1, q.x + s[0] / 2); y0 = Math.min(y0, q.y - s[1] / 2); y1 = Math.max(y1, q.y + s[1] / 2); });
-  const whole = fit === L.V;
-  const mx = Math.max(Math.abs(x0), Math.abs(x1), 1), my = Math.max(Math.abs(y0), Math.abs(y1), 1);
-  const auto = whole ? Math.min(1, (VW / 2 - P.M) / mx, (VH / 2 - P.M) / my) : Math.min(1, (VW - 2 * P.M) / Math.max(1, x1 - x0), (VH - 2 * P.M) / Math.max(1, y1 - y0));
-  return { s: clampS(st.scale || auto), x: whole ? 0 : (x0 + x1) / 2, y: whole ? 0 : (y0 + y1) / 2 };
+  fit.forEach((n) => { const q = L.pos[n.id], z = L.box[n.id]; x0 = Math.min(x0, q.x - z[0] / 2); x1 = Math.max(x1, q.x + z[0] / 2); y0 = Math.min(y0, q.y - z[1] / 2); y1 = Math.max(y1, q.y + z[1] / 2); });
+  const onder = P.M + 58;
+  const auto = Math.min(TEKST[vk.tekst] || 1, (VW - 2 * P.M) / Math.max(1, x1 - x0), (VH - P.M - onder) / Math.max(1, y1 - y0));
+  const sc = clampS(st.scale || auto);
+  return { s: sc, x: (x0 + x1) / 2, y: (y0 + y1) / 2 + (onder - P.M) / (2 * sc) };
 }
 
 function setView(s, ex, ey) {
@@ -856,19 +931,12 @@ function look(c) { vp.scrollLeft = geo.cw / 2 + c.x * geo.s - VW / 2; vp.scrollT
 function drawLinks(pos) {
   DATA.forEach((n) => {
     if (!n.p) return;
-    const a = pos[n.p], b = pos[n.id], p = paths[n.id], o = Math.min(a.o, b.o);
-    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    const a = pos[n.p], b = pos[n.id], p = paths[n.id], o = Math.min(a.o, b.o), k = n.kant || 1;
+    const ax = a.x + (n.p === 'root' ? 0 : k * BOX[n.p][0] / 2), bx = b.x - k * BOX[n.id][0] / 2;
     p.style.opacity = o.toFixed(3);
-    if (o < 0.01 || len < 1) { p.setAttribute('d', 'M0 0'); return; }
-    let c1, c2;
-    if (n.p === 'root') {
-      const u = dir(b.x, b.y), e1 = rot(u, -0.35), e2 = rot(u, -0.1);
-      c1 = [e1[0] * len * 0.35, e1[1] * len * 0.35]; c2 = [e2[0] * len * 0.72, e2[1] * len * 0.72];
-    } else {
-      const up = dir(a.x, a.y), k = Math.min(len * 0.4, 70);
-      c1 = [a.x + up[0] * k, a.y + up[1] * k]; c2 = [b.x + (a.x - b.x) * 0.35, b.y + (a.y - b.y) * 0.35];
-    }
-    p.setAttribute('d', 'M' + f1(a.x) + ' ' + f1(a.y) + 'C' + f1(c1[0]) + ' ' + f1(c1[1]) + ' ' + f1(c2[0]) + ' ' + f1(c2[1]) + ' ' + f1(b.x) + ' ' + f1(b.y));
+    if (o < 0.01 || (bx - ax) * k < 2) { p.setAttribute('d', 'M0 0'); return; }
+    const h = (bx - ax) * 0.5;
+    p.setAttribute('d', 'M' + f1(ax) + ' ' + f1(a.y) + 'C' + f1(ax + h) + ' ' + f1(a.y) + ' ' + f1(bx - h) + ' ' + f1(b.y) + ' ' + f1(bx) + ' ' + f1(b.y));
   });
 }
 
@@ -901,6 +969,7 @@ function render(mode) {
   measure();
   DATA.forEach((n) => { const m = els[n.id].querySelector('.more'); if (m) m.hidden = !!st.open[n.id]; });
   const L = layout();
+  BOX = L.box;
   DATA.forEach((n) => {
     const v = !!L.vis[n.id], e = els[n.id];
     e.disabled = !v;
@@ -969,20 +1038,29 @@ function zoomAnim(f) {
   anim = requestAnimationFrame(step);
 }
 
+let kaartWerkGedaan = false;
 function kaartTonen() {
   if (!B) return;
+  let modus = 'keep';
   if (kaartVuil) {
     kaartVuil = false;
     mount(boom(B));
     if (!Object.keys(st.open).some((k) => st.open[k])) { const f = DATA.find((n) => n.kind === 'branch'); if (f) st.open[f.id] = true; }
-    render(shown ? 'keep' : 'jump');
-  } else render('keep');
+    modus = shown ? 'keep' : 'jump';
+  }
+  if (vk.kaartWerk && !kaartWerkGedaan) {
+    kaartWerkGedaan = true;
+    if (!werk && zetWerkstand(true, true)) return;
+  }
+  render(modus);
 }
 
 const overzicht = () => { touched = true; st.focus = 'root'; st.scale = null; render('anim'); };
 $('overview').addEventListener('click', overzicht);
 $('collapse').addEventListener('click', () => {
   touched = true;
+  werk = null;
+  $('werkstand').setAttribute('aria-pressed', 'false');
   st.open = {};
   st.focus = 'root';
   st.scale = null;
@@ -990,8 +1068,52 @@ $('collapse').addEventListener('click', () => {
   const a = document.activeElement;
   if (a && a.disabled && els.root) els.root.focus({ preventScroll: true });
 });
-$('zin').addEventListener('click', () => zoomAnim(1.25));
-$('zout').addEventListener('click', () => zoomAnim(0.8));
+function zetWerkstand(aan, stil) {
+  touched = true;
+  if (aan) {
+    const tak = by['t:projecten'] || by.root.kids.find((t) => t.kids.some((k) => k.kind === 'project' || k.status));
+    const lopend = tak ? tak.kids.filter((k) => !rustProject(k)) : [];
+    if (!lopend.length) { if (!stil) toast('Er lopen nu geen projecten.'); return false; }
+    if (!werk) werk = Object.assign({}, st.open);
+    const open = {};
+    open[tak.id] = true;
+    lopend.forEach((k) => { if (k.kids.length) open[k.id] = true; });
+    st.open = open;
+    st.focus = tak.id;
+  } else {
+    if (!werk) return false;
+    st.open = werk;
+    werk = null;
+    st.focus = 'root';
+  }
+  st.scale = null;
+  $('werkstand').setAttribute('aria-pressed', String(!!werk));
+  render('anim');
+  return true;
+}
+function verras() {
+  touched = true;
+  const pool = DATA.filter((n) => ((n.kind === 'project' || n.kind === 'item') && (n.p === 't:ideeen' || n.p === 't:gedachten')) || (n.kind === 'note' && !/:meer$/.test(n.id)));
+  if (!pool.length) { toast('Nog geen ideeën, gedachten of notities om je mee te verrassen.'); return; }
+  if (werk) { st.open = werk; werk = null; $('werkstand').setAttribute('aria-pressed', 'false'); }
+  let keus = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && keus.id === vorigeVerrassing) keus = pool[(pool.indexOf(keus) + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length];
+  vorigeVerrassing = keus.id;
+  for (let a = by[keus.p]; a && a.id !== 'root'; a = by[a.p]) st.open[a.id] = true;
+  if (keus.kids.length) st.open[keus.id] = true;
+  st.focus = keus.id;
+  st.scale = null;
+  render('anim');
+  Object.keys(els).forEach((k) => { els[k].classList.remove('verrast'); });
+  clearTimeout(verrasT);
+  const e = els[keus.id];
+  verrasT = setTimeout(() => {
+    e.classList.add('verrast');
+    verrasT = setTimeout(() => { e.classList.remove('verrast'); }, 3400);
+  }, reduce.matches ? 0 : 500);
+}
+$('werkstand').addEventListener('click', () => { zetWerkstand(!werk); });
+$('verras').addEventListener('click', verras);
 
 let pinch = null, pend = null, praf = 0;
 vp.addEventListener('touchstart', (e) => {
@@ -1041,7 +1163,7 @@ vp.addEventListener('pointercancel', stopDrag);
 
 const sheet = $('sheet');
 addEventListener('keydown', (e) => {
-  if (e.defaultPrevented || !sheet.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.defaultPrevented || !sheet.hidden || !$('isheet').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target && e.target.closest && e.target.closest('input')) return;
   if (e.key === '/') { e.preventDefault(); openZoek(); return; }
   if (ui.view === 'kaart') {
@@ -1081,7 +1203,7 @@ function voorbeeld() {
 }
 function toon(b, wie) {
   const s = wie + JSON.stringify(b);
-  if (s === sig && B) { renderNav(); return; }
+  if (s === sig && B) return;
   sig = s; B = b; bron = wie;
   prep(b);
   kaartVuil = true;
@@ -1118,7 +1240,83 @@ function sluitSheet() {
   sheet.hidden = true;
   if (terug && terug.focus && document.contains(terug)) terug.focus({ preventScroll: true });
 }
-['b-gear', 'k-gear', 's-gear'].forEach((id) => { $(id).addEventListener('click', () => openSheet()); });
+['b-gear', 'k-gear', 's-gear'].forEach((id) => { $(id).addEventListener('click', () => openInstellingen()); });
+const isheet = $('isheet');
+let iterug = null, wakeLock = null, wakkerPoging = 0;
+const kanWakker = 'wakeLock' in navigator;
+function wakker(handmatig) {
+  if (!vk.wakker || !kanWakker || wakeLock || document.visibilityState !== 'visible') return;
+  if (!handmatig && Date.now() - wakkerPoging < 10000) return;
+  wakkerPoging = Date.now();
+  navigator.wakeLock.request('screen').then((l) => {
+    wakeLock = l;
+    l.addEventListener('release', () => { wakeLock = null; });
+  }, () => { if (handmatig) $('s-wakker').textContent = 'Je apparaat staat dit nu niet toe.'; });
+}
+function slaap() { if (wakeLock) { wakeLock.release().catch(() => { /* al vrijgegeven */ }); wakeLock = null; } }
+function vulInstellingen() {
+  $('v-start').value = vk.start;
+  Array.prototype.forEach.call($('v-tekst').querySelectorAll('button'), (b) => { b.setAttribute('aria-pressed', String(b.getAttribute('data-w') === vk.tekst)); });
+  $('v-verberg').setAttribute('aria-checked', String(vk.verberg));
+  $('v-kwerk').setAttribute('aria-checked', String(vk.kaartWerk));
+  $('v-wakker').disabled = !kanWakker;
+  $('v-wakker').setAttribute('aria-checked', String(kanWakker && vk.wakker));
+  $('s-wakker').textContent = kanWakker ? 'Je scherm gaat niet op slot zolang Brein openstaat' : 'Niet beschikbaar op dit apparaat';
+  $('v-koppel-sub').textContent = inst ? 'Gekoppeld met ' + inst.eig + '/' + inst.ops : 'Niet gekoppeld; je ziet het voorbeeld';
+  $('v-versie').textContent = 'Versie ' + VERSIE;
+}
+function openInstellingen() {
+  iterug = document.activeElement;
+  vulInstellingen();
+  isheet.hidden = false;
+  setTimeout(() => { $('ipanel').focus({ preventScroll: true }); }, 30);
+}
+function sluitInstellingen(stilletjes) {
+  isheet.hidden = true;
+  if (!stilletjes && iterug && iterug.focus && document.contains(iterug)) iterug.focus({ preventScroll: true });
+}
+$('i-sluit').addEventListener('click', () => sluitInstellingen());
+isheet.addEventListener('click', (e) => { if (e.target === isheet) sluitInstellingen(); });
+isheet.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); sluitInstellingen(); return; }
+  if (e.key !== 'Tab') return;
+  const f = Array.prototype.filter.call($('ipanel').querySelectorAll('button, select'), (x) => !x.disabled && x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === first || document.activeElement === $('ipanel'))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+$('v-start').addEventListener('change', () => { vk.start = $('v-start').value; bewaarVk(); });
+$('v-tekst').addEventListener('click', (e) => {
+  const b = e.target.closest ? e.target.closest('button[data-w]') : null;
+  if (!b) return;
+  vk.tekst = b.getAttribute('data-w');
+  bewaarVk();
+  pasTekstToe();
+  vulInstellingen();
+  if (ui.view === 'kaart') render('keep');
+});
+$('v-verberg').addEventListener('click', () => {
+  vk.verberg = !vk.verberg;
+  bewaarVk();
+  vulInstellingen();
+  if (B) { prep(B); kaartVuil = true; route(); }
+});
+$('v-kwerk').addEventListener('click', () => {
+  vk.kaartWerk = !vk.kaartWerk;
+  bewaarVk();
+  vulInstellingen();
+  kaartWerkGedaan = false;
+  if (ui.view === 'kaart') { if (vk.kaartWerk) kaartTonen(); else zetWerkstand(false); }
+});
+$('v-wakker').addEventListener('click', () => {
+  if (!kanWakker) return;
+  vk.wakker = !vk.wakker;
+  bewaarVk();
+  vulInstellingen();
+  if (vk.wakker) wakker(true); else slaap();
+});
+$('v-koppel').addEventListener('click', () => { sluitInstellingen(true); openSheet(); });
 $('b-sluit').addEventListener('click', sluitSheet);
 sheet.addEventListener('click', (e) => { if (e.target === sheet) sluitSheet(); });
 sheet.addEventListener('keydown', (e) => {
@@ -1161,13 +1359,59 @@ $('b-wis').addEventListener('click', () => {
   openSheet('De sleutel is van dit apparaat gewist.', true);
 });
 
+/* Vanzelf verversen: je brein elke minuut, de app zelf bij een nieuwe versie */
+const ELKE_MINUUT = 60000, VERSIE_ELKE = 600000, KEY_HERLAAD = 'brein.herladen';
+let laatsteActie = Date.now(), laatsteVersieCheck = 0, nieuweVersie = '', laatsteFout = '', bezig = false;
+['pointerdown', 'keydown', 'wheel', 'touchstart', 'touchmove'].forEach((t) => { addEventListener(t, () => { laatsteActie = Date.now(); if (vk.wakker && !wakeLock) wakker(false); }, { passive: true, capture: true }); });
+const rustig = () => Date.now() - laatsteActie > 8000 && sheet.hidden && isheet.hidden && !(document.activeElement && /^(INPUT|SELECT)$/.test(document.activeElement.tagName));
+const sessie = {
+  get: () => { try { return JSON.parse(sessionStorage.getItem(KEY_HERLAAD) || 'null'); } catch (e) { return null; } },
+  set: (v) => { try { sessionStorage.setItem(KEY_HERLAAD, JSON.stringify(v)); } catch (e) { /* geen opslag */ } },
+  del: () => { try { sessionStorage.removeItem(KEY_HERLAAD); } catch (e) { /* geen opslag */ } }
+};
+function verversStil() {
+  if (bezig || !inst) return;
+  bezig = true;
+  laden().then(() => { laatsteFout = ''; }, (err) => {
+    laatst = Date.now();
+    if (err.message !== laatsteFout) { laatsteFout = err.message; toast('Verversen lukte niet. ' + err.message + ' Je ziet de laatst geladen versie.'); }
+  }).then(() => { bezig = false; });
+}
+function controleerVersie() {
+  laatsteVersieCheck = Date.now();
+  fetch(location.pathname + location.search, { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).then((t) => {
+    const m = /const VERSIE = '([0-9.]+)'/.exec(t);
+    if (m && m[1] !== VERSIE) nieuweVersie = m[1];
+  }, () => { /* geen verbinding: later opnieuw */ });
+}
+function herlaad() {
+  const p = sessie.get();
+  if (p && p.v === nieuweVersie && Date.now() - p.t < VERSIE_ELKE) return false;
+  sessie.set({ v: nieuweVersie, t: Date.now() });
+  location.reload();
+  return true;
+}
+setInterval(() => {
+  if (document.visibilityState !== 'visible') return;
+  if (nieuweVersie && rustig() && herlaad()) return;
+  if (Date.now() - laatsteVersieCheck > VERSIE_ELKE) controleerVersie();
+  if (inst && Date.now() - laatst > ELKE_MINUUT - 1000 && rustig()) verversStil();
+}, 10000);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && inst && Date.now() - laatst > 60000) laden().catch(() => { /* de bewaarde versie blijft staan */ });
+  if (document.visibilityState !== 'visible') return;
+  if (nieuweVersie && herlaad()) return;
+  wakker(false);
+  if (inst && Date.now() - laatst > ELKE_MINUUT) verversStil();
+  if (Date.now() - laatsteVersieCheck > VERSIE_ELKE) controleerVersie();
 });
 const opBreedte = () => { finish(); route(); };
 if (mq.addEventListener) mq.addEventListener('change', opBreedte); else if (mq.addListener) mq.addListener(opBreedte);
 
 const start = () => {
+  if (!location.hash && vk.start !== 'laatst') ui.basis = vk.start;
+  wakker(false);
+  const h = sessie.get();
+  if (h && h.v === VERSIE) { sessie.del(); setTimeout(() => { toast('De app is bijgewerkt.'); }, 400); }
   const o = store.get(KEY_OPEN);
   if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((k) => { if (o[k] === true) st.open[k] = true; });
   route();
