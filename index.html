@@ -29,6 +29,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ff
 .round{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #2A2A2E;background:#000;color:#F5F6F7;display:flex;align-items:center;justify-content:center}
 .nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
+.oud{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:28px;margin:-2px 0 0;padding:0 11px 0 9px;border:1px solid rgba(255,138,128,.4);border-radius:14px;background:rgba(255,138,128,.1);color:#FF8A80;font-size:13px;font-weight:600;white-space:nowrap}
+.oud span{overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -284,7 +286,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .hulp li{margin:5px 0}
 .veilig{margin:14px 0 0;font-size:13px;line-height:19px;color:#8E939A}
 .close{position:absolute;top:14px;right:14px}
-.ikop{margin:20px 0 2px;font-size:13px;line-height:18px;font-weight:600;color:#8E939A}
+.igroep{margin:20px 0 2px;font-size:13px;line-height:18px;font-weight:600;color:#8E939A}
 .irij{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:10px 0;border-bottom:1px solid #1C1C1E}
 .irij.stapel{flex-direction:column;align-items:stretch;gap:10px}
 .irij.stapel .itxt{flex:none}
@@ -305,13 +307,13 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <div id="isheet" class="sheet" hidden>
 <div id="ipanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="isheet-t" tabindex="-1">
 <h2 id="isheet-t">Instellingen</h2>
-<p class="ikop">Weergave</p>
+<p class="igroep">Weergave</p>
 <div class="irij"><span class="itxt"><span class="ititel" id="l-start">Startscherm</span><span class="isub">Welk tabblad opent als je Brein start</span></span><select id="v-start" class="iselect" aria-labelledby="l-start"><option value="laatst">Laatst geopend</option><option value="projecten">Projecten</option><option value="ideeen">Ideeën</option><option value="stroom">Stroom</option><option value="kaart">Kaart</option></select></div>
 <div class="irij stapel"><span class="itxt"><span class="ititel" id="l-tekst">Tekstgrootte</span><span class="isub">Voor de lijsten en de pagina's van projecten, ideeën en gedachten</span></span><div id="v-tekst" class="seg" role="group" aria-labelledby="l-tekst"><button type="button" data-w="klein" aria-pressed="false">Klein</button><button type="button" data-w="normaal" aria-pressed="true">Normaal</button><button type="button" data-w="groot" aria-pressed="false">Groot</button></div></div>
 <div class="irij"><span class="itxt"><span class="ititel" id="l-verberg">Stil en klaar verbergen</span><span class="isub">Stille en afgeronde projecten verdwijnen overal</span></span><button id="v-verberg" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-verberg"></button></div>
 <div class="irij"><span class="itxt"><span class="ititel" id="l-kwerk">Kaart opent in Werkstand</span><span class="isub">De kaart begint met je lopende projecten</span></span><button id="v-kwerk" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-kwerk"></button></div>
 <div class="irij"><span class="itxt"><span class="ititel" id="l-wakker">Scherm aan laten</span><span class="isub" id="s-wakker">Je scherm gaat niet op slot zolang Brein openstaat</span></span><button id="v-wakker" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-wakker" aria-describedby="s-wakker"></button></div>
-<p class="ikop">Koppeling</p>
+<p class="igroep">Koppeling</p>
 <button id="v-koppel" class="koppelrij" type="button" aria-haspopup="dialog"><span class="itxt"><span class="ititel">Koppeling met GitHub</span><span class="isub" id="v-koppel-sub"></span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 <p id="v-versie" class="veilig"></p>
 <button id="i-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -344,7 +346,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <li>Klik op Generate token, kopieer de sleutel en plak hem hierboven.</li>
 </ol>
 </details>
-<p class="veilig">Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Een nieuwe versie van de app laadt hij vanzelf, zodra je hem even niet gebruikt.</p>
+<p class="veilig">Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Lukt dat niet, dan zie je onder de titel sinds wanneer niet. Zonder internet opent de app met je laatst geladen brein. Een nieuwe versie van de app laadt hij vanzelf, zodra je hem even niet gebruikt.</p>
 <p class="veilig">De sleutel blijft op dit apparaat en gaat alleen naar GitHub. Hij kan je bestand lezen, niet wijzigen.</p>
 <button id="b-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
@@ -352,7 +354,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 
 <script>
 {
-const VERSIE = '2026.12.21.1';
+const VERSIE = '2026.12.21.2';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -455,6 +457,32 @@ const notitiesTekst = (it) => (it.notities.length === 0 ? 'Geen notities' : (it.
 const dot = (status) => '<span class="dot" aria-hidden="true" style="background:' + DOT[status || 'loopt'] + '"></span>';
 const leeg = (t) => '<p class="leeg">' + esc(t) + '</p>';
 const subTekst = () => (!B ? 'Laden…' : (bron === 'voorbeeld' ? 'Voorbeeldinhoud' : (datum(B.bijgewerkt) ? 'Bijgewerkt ' + datum(B.bijgewerkt) : 'Je brein')));
+/* Lukt verversen niet, dan staat onder de titel een vaste melding in plaats van de datum */
+let opgehaald = 0, fout = '', foutBlijvend = false, vorigeSub = '';
+const OUD_NA = 300000;
+const achter = () => !!(inst && fout && (foutBlijvend || bron !== 'eigen' || Date.now() - opgehaald > OUD_NA));
+const twee = (n) => ('0' + n).slice(-2);
+const wanneer = (t) => {
+  const d = new Date(t), nu = new Date(), gister = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() - 1), uur = twee(d.getHours()) + ':' + twee(d.getMinutes());
+  if (d.toDateString() === nu.toDateString()) return uur;
+  if (d.toDateString() === gister.toDateString()) return 'gisteren ' + uur;
+  return d.getDate() + ' ' + MAANDEN[d.getMonth()].slice(0, 3) + ' ' + uur;
+};
+const WAARSCHUW = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/></svg>';
+function zetSub() {
+  let h = esc(subTekst()), kort = h;
+  if (achter()) {
+    const knop = (t) => '<button type="button" class="oud" aria-haspopup="dialog" title="' + esc(fout) + '">' + WAARSCHUW + '<span>' + esc(t) + '</span></button>';
+    const eigen = bron === 'eigen' && opgehaald;
+    h = knop(eigen ? 'Niet ververst sinds ' + wanneer(opgehaald) : 'Je brein laadt niet');
+    kort = knop(eigen ? 'Niet ververst' : 'Laadt niet');
+  }
+  if (h + kort === vorigeSub) return;
+  vorigeSub = h + kort;
+  $('l-sub').innerHTML = h;
+  $('k-sub').innerHTML = h;
+  $('s-sub').innerHTML = kort;
+}
 const markeer = (t, q) => {
   const s = String(t || ''), i = q ? s.toLowerCase().indexOf(q.toLowerCase()) : -1;
   return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
@@ -595,7 +623,7 @@ function renderLijst() {
   $('l-kop').hidden = zoek;
   $('l-zoekrij').hidden = !zoek;
   $('l-titel').textContent = NAMEN[v] || 'Brein';
-  $('l-sub').textContent = subTekst();
+  zetSub();
   let rij = '', body = '';
   if (!B) body = leeg('Laden…');
   else if (v === 'projecten') {
@@ -666,8 +694,7 @@ function renderNav() {
   $('tabs').innerHTML = TABS.map((v) => { const on = v === actief; return '<a href="#' + v + '"' + (on ? ' aria-current="page"' : '') + ' style="color:' + (on ? tabKleur(v) : '#8E939A') + '">' + icon(v, 24) + '<span>' + NAMEN[v] + '</span></a>'; }).join('');
   const tel = { projecten: items.filter(isProject).length, ideeen: items.filter(isIdee).length, stroom: '', kaart: '' };
   $('s-nav').innerHTML = TABS.map((v) => { const on = v === actief; return '<a href="#' + v + '"' + (on ? ' aria-current="page"' : '') + ' style="color:' + (on ? tabKleur(v) : '#C9CDD2') + '">' + icon(v, 20) + '<span>' + NAMEN[v] + '</span>' + (B && tel[v] !== '' ? '<span class="tel">' + tel[v] + '</span>' : '') + '</a>'; }).join('');
-  $('s-sub').textContent = subTekst();
-  $('k-sub').textContent = subTekst();
+  zetSub();
 }
 
 let vorigeView = null, vorigeSel = null;
@@ -1183,18 +1210,19 @@ const schoon = (i) => {
 };
 let inst = schoon(store.get(KEY_INST)), laatst = 0;
 
+const probleem = (m, blijvend) => { const e = new Error(m); e.blijvend = blijvend; return e; };
 function haal(i) {
   const url = 'https://api.github.com/repos/' + encodeURIComponent(i.eig) + '/' + encodeURIComponent(i.ops) + '/contents/' + i.pad.split('/').map(encodeURIComponent).join('/');
   return fetch(url, { headers: { Authorization: 'Bearer ' + i.sl, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }).then((r) => {
-    if (r.status === 401) throw new Error('De leessleutel klopt niet of is verlopen.');
-    if (r.status === 403) throw new Error('GitHub weigert de toegang. Mag deze sleutel de opslagplaats lezen?');
-    if (r.status === 404) throw new Error('Niet gevonden. Controleer de namen, en of de sleutel bij deze opslagplaats mag.');
-    if (!r.ok) throw new Error('GitHub gaf foutcode ' + r.status + '.');
+    if (r.status === 401) throw probleem('De leessleutel klopt niet of is verlopen.', true);
+    if (r.status === 403) throw probleem('GitHub weigert de toegang. Mag deze sleutel de opslagplaats lezen?', true);
+    if (r.status === 404) throw probleem('Niet gevonden. Controleer de namen, en of de sleutel bij deze opslagplaats mag.', true);
+    if (!r.ok) throw probleem('GitHub gaf foutcode ' + r.status + '.', false);
     return r.text();
-  }, () => { throw new Error('Geen verbinding met GitHub.'); }).then((t) => {
+  }, () => { throw probleem('Geen verbinding met GitHub.', false); }).then((t) => {
     let j = null;
-    try { j = JSON.parse(t); } catch (e) { throw new Error('Het bestand is geen geldige JSON.'); }
-    if (!j || typeof j !== 'object' || !Array.isArray(j.items)) throw new Error('Het bestand heeft niet de vorm van een brein.');
+    try { j = JSON.parse(t); } catch (e) { throw probleem('Het bestand is geen geldige JSON.', true); }
+    if (!j || typeof j !== 'object' || !Array.isArray(j.items)) throw probleem('Het bestand heeft niet de vorm van een brein.', true);
     return j;
   });
 }
@@ -1215,9 +1243,12 @@ function laden() {
   const i = inst;
   return haal(i).then((b) => {
     if (inst !== i) return;
-    store.set(KEY_CACHE, { b: b, t: Date.now(), van: i.eig + '/' + i.ops + '/' + i.pad });
+    opgehaald = Date.now();
+    store.set(KEY_CACHE, { b: b, t: opgehaald, van: i.eig + '/' + i.ops + '/' + i.pad });
+    fout = ''; foutBlijvend = false; laatsteFout = '';
     toon(b, 'eigen');
     laatst = Date.now();
+    zetSub();
   });
 }
 
@@ -1262,7 +1293,7 @@ function vulInstellingen() {
   $('v-wakker').disabled = !kanWakker;
   $('v-wakker').setAttribute('aria-checked', String(kanWakker && vk.wakker));
   $('s-wakker').textContent = kanWakker ? 'Je scherm gaat niet op slot zolang Brein openstaat' : 'Niet beschikbaar op dit apparaat';
-  $('v-koppel-sub').textContent = inst ? 'Gekoppeld met ' + inst.eig + '/' + inst.ops : 'Niet gekoppeld; je ziet het voorbeeld';
+  $('v-koppel-sub').textContent = inst ? 'Gekoppeld met ' + inst.eig + '/' + inst.ops + (achter() ? ', maar verversen lukt nu niet' : '') : 'Niet gekoppeld; je ziet het voorbeeld';
   $('v-versie').textContent = 'Versie ' + VERSIE;
 }
 function openInstellingen() {
@@ -1316,7 +1347,12 @@ $('v-wakker').addEventListener('click', () => {
   vulInstellingen();
   if (vk.wakker) wakker(true); else slaap();
 });
-$('v-koppel').addEventListener('click', () => { sluitInstellingen(true); openSheet(); });
+$('v-koppel').addEventListener('click', () => { sluitInstellingen(true); openSheet(achter() ? 'Verversen lukte niet. ' + fout : ''); });
+document.addEventListener('click', (e) => {
+  if (!(e.target.closest && e.target.closest('.oud'))) return;
+  if (!isheet.hidden) sluitInstellingen(true);
+  openSheet('Verversen lukte niet. ' + fout);
+});
 $('b-sluit').addEventListener('click', sluitSheet);
 sheet.addEventListener('click', (e) => { if (e.target === sheet) sluitSheet(); });
 sheet.addEventListener('keydown', (e) => {
@@ -1369,12 +1405,19 @@ const sessie = {
   set: (v) => { try { sessionStorage.setItem(KEY_HERLAAD, JSON.stringify(v)); } catch (e) { /* geen opslag */ } },
   del: () => { try { sessionStorage.removeItem(KEY_HERLAAD); } catch (e) { /* geen opslag */ } }
 };
+function zetFout(err, stil) {
+  if (!inst) return;
+  fout = err.message;
+  foutBlijvend = err.blijvend === true;
+  zetSub();
+  if (!stil && achter() && bron === 'eigen' && fout !== laatsteFout) { laatsteFout = fout; toast('Verversen lukte niet. ' + fout + ' Je ziet de laatst geladen versie.'); }
+}
 function verversStil() {
   if (bezig || !inst) return;
   bezig = true;
-  laden().then(() => { laatsteFout = ''; }, (err) => {
+  laden().then(() => { /* gelukt */ }, (err) => {
     laatst = Date.now();
-    if (err.message !== laatsteFout) { laatsteFout = err.message; toast('Verversen lukte niet. ' + err.message + ' Je ziet de laatst geladen versie.'); }
+    zetFout(err);
   }).then(() => { bezig = false; });
 }
 function controleerVersie() {
@@ -1393,6 +1436,7 @@ function herlaad() {
 }
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
+  if (fout) zetSub();
   if (nieuweVersie && rustig() && herlaad()) return;
   if (Date.now() - laatsteVersieCheck > VERSIE_ELKE) controleerVersie();
   if (inst && Date.now() - laatst > ELKE_MINUUT - 1000 && rustig()) verversStil();
@@ -1416,14 +1460,16 @@ const start = () => {
   if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((k) => { if (o[k] === true) st.open[k] = true; });
   route();
   const c = store.get(KEY_CACHE);
-  if (inst && c && c.b && Array.isArray(c.b.items)) toon(c.b, 'eigen');
+  if (inst && c && c.b && Array.isArray(c.b.items)) { opgehaald = typeof c.t === 'number' ? c.t : 0; toon(c.b, 'eigen'); }
   laden().then(() => {
     if (!inst && !store.get(KEY_WELKOM)) openSheet();
   }, (err) => {
-    if (B) { toast('Verversen lukte niet. ' + err.message + ' Je ziet de laatst geladen versie.'); return; }
+    if (B) { zetFout(err); return; }
+    zetFout(err, true);
     voorbeeld().then((b) => { toon(b, 'voorbeeld'); }, () => { /* geen voorbeeld */ });
     openSheet(err.message);
   });
+  if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => { /* dan opent de app alleen met internet */ });
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => { if (DATA.length && !kaartPane.hidden && (Math.abs(vp.clientWidth - VW) > 1 || Math.abs(vp.clientHeight - VH) > 1)) { finish(); render(st.scale ? 'keep' : 'jump'); } });
     ro.observe(vp);

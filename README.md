@@ -21,6 +21,8 @@ Tik op een kaart voor alle details en notities. Op een telefoon staan de tabblad
 
 Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Een nieuwe versie van de app laadt hij vanzelf, zodra je hem even niet gebruikt. Opnieuw starten is dus niet nodig.
 
+Zonder internet opent de app gewoon, met je laatst geladen brein. Lukt verversen niet, bijvoorbeeld omdat je leessleutel is verlopen, dan staat onder de titel een rode melding: Niet ververst sinds, met het tijdstip. Tik erop om de koppeling te controleren. Bij een korte storing wacht de app vijf minuten met die melding; bij een verlopen of verkeerde sleutel verschijnt hij meteen.
+
 Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van zaken, volgende stappen, omschrijvingen en notities. Op de kaart schuif je met één vinger en zoom je met twee. Op een computer sleep je met de muis en zoom je met Ctrl en het scrollwiel.
 
 ## Instellingen
@@ -93,7 +95,7 @@ Op de kaart klapt **Werkstand** al je lopende projecten open. **Verras me** spri
 
 ## Zelf publiceren
 
-Zet de bestanden in een openbare opslagplaats en kies in de instellingen bij Pages voor Deploy from a branch, met `main` en `/ (root)`.
+Zet de bestanden in een openbare opslagplaats en kies in de instellingen bij Pages voor Deploy from a branch, met `main` en `/ (root)`. Het bestand `sw.js` zorgt dat de app ook zonder internet opent; het bewaart alleen de bestanden van de app zelf, nooit je sleutel of je brein.
 
 Verhoog bij elke nieuwe versie `VERSIE` bovenaan het script in `index.html`, bijvoorbeeld van `2026.12.19` naar `2026.12.20`. Open apps zien dan dat er een nieuwe versie is en laden zichzelf opnieuw.
 
