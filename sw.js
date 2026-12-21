@@ -51,7 +51,13 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  /* De pagina zelf: wacht hoogstens drie seconden op het net, toon anders de bewaarde kopie */
+  /* Zoekt de app naar een nieuwe versie, dan telt alleen wat het net zegt. Zonder verbinding mislukt dat gewoon. */
+  if (req.mode !== 'navigate') {
+    e.respondWith(net);
+    return;
+  }
+
+  /* De pagina openen: wacht hoogstens drie seconden op het net, toon anders de bewaarde kopie */
   e.respondWith(new Promise((klaar, mislukt) => {
     let af = false;
     const geef = (r) => { if (!af) { af = true; klaar(r); } };

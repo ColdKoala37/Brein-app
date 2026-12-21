@@ -18,6 +18,7 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_opent_zonder_internet` | Openen zonder internet, met je laatst geladen brein |
 | `test_service_worker_laat_nieuwe_versie_door` | Een nieuwe versie komt ook met de offline-laag binnen |
 | `test_nieuwe_versie_laadt_vanzelf` | De app laadt een nieuwe versie vanzelf, zonder herlaadlus |
+| `test_knop_zoek_nu` | De knop Zoek nu: nieuwste versie, geen verbinding en een nieuwe versie laden |
 | `test_alleen_eigen_site_en_github` | De app praat alleen met zichzelf en met GitHub |
 | `test_beveiligingsregel_blokkeert_andere_sites` | De beveiligingsregel blokkeert andere sites |
 

@@ -303,6 +303,10 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .schak:disabled{opacity:.35;cursor:default}
 .iwaarde{flex:none;max-width:55%;font-size:15px;line-height:20px;font-weight:600;color:#F5F6F7;text-align:right}
 .iwaarde.rood{color:#FF8A80}
+.isub.groen{color:#7CF29A}
+.isub.rood{color:#FF8A80}
+.iknop{flex:none;height:40px;padding:0 16px;border:1px solid #2A2A2E;border-radius:20px;background:#000;color:#F5F6F7;font-size:14px;font-weight:600;white-space:nowrap}
+.iknop:disabled{opacity:.6;cursor:default}
 .koppelrij{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin-top:8px;padding:10px 14px;border:1px solid #2A2A2E;border-radius:14px;background:#000;color:#F5F6F7;text-align:left}
 .tklein .inhoud{zoom:.9}
 .tgroot .inhoud{zoom:1.15}
@@ -322,6 +326,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <div id="r-opgehaald" class="irij"><span class="itxt"><span class="ititel">Je brein opgehaald</span><span class="isub" id="s-opgehaald">Elke minuut, zolang Brein openstaat</span></span><span id="v-opgehaald" class="iwaarde"></span></div>
 <div id="r-inhoud" class="irij"><span class="itxt"><span class="ititel">Inhoud bijgewerkt</span><span class="isub">De datum die Claude in brein.json zet</span></span><span id="v-inhoud" class="iwaarde"></span></div>
 <div class="irij"><span class="itxt"><span class="ititel">App-versie</span><span class="isub" id="v-appsinds"></span></span><span id="v-versie" class="iwaarde"></span></div>
+<div class="irij"><span class="itxt"><span class="ititel" id="l-update">Nieuwe versie</span><span class="isub" id="s-update" role="status" aria-live="polite"></span></span><button id="b-update" class="iknop" type="button" aria-describedby="s-update">Zoek nu</button></div>
 <button id="i-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </div>
@@ -360,7 +365,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 
 <script>
 {
-const VERSIE = '2026.12.21.3';
+const VERSIE = '2026.12.21.4';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -1354,9 +1359,11 @@ function vulInstellingen() {
   $('v-koppel-sub').textContent = inst ? 'Gekoppeld met ' + inst.eig + '/' + inst.ops + (achter() ? ', maar verversen lukt nu niet' : '') : 'Niet gekoppeld; je ziet het voorbeeld';
   vulBijgewerkt();
 }
+const UPDATE_UITLEG = 'De app zoekt ook zelf, elke tien minuten';
 function openInstellingen() {
   iterug = document.activeElement;
   vulInstellingen();
+  if (!updateBezig) { $('b-update').disabled = false; $('b-update').textContent = 'Zoek nu'; $('s-update').textContent = UPDATE_UITLEG; $('s-update').className = 'isub'; }
   isheet.hidden = false;
   setTimeout(() => { $('ipanel').focus({ preventScroll: true }); }, 30);
 }
@@ -1478,13 +1485,40 @@ function verversStil() {
     zetFout(err);
   }).then(() => { bezig = false; });
 }
+function haalVersie() {
+  return fetch(location.pathname + location.search, { cache: 'no-cache' }).then((r) => {
+    if (!r.ok) throw new Error('GitHub gaf foutcode ' + r.status + '.');
+    return r.text();
+  }).then((t) => {
+    const m = /const VERSIE = '([0-9.]+)'/.exec(t);
+    if (!m) throw new Error('Geen versienummer gevonden.');
+    return m[1];
+  });
+}
 function controleerVersie() {
   laatsteVersieCheck = Date.now();
-  fetch(location.pathname + location.search, { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).then((t) => {
-    const m = /const VERSIE = '([0-9.]+)'/.exec(t);
-    if (m && m[1] !== VERSIE) nieuweVersie = m[1];
-  }, () => { /* geen verbinding: later opnieuw */ });
+  haalVersie().then((v) => { if (v !== VERSIE) nieuweVersie = v; }, () => { /* geen verbinding: later opnieuw */ });
 }
+/* Zoek nu: kijk meteen of er een nieuwe versie is, en laad die dan */
+let updateBezig = false;
+$('b-update').addEventListener('click', () => {
+  const b = $('b-update'), st = $('s-update');
+  const klaar = (tekst, soort) => { updateBezig = false; b.disabled = false; b.textContent = 'Zoek nu'; st.textContent = tekst; st.className = 'isub' + (soort ? ' ' + soort : ''); };
+  updateBezig = true;
+  b.disabled = true;
+  b.textContent = 'Zoeken…';
+  st.textContent = 'Even kijken…';
+  st.className = 'isub';
+  laatsteVersieCheck = Date.now();
+  haalVersie().then((v) => {
+    if (v === VERSIE) { klaar('Je hebt de nieuwste versie.', 'groen'); return; }
+    nieuweVersie = v;
+    st.textContent = 'Versie ' + v + ' gevonden. De app laadt opnieuw.';
+    st.className = 'isub groen';
+    sessie.set({ v: v, t: Date.now() });
+    setTimeout(() => { location.reload(); }, 800);
+  }, () => { klaar('Zoeken lukte niet. Heb je internet?', 'rood'); });
+});
 function herlaad() {
   const p = sessie.get();
   if (p && p.v === nieuweVersie && Date.now() - p.t < VERSIE_ELKE) return false;

@@ -204,6 +204,11 @@ def test_opent_zonder_internet(maak):
         assert pg.title() == 'Brein'
         assert tekst(pg, '.pk .titel') == ['Scriptie', 'Fotoboek 2026']
         assert pg.evaluate('document.fonts.check(\'700 32px "Space Grotesk"\')')
+        # Zoek nu zegt zonder internet eerlijk dat het niet lukt
+        pg.click('#b-gear')
+        pg.click('#b-update')
+        wacht(pg, 800)
+        assert pg.text_content('#s-update') == 'Zoeken lukte niet. Heb je internet?'
     finally:
         eigen.stop()
 
@@ -282,3 +287,46 @@ def test_beveiligingsregel_blokkeert_andere_sites(maak, server):
     wacht(pg, 500)
     assert any(m.startswith('CSP connect-src') for m in meldingen), meldingen
     assert any(m.startswith('CSP img-src') for m in meldingen), meldingen
+
+
+def test_knop_zoek_nu(maak, server):
+    pg = maak('telefoon', init="sessionStorage.setItem('laadteller', String((+sessionStorage.getItem('laadteller') || 0) + 1));", netwerkfouten=True)
+    staat = {'modus': 'zelfde'}
+    nieuw = HTML.replace("const VERSIE = '" + VERSIE + "'", "const VERSIE = '2099.1.1'").replace('<title>Brein</title>', '<title>Brein nieuw</title>')
+
+    def pagina(route):
+        if staat['modus'] == 'nieuw':
+            route.fulfill(status=200, content_type='text/html; charset=utf-8', body=nieuw)
+        elif staat['modus'] == 'offline' and route.request.resource_type == 'fetch':
+            route.abort('internetdisconnected')
+        else:
+            route.continue_()
+    pg.route(server.url, pagina)
+    pg.goto(server.url)
+    wacht(pg)
+    pg.click('#b-gear')
+    wacht(pg, 200)
+    assert pg.text_content('#s-update') == 'De app zoekt ook zelf, elke tien minuten'
+    # Zelfde versie
+    pg.click('#b-update')
+    wacht(pg, 500)
+    assert pg.text_content('#s-update') == 'Je hebt de nieuwste versie.'
+    # Geen verbinding
+    staat['modus'] = 'offline'
+    pg.click('#b-update')
+    wacht(pg, 500)
+    assert pg.text_content('#s-update') == 'Zoeken lukte niet. Heb je internet?'
+    assert pg.text_content('#b-update') == 'Zoek nu'
+    # Nieuwe versie: de app laadt opnieuw en meldt dat hij is bijgewerkt
+    staat['modus'] = 'nieuw'
+    pg.click('#b-update')
+    wacht(pg, 300)
+    assert pg.text_content('#s-update') == 'Versie 2099.1.1 gevonden. De app laadt opnieuw.'
+    for _ in range(50):
+        if pg.title() == 'Brein nieuw':
+            break
+        wacht(pg, 100)
+    assert pg.title() == 'Brein nieuw'
+    wacht(pg, 700)
+    assert pg.text_content('#toast') == 'De app is bijgewerkt.'
+    assert pg.evaluate("sessionStorage.getItem('laadteller')") == '2'

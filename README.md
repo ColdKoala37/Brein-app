@@ -19,7 +19,7 @@ Tik op een kaart voor alle details en notities. Op een telefoon staan de tabblad
 2. Zet hem op je beginscherm. Op iPhone en iPad: Safari, Deel, Zet op beginscherm. Open de app daarna via het icoon.
 3. Tik op het instellingenicoon, kies Koppeling met GitHub en vul je GitHub-gebruiker, opslagplaats, bestand en leessleutel in.
 
-Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Een nieuwe versie van de app laadt hij vanzelf, zodra je hem even niet gebruikt. Opnieuw starten is dus niet nodig.
+Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Een nieuwe versie van de app laadt hij vanzelf, zodra je hem even niet gebruikt. Opnieuw starten is dus niet nodig. Wil je niet wachten, tik dan in de instellingen bij Nieuwe versie op Zoek nu.
 
 Zonder internet opent de app gewoon, met je laatst geladen brein. Lukt verversen niet, bijvoorbeeld omdat je leessleutel is verlopen, dan staat onder de titel een rode melding: Niet ververst sinds, met het tijdstip. Tik erop om de koppeling te controleren. Bij een korte storing wacht de app vijf minuten met die melding; bij een verlopen of verkeerde sleutel verschijnt hij meteen.
 
@@ -34,7 +34,7 @@ Het instellingenicoon opent deze opties. Ze gelden per apparaat.
 - **Stil en klaar verbergen**: stille en afgeronde projecten verdwijnen overal.
 - **Kaart opent in Werkstand**: de kaart begint met je lopende projecten.
 - **Scherm aan laten**: je scherm gaat niet op slot zolang Brein openstaat. Niet elk apparaat staat dit toe.
-- **Bijgewerkt**: wanneer de app je brein voor het laatst ophaalde, de datum `bijgewerkt` uit je `brein.json`, en sinds wanneer dit apparaat deze versie van de app heeft.
+- **Bijgewerkt**: wanneer de app je brein voor het laatst ophaalde, de datum `bijgewerkt` uit je `brein.json`, en sinds wanneer dit apparaat deze versie van de app heeft. Met **Zoek nu** kijkt de app meteen of er een nieuwe versie is, en laadt hij die.
 
 Op de kaart klapt **Werkstand** al je lopende projecten open. **Verras me** springt naar een willekeurig idee, een gedachte of een notitie.
 
