@@ -32,6 +32,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ff
 mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .oud{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:28px;margin:-2px 0 0;padding:0 11px 0 9px;border:1px solid rgba(255,138,128,.4);border-radius:14px;background:rgba(255,138,128,.1);color:#FF8A80;font-size:13px;font-weight:600;white-space:nowrap}
 .oud span{overflow:hidden;text-overflow:ellipsis}
+.oud.wacht{border-color:rgba(255,212,71,.4);background:rgba(255,212,71,.1);color:#FFD447}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -94,12 +95,16 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .snav .tel{margin-left:auto;font-size:13px;color:#8E939A}
 .svoet{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 8px}
 .svoet .sub{margin:0}
+.snieuw{display:flex;align-items:center;gap:8px;height:42px;margin-top:-8px;padding:0 12px;border:0;border-radius:12px;background:#7CF29A;color:#000;font-size:14px;font-weight:700;text-align:left}
+#plus{position:absolute;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 81px);z-index:10;display:flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:#7CF29A;color:#000;box-shadow:0 6px 20px rgba(0,0,0,.7)}
+.metplus #l-body{padding-bottom:96px}
 .sgear{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #2A2A2E;border-radius:20px;background:#000;color:#F5F6F7;font-size:14px;font-weight:600;align-self:flex-start}
 </style>
 <div id="main">
 <aside id="side" class="nosel" aria-label="Menu">
 <div class="merk"><span class="logo" aria-hidden="true"></span><span>Brein</span></div>
 <button id="s-zoek" class="szoek" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Zoek in je brein</span></button>
+<button id="s-nieuw" class="snieuw" type="button" aria-haspopup="dialog" title="Nieuwe gedachte (N)" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Nieuwe gedachte</span></button>
 <nav id="s-nav" class="snav" aria-label="Hoofdmenu"></nav>
 <div class="svoet"><p id="s-sub" class="sub"></p><button id="s-gear" class="sgear" type="button" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path stroke-linejoin="round" d="M10.42 4.57L10.78 2.07L13.22 2.07L13.58 4.57L16.14 5.63L18.16 4.12L19.88 5.84L18.37 7.86L19.43 10.42L21.93 10.78L21.93 13.22L19.43 13.58L18.37 16.14L19.88 18.16L18.16 19.88L16.14 18.37L13.58 19.43L13.22 21.93L10.78 21.93L10.42 19.43L7.86 18.37L5.84 19.88L4.12 18.16L5.63 16.14L4.57 13.58L2.07 13.22L2.07 10.78L4.57 10.42L5.63 7.86L4.12 5.84L5.84 4.12L7.86 5.63Z"/><circle cx="12" cy="12" r="3"/></svg>Instellingen</button></div>
 </aside>
@@ -123,6 +128,13 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .stap.rust .kopje{color:#B8BCC2}
 .pillen{display:flex;flex-wrap:wrap;gap:6px}
 .kaarten .zr{margin-bottom:0}
+.pkrij{position:relative}
+.pkrij .pk{padding-left:58px}
+.vink{position:absolute;left:5px;top:3px;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:transparent;color:transparent}
+.vink span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid #7CF29A;border-radius:50%}
+.vink.af span{border-color:#8B9CFF;background:#8B9CFF;color:#000}
+@media (hover:hover){.vink:not(.af):hover{color:#7CF29A}}
+.ik.rust{border-style:dashed}
 .leeg.nurest{margin:14px 4px 0}
 .leeg.nurest + .nurest{margin-top:4px}
 .meta{display:block;font-size:12px;line-height:16px;color:#8E939A}
@@ -133,6 +145,11 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .ik .tekst{margin-top:6px}
 .ik .dat{display:block;margin-top:10px}
 .ikop{display:flex;align-items:flex-start;gap:6px}
+.wr{display:grid;grid-template-columns:12px minmax(0,1fr) auto;column-gap:12px;align-items:start;padding:12px 4px;border-bottom:1px solid #1C1C1E}
+.wr .sdot{border:2px dashed #FFD447;background:transparent}
+.wr .slbl{color:#FFD447}
+.wr .stxt{white-space:pre-wrap;overflow-wrap:anywhere}
+.weghaal{height:36px;margin:-4px 0;padding:0 8px;border:0;background:transparent;color:#C9CDD2;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .dag{margin:0;padding:14px 4px 2px;font-size:13px;line-height:18px;font-weight:600;color:#8E939A}
 .stroom{list-style:none;margin:0;padding:0}
 .sr.sel{background:#0D0D0F;border-radius:12px}
@@ -178,6 +195,9 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .pil{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;font-size:13px;font-weight:600}
 .dm{font-size:13px;color:#8E939A}
 .ddata{margin:8px 0 0}
+.acties{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.aknop{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:1px solid #2A2A2E;border-radius:22px;background:#0A0A0A;color:#F5F6F7;font-size:15px;font-weight:600;white-space:nowrap}
+.aknop.klaar{border-color:#7CF29A;background:#7CF29A;color:#000}
 .blok{margin-top:14px;padding:14px 16px;border:1px solid;border-radius:16px;background:#0D0D0F}
 .blok h3{margin:0;font-size:13px;line-height:18px;font-weight:600}
 .blok p{margin:4px 0 0;font-size:16px;line-height:23px;color:#F5F6F7}
@@ -265,10 +285,14 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <style>
 #toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:20;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1C1C1E;color:#F5F6F7;font-size:14px;line-height:20px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
+#toast.on.metknop{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 14px;pointer-events:auto}
+#toast button{flex:none;height:40px;padding:0 10px;border:0;background:transparent;color:#7CF29A;font-size:14px;font-weight:700;white-space:nowrap}
+.metplus #toast{bottom:calc(env(safe-area-inset-bottom) + 149px)}
 .breed #toast{bottom:24px}
 .opkaart #toast{bottom:calc(env(safe-area-inset-bottom) + 146px)}
 .breed.opkaart #toast{bottom:84px}
 </style>
+<button id="plus" type="button" aria-label="Nieuwe gedachte" title="Nieuwe gedachte" aria-haspopup="dialog" hidden><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <nav id="tabs" class="nosel" aria-label="Hoofdmenu"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -282,10 +306,17 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .panel label{display:block;margin:0 0 12px;font-size:13px;font-weight:600;color:#C9CDD2}
 .panel input{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border:1px solid #2A2A2E;border-radius:12px;background:#000;color:#F5F6F7;font:inherit;font-size:16px;font-weight:400}
 .panel input:focus{outline:none;border-color:#fff}
-.panel input::placeholder{color:#6E737A}
+.panel input::placeholder,.panel textarea::placeholder{color:#6E737A}
+/* Bovenaan, zodat het veld en de knop boven het toetsenbord van een telefoon blijven */
+.sheet.boven{align-items:flex-start}
+.boven .panel{padding-top:18px;padding-bottom:18px;border:1px solid #232327;border-top:0;border-radius:0 0 20px 20px}
+.panel textarea{display:block;width:100%;height:132px;margin:12px 0;padding:12px 14px;border:1px solid #2A2A2E;border-radius:12px;background:#000;color:#F5F6F7;font:inherit;font-size:16px;line-height:23px;resize:none}
+.panel textarea:focus{outline:none;border-color:#fff}
+@media (min-width:700px){.sheet.boven{align-items:center}.boven .panel{border-top:1px solid #232327;border-radius:20px}}
 .msg{min-height:20px;margin:2px 0 12px;font-size:14px;line-height:20px;color:#FF8A80}
 .msg.ok{color:#7CF29A}
 .primary{width:100%;height:50px;border:0;border-radius:25px;background:#fff;color:#000;font-weight:700}
+.primary:disabled{opacity:.35;cursor:default}
 .knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .knoppen button,.knoppen a{flex:1 1 140px;height:44px;border:1px solid #2A2A2E;border-radius:22px;background:#000;color:#F5F6F7;font-size:14px;font-weight:600}
 .knoppen a{display:flex;align-items:center;justify-content:center;text-decoration:none}
@@ -347,21 +378,30 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 </div>
 <p class="igroep">Bijgewerkt</p>
 <div id="r-opgehaald" class="irij"><span class="itxt"><span class="ititel">Je brein opgehaald</span><span class="isub" id="s-opgehaald">Elke minuut, zolang Brein openstaat</span></span><span id="v-opgehaald" class="iwaarde"></span></div>
-<div id="r-inhoud" class="irij"><span class="itxt"><span class="ititel">Inhoud bijgewerkt</span><span class="isub">De datum die Claude in brein.json zet</span></span><span id="v-inhoud" class="iwaarde"></span></div>
+<div id="r-inhoud" class="irij"><span class="itxt"><span class="ititel">Inhoud bijgewerkt</span><span class="isub">Laatste wijziging, door Claude of vanuit de app</span></span><span id="v-inhoud" class="iwaarde"></span></div>
 <div class="irij"><span class="itxt"><span class="ititel">App-versie</span><span class="isub" id="v-appsinds"></span></span><span id="v-versie" class="iwaarde"></span></div>
 <div class="irij"><span class="itxt"><span class="ititel" id="l-update">Nieuwe versie</span><span class="isub" id="s-update" role="status" aria-live="polite"></span></span><button id="b-update" class="iknop" type="button" aria-describedby="s-update">Zoek nu</button></div>
 <button id="i-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </div>
+<div id="nsheet" class="sheet boven" hidden>
+<form id="n-form" class="panel" role="dialog" aria-modal="true" aria-labelledby="nsheet-t" autocomplete="off">
+<h2 id="nsheet-t">Nieuwe gedachte</h2>
+<textarea id="n-tekst" aria-labelledby="nsheet-t" aria-describedby="n-uitleg" autocapitalize="sentences" placeholder="Wat wil je onthouden?"></textarea>
+<button id="n-bewaar" type="submit" class="primary" disabled>Bewaar</button>
+<p id="n-uitleg" class="veilig"></p>
+<button id="n-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</form>
+</div>
 <div id="sheet" class="sheet" hidden>
 <div id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-t" tabindex="-1">
 <h2 id="sheet-t">Koppel je brein</h2>
-<p class="lead">De app leest je bestand <b>brein.json</b> uit een privé-opslagplaats op GitHub. Daarvoor vul je één keer per apparaat een leessleutel in.</p>
+<p class="lead">Je brein staat in het bestand <b>brein.json</b> in een privé-opslagplaats op GitHub. Om erbij te kunnen, vul je één keer per apparaat een sleutel in.</p>
 <form id="form" autocomplete="off" novalidate>
 <label for="f-eig">GitHub-gebruiker<input id="f-eig" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Bijvoorbeeld ColdKoala37"></label>
 <label for="f-ops">Opslagplaats<input id="f-ops" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Brein-data"></label>
 <label for="f-pad">Bestand<input id="f-pad" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="brein.json"></label>
-<label for="f-sl">Leessleutel<input id="f-sl" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Plak hier je leessleutel"></label>
+<label for="f-sl">Sleutel<input id="f-sl" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Plak hier je sleutel"></label>
 <p id="f-msg" class="msg" role="status" aria-live="polite"></p>
 <button type="submit" class="primary">Opslaan en laden</button>
 </form>
@@ -370,25 +410,24 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <button type="button" id="b-voorbeeld">Bekijk het voorbeeld</button>
 <button type="button" id="b-wis" hidden>Sleutel wissen</button>
 </div>
-<details class="hulp">
-<summary>Zo maak je een leessleutel</summary>
+<details id="hulp" class="hulp">
+<summary>Zo maak je een sleutel</summary>
 <ol>
-<li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> en log in.</li>
-<li>Geef de sleutel een naam, zoals Brein-app, en kies een vervaldatum.</li>
-<li>Kies bij Repository access voor Only select repositories en selecteer je privé-opslagplaats, bijvoorbeeld Brein-data.</li>
-<li>Zet onder Permissions het onderdeel Contents op Read-only.</li>
+<li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Brein-app&amp;contents=write&amp;expires_in=366" target="_blank" rel="noopener">de pagina voor een nieuwe sleutel</a> en log in. Naam, rechten en een looptijd van een jaar zijn al ingevuld.</li>
+<li>Kies bij Repository access voor Only select repositories en selecteer alleen je privé-opslagplaats, bijvoorbeeld Brein-data.</li>
+<li>Controleer onder Permissions dat Contents op Read and write staat. Met Read-only kun je alles bekijken, maar niets vanuit de app wijzigen.</li>
 <li>Klik op Generate token, kopieer de sleutel en plak hem hierboven.</li>
 </ol>
 </details>
 <p class="veilig">Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Lukt dat niet, dan zie je onder de titel sinds wanneer niet. Zonder internet opent de app met je laatst geladen brein. Een nieuwe versie van de app laadt hij vanzelf, zodra je hem even niet gebruikt.</p>
-<p class="veilig">De sleutel blijft op dit apparaat en gaat alleen naar GitHub. Hij kan je bestand lezen, niet wijzigen.</p>
+<p class="veilig">De sleutel blijft op dit apparaat en gaat alleen naar GitHub. Wie hem heeft, kan je privé-opslagplaats lezen en wijzigen. Trek hem in op GitHub als je een apparaat kwijtraakt.</p>
 <button id="b-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </div>
 
 <script>
 {
-const VERSIE = '2026.12.22.3';
+const VERSIE = '2026.12.22.4';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -410,7 +449,7 @@ const icon = (k, s) => '<svg aria-hidden="true" width="' + s + '" height="' + s 
 
 const store = {
   get: (k) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
-  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* geen opslag beschikbaar */ } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; /* geen opslag beschikbaar */ } },
   del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* geen opslag beschikbaar */ } }
 };
 const rgb = (h) => { const v = parseInt(h.slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
@@ -448,7 +487,7 @@ const bewaarVk = () => store.set(KEY_VK, vk);
 const pasTekstToe = () => { app.classList.toggle('tklein', vk.tekst === 'klein'); app.classList.toggle('tgroot', vk.tekst === 'groot'); };
 pasTekstToe();
 
-let B = null, bron = '', sig = '', takken = [], items = [], byId = {}, takById = {}, verborgen = 0, terugblik = null;
+let B = null, bron = '', sig = '', takken = [], items = [], byId = {}, takById = {}, verborgen = 0, terugblik = null, post = [];
 
 /* Taken en beslissingen uit de tak te-doen: plek in de matrix, moeite, uiterste datum en dag van terugzien */
 const TAAK = 'te-doen';
@@ -481,6 +520,7 @@ function prep(b) {
   });
   const o = b.overzicht;
   terugblik = o && echteDatum(o.datum) && Array.isArray(o.terug) ? { datum: echteDatum(o.datum), terug: o.terug.filter(Boolean).map((t) => ({ id: txt(t.id), notitie: txt(t.notitie) })) } : null;
+  post = (Array.isArray(b.postvak) ? b.postvak : []).filter((p) => p && txt(p.id) && txt(p.tekst)).map((p) => ({ id: txt(p.id), datum: geldigeDatum(p.datum), tekst: txt(p.tekst), bij: txt(p.bij) }));
   verborgen = 0;
   if (vk.verberg) {
     const voor = items.length;
@@ -497,7 +537,8 @@ const isGedachte = (it) => it.tak === 'gedachten';
 const isTaak = (it) => it.tak === TAAK;
 const isProject = (it) => it.tak === 'projecten' || (!!it.status && !isIdee(it) && !isGedachte(it) && !isTaak(it));
 const statusVan = (it) => it.status || 'loopt';
-const isRust = (it) => (isProject(it) && (it.status === 'stil' || it.status === 'klaar')) || (isTaak(it) && it.status === 'klaar');
+const isRust = (it) => it.status === 'klaar' || (isProject(it) && it.status === 'stil');
+const klaarLaatst = (a, b) => (a.status === 'klaar' ? 1 : 0) - (b.status === 'klaar' ? 1 : 0);
 const opRecent = (a, b) => (a.laatst < b.laatst ? 1 : (a.laatst > b.laatst ? -1 : a.titel.localeCompare(b.titel, 'nl')));
 const soortNaam = (it) => (isProject(it) ? 'Project' : (isIdee(it) ? 'Idee' : (isGedachte(it) ? 'Gedachte' : (takById[it.tak] ? takById[it.tak].naam : 'Item'))));
 const notitiesTekst = (it) => (it.notities.length === 0 ? 'Geen notities' : (it.notities.length === 1 ? '1 notitie' : it.notities.length + ' notities'));
@@ -531,7 +572,12 @@ const appSinds = (function () {
 const WAARSCHUW = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/></svg>';
 function zetSub() {
   let h = esc(subTekst()), kort = h;
-  if (achter()) {
+  const wachten = schrijfFout ? mijnRij().length : 0;
+  if (wachten && (alleenLezen || !achter())) {
+    const knop = (t) => '<button type="button" class="oud wacht" title="' + esc(schrijfFout) + '">' + WAARSCHUW + '<span>' + esc(t) + '</span></button>';
+    h = knop(wachten === 1 ? '1 wijziging nog niet verstuurd' : wachten + ' wijzigingen nog niet verstuurd');
+    kort = knop(wachten + ' niet verstuurd');
+  } else if (achter()) {
     const knop = (t) => '<button type="button" class="oud" aria-haspopup="dialog" title="' + esc(fout) + '">' + WAARSCHUW + '<span>' + esc(t) + '</span></button>';
     const eigen = bron === 'eigen' && opgehaald;
     h = knop(eigen ? 'Niet ververst sinds ' + wanneer(opgehaald) : 'Je brein laadt niet');
@@ -607,7 +653,7 @@ function projectenHtml() {
 function bordHtml() {
   const proj = items.filter(isProject);
   const kolommen = [
-    ['Idee', kleurTak('ideeen') || '#FFD447', items.filter(isIdee).sort(opRecent), 'Nog geen ideeën.'],
+    ['Idee', kleurTak('ideeen') || '#FFD447', items.filter(isIdee).sort((a, b) => klaarLaatst(a, b) || opRecent(a, b)), 'Nog geen ideeën.'],
     ['Loopt', DOT.loopt, proj.filter((it) => statusVan(it) === 'loopt').sort(opRecent), 'Niets dat loopt.'],
     ['Stil', DOT.stil, proj.filter((it) => it.status === 'stil').sort(opRecent), 'Niets stilgelegd.'],
     ['Klaar', DOT.klaar, proj.filter((it) => it.status === 'klaar').sort(opRecent), 'Nog niets afgerond.']
@@ -619,16 +665,16 @@ function bordHtml() {
     }).join('') : '<p class="leeg klein">' + c[3] + '</p>') + '</section>').join('') + '</div>';
 }
 function ideeKaart(it) {
-  const k = kleurVan(it);
-  return '<a class="ik' + (ui.sel === it.id ? ' sel' : '') + '" href="#ideeen/' + encodeURIComponent(it.id) + '" style="border-color:' + rgba(k, 0.3) + ';background:' + rgba(k, 0.05) + '">' +
-    '<span class="ikop"><span class="titel" style="color:' + tint(k, 0.35) + '">' + esc(it.titel) + '</span>' + (it.vast ? '<span role="img" aria-label="Vastgezet" style="flex:none;color:' + k + '">' + icon('pin', 16) + '</span>' : '') + '</span>' +
+  const k = kleurVan(it), rust = isRust(it);
+  return '<a class="ik' + (rust ? ' rust' : '') + (ui.sel === it.id ? ' sel' : '') + '" href="#ideeen/' + encodeURIComponent(it.id) + '" style="border-color:' + (rust ? '#4A4A4F' : rgba(k, 0.3)) + ';background:' + (rust ? '#000' : rgba(k, 0.05)) + '">' +
+    '<span class="ikop"><span class="titel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</span>' + (it.vast ? '<span role="img" aria-label="Vastgezet" style="flex:none;color:' + k + '">' + icon('pin', 16) + '</span>' : '') + '</span>' +
     (it.tekst || it.waar ? '<span class="tekst clamp5">' + esc(it.tekst || it.waar) + '</span>' : '') +
-    '<span class="dat">' + esc([datum(it.laatst, true), it.notities.length ? notitiesTekst(it) : ''].filter(Boolean).join(', ')) + '</span></a>';
+    '<span class="dat">' + esc([rust ? 'Klaar' : '', datum(it.laatst, true), it.notities.length ? notitiesTekst(it) : ''].filter(Boolean).join(', ')) + '</span></a>';
 }
 function ideeenHtml() {
   const alle = items.filter(isIdee);
   if (!alle.length) return leeg('Nog geen ideeën. Stuur Claude een idee, dan komt het hier als kaartje.');
-  const lijst = alle.filter((it) => ui.ifilter !== 'vast' || it.vast).sort((a, b) => ((b.vast ? 1 : 0) - (a.vast ? 1 : 0)) || opRecent(a, b));
+  const lijst = alle.filter((it) => ui.ifilter !== 'vast' || it.vast).sort((a, b) => klaarLaatst(a, b) || ((b.vast ? 1 : 0) - (a.vast ? 1 : 0)) || opRecent(a, b));
   if (!lijst.length) return leeg('Nog niets vastgezet.');
   return '<div class="raster">' + lijst.map(ideeKaart).join('') + '</div>';
 }
@@ -637,12 +683,12 @@ function stroomItems(f) {
   const past = (it) => f === 'alles' || f === 'notities' || (f === 'projecten' && isProject(it)) || (f === 'ideeen' && isIdee(it)) || (f === 'gedachten' && isGedachte(it));
   items.forEach((it) => {
     if (!past(it)) return;
-    const k = kleurVan(it);
+    const k = kleurVan(it), af = it.status === 'klaar' ? ', klaar' : '';
     if (f !== 'notities') {
-      if (isGedachte(it)) uit.push({ datum: it.sinds || (it.notities[0] ? it.notities[0].datum : ''), volg: 0, it: it, k: k, label: 'Gedachte', titel: it.titel, sub: it.tekst || it.waar });
-      else if (isIdee(it)) uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: 'Idee', titel: it.titel, sub: it.tekst });
+      if (isGedachte(it)) uit.push({ datum: it.sinds || (it.notities[0] ? it.notities[0].datum : ''), volg: 0, it: it, k: k, label: 'Gedachte' + af, titel: it.titel, sub: it.tekst || it.waar });
+      else if (isIdee(it)) uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: 'Idee' + af, titel: it.titel, sub: it.tekst });
       else if (isProject(it)) { if (it.sinds) uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: 'Nieuw project', titel: it.titel, sub: '' }); }
-      else uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: soortNaam(it), titel: it.titel, sub: it.tekst });
+      else uit.push({ datum: it.sinds, volg: 0, it: it, k: k, label: soortNaam(it) + af, titel: it.titel, sub: it.tekst });
     }
     it.notities.forEach((n) => { uit.push({ datum: n.datum, volg: n.i + 1, it: it, k: k, label: it.titel + ', notitie', titel: n.tekst, sub: '' }); });
   });
@@ -714,15 +760,18 @@ function taakPillen(it) {
   if (it.moeite) h += pil(MOEITE[it.moeite].naam, GRIJS, rgba(GRIJS, 0.1), false);
   return h;
 }
+const VINK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function taakKaart(it) {
   const k = kleurVan(it), rust = isRust(it);
   const wanneerTerug = it.status === 'klaar' ? '' : (herinnerd(it) ? 'Herinnering van ' + datum(it.herinner, true) : (wachtNog(it) ? 'Komt terug op ' + datum(it.herinner, true) : ''));
   const pillen = taakPillen(it);
-  return '<a class="pk' + (rust ? ' rust' : '') + (ui.sel === it.id ? ' sel' : '') + '" href="#nu/' + encodeURIComponent(it.id) + '" style="border-color:' + (rust ? '#4A4A4F' : rgba(k, 0.35)) + '">' +
+  const kaart = '<a class="pk' + (rust ? ' rust' : '') + (ui.sel === it.id ? ' sel' : '') + '" href="#nu/' + encodeURIComponent(it.id) + '" style="border-color:' + (rust ? '#4A4A4F' : rgba(k, 0.35)) + '">' +
     '<span class="titel" style="flex:none;color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</span>' +
     (it.tekst ? '<span class="tekst clamp3">' + esc(it.tekst) + '</span>' : '') +
     (pillen ? '<span class="pillen">' + pillen + '</span>' : '') +
     (wanneerTerug ? '<span class="meta">' + esc(wanneerTerug) + '</span>' : '') + '</a>';
+  if (!kanSchrijven()) return kaart;
+  return '<div class="pkrij">' + kaart + '<button type="button" class="vink' + (rust ? ' af' : '') + '" data-klaar="' + esc(it.id) + '" aria-pressed="' + rust + '" aria-label="Klaar: ' + esc(it.titel) + '" title="' + (rust ? 'Toch niet klaar' : 'Klaar') + '"><span>' + VINK + '</span></button></div>';
 }
 function terugKaart(it, label, tekst) {
   const k = kleurVan(it);
@@ -749,14 +798,24 @@ function nuHtml() {
   if (b.terug.length) h += '<h2 class="zgroep">Weer even bekijken</h2>' + b.terug.map((t) => terugKaart(t.it, t.notitie ? t.it.titel + ', notitie' : soortNaam(t.it) + (t.it.sinds ? ', ' + datum(t.it.sinds, true) : ''), t.notitie)).join('');
   if (!b.taken.length && !b.anders.length && !b.terug.length) h += leeg('Niets aan de beurt.');
   if (rest > 0) h += '<p class="leeg klein nurest">' + (rest === 1 ? 'Nog 1 taak kan wachten' : 'Nog ' + rest + ' taken kunnen wachten') + '. Je vindt ' + (rest === 1 ? 'hem' : 'ze') + ' bij Alle taken.</p>';
-  if (b.taken.length || b.anders.length || b.terug.length) h += '<p class="leeg klein nurest">Klaar, of later terugzien? Zeg het tegen Claude.</p>';
+  if (b.taken.length || b.anders.length || b.terug.length) h += '<p class="leeg klein nurest">' + (kanSchrijven() ? 'Later terugzien? Open het en tik op Aanvullen, dan regelt Claude het.' : 'Klaar, of later terugzien? Zeg het tegen Claude.') + '</p>';
   return h;
+}
+/* Het postvak: wat je in de app typte en Claude nog niet heeft ingedeeld */
+const postStaat = (p) => (mijnRij().some((o) => o.op === 'post' && o.post.id === p.id) ? 'Nog niet verstuurd' : 'Wacht op Claude');
+const weghaalKnop = (p) => (kanSchrijven() ? '<button type="button" class="weghaal" data-weg="' + esc(p.id) + '" aria-label="Weghalen: ' + esc(p.tekst.slice(0, 60)) + '">Weghalen</button>' : '');
+function postHtml() {
+  if (!post.length) return '';
+  return '<h2 class="dag">Postvak</h2><ol class="stroom">' + post.slice().reverse().map((p) => {
+    const bij = p.bij && byId[p.bij] ? ', bij ' + byId[p.bij].titel : '';
+    return '<li class="wr"><span class="sdot" aria-hidden="true"></span><span><span class="slbl">' + esc(postStaat(p) + bij) + '</span><span class="stxt">' + esc(p.tekst) + '</span></span>' + weghaalKnop(p) + '</li>';
+  }).join('') + '</ol>';
 }
 const LEEG_STROOM = { alles: 'Nog niets in de stroom.', projecten: 'Nog niets over projecten.', ideeen: 'Nog geen ideeën. Stuur Claude een idee, dan komt het hier.', gedachten: 'Nog geen gedachten. Stuur Claude een gedachte, dan komt die hier.', notities: 'Nog geen notities.' };
 function stroomHtml() {
-  const lijst = stroomItems(ui.sfilter);
-  if (!lijst.length) return leeg(LEEG_STROOM[ui.sfilter] || LEEG_STROOM.alles);
-  let h = '', huidige = null;
+  const lijst = stroomItems(ui.sfilter), wacht = ui.sfilter === 'alles' || ui.sfilter === 'gedachten' ? postHtml() : '';
+  if (!lijst.length) return wacht || leeg(LEEG_STROOM[ui.sfilter] || LEEG_STROOM.alles);
+  let h = wacht, huidige = null;
   lijst.forEach((e) => {
     if (e.datum !== huidige) { if (huidige !== null) h += '</ol>'; huidige = e.datum; h += '<h2 class="dag">' + esc(dagLabel(e.datum)) + '</h2><ol class="stroom">'; }
     h += '<li><a class="sr' + (ui.sel === e.it.id ? ' sel' : '') + '" href="#stroom/' + encodeURIComponent(e.it.id) + '"><span class="sdot" aria-hidden="true" style="background:' + e.k + '"></span><span><span class="slbl" style="color:' + e.k + '">' + esc(e.label) + '</span><span class="stxt">' + esc(e.titel) + '</span>' + (e.sub ? '<span class="ssub">' + esc(e.sub) + '</span>' : '') + '</span></a></li>';
@@ -843,6 +902,7 @@ function renderLijst() {
 function pil(tekst, kleur, achter, metDot) {
   return '<span class="pil" style="color:' + kleur + ';background:' + achter + '">' + (metDot ? '<span class="dot" aria-hidden="true" style="background:' + kleur + '"></span>' : '') + esc(tekst) + '</span>';
 }
+const PLUSJE = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 function renderDetail() {
   const det = $('detail');
   if (det.hidden) return;
@@ -862,15 +922,22 @@ function renderDetail() {
   if (isProject(it)) { const s = STATUS[statusVan(it)]; h += pil(s.naam, s.kleur, rgba(s.kleur, 0.12), true); }
   else h += pil(soortNaam(it), k, rgba(k, 0.12), false);
   if (isTaak(it)) h += taakPillen(it);
+  else if (!isProject(it) && it.status === 'klaar') h += pil('Klaar', STATUS.klaar.kleur, rgba(STATUS.klaar.kleur, 0.12), true);
   if (it.vast) h += pil('Vastgezet', k, rgba(k, 0.12), false);
   h += '<span class="dm">' + esc(it.sinds ? 'Sinds ' + datum(it.sinds) + ', ' + notitiesTekst(it).toLowerCase() : notitiesTekst(it)) + '</span></div>';
   const data = [it.deadline ? 'Uiterlijk ' + datum(it.deadline) : '', it.herinner ? (wachtNog(it) ? 'Komt terug op ' : 'Herinnering van ') + datum(it.herinner) : ''].filter(Boolean);
   if (data.length && it.status !== 'klaar') h += '<p class="dm ddata">' + esc(data.join('. ')) + '</p>';
+  if (kanSchrijven()) {
+    h += '<div class="acties"><button type="button" class="aknop' + (it.status === 'klaar' ? '' : ' klaar') + '" data-klaar="' + esc(it.id) + '">' + (it.status === 'klaar' ? 'Toch niet klaar' : VINK + 'Klaar') + '</button>' +
+      '<button type="button" class="aknop" data-aanvul="' + esc(it.id) + '" aria-haspopup="dialog">' + PLUSJE + 'Aanvullen</button></div>';
+  }
   if (it.waar) h += '<section class="blok' + (rust ? ' rust' : '') + '" style="' + (rust ? '' : 'border-color:' + rgba(k, 0.35)) + '"><h3 style="color:' + (rust ? '#B8BCC2' : k) + '">Waar sta ik</h3><p>' + esc(it.waar) + '</p></section>';
   if (it.volgende) h += '<section class="blok stapblok' + (rust ? ' rust' : '') + '"><h3' + (rust ? ' style="color:#B8BCC2"' : '') + '>Volgende stap</h3><p>' + esc(it.volgende) + '</p></section>';
   if (it.tekst) h += '<section class="blok" style="border-color:' + rgba(k, 0.35) + '"><h3 style="color:' + k + '">Omschrijving</h3><p>' + esc(it.tekst) + '</p></section>';
   h += '<h3 class="dkop">Notities</h3>';
-  if (!it.notities.length) h += '<p class="leeg klein">Nog geen notities.</p>';
+  const wacht = post.filter((p) => p.bij === it.id).reverse();
+  if (wacht.length) h += '<ol class="stroom">' + wacht.map((p) => '<li class="wr"><span class="sdot" aria-hidden="true"></span><span><span class="slbl">' + postStaat(p) + '</span><span class="stxt">' + esc(p.tekst) + '</span></span>' + weghaalKnop(p) + '</li>').join('') + '</ol>';
+  if (!it.notities.length && !wacht.length) h += '<p class="leeg klein">Nog geen notities.</p>';
   else {
     const nieuw = it.notities.slice().sort((a, b) => (a.datum === b.datum ? b.i - a.i : (!a.datum ? 1 : (!b.datum ? -1 : (a.datum < b.datum ? 1 : -1)))));
     let huidige = null;
@@ -903,6 +970,10 @@ function renderAll() {
   app.classList.toggle('breed', breed);
   const kaart = ui.view === 'kaart', bord = ui.view === 'projecten' && ui.pview === 'bord';
   app.classList.toggle('opkaart', kaart);
+  const plus = kanSchrijven() && !breed && !kaart && !ui.sel && ui.view !== 'zoek';
+  $('plus').hidden = !plus;
+  app.classList.toggle('metplus', plus);
+  $('s-nieuw').hidden = !kanSchrijven();
   $('lijst').hidden = kaart || (!breed && !!ui.sel);
   $('detail').hidden = kaart || (breed ? (bord && !ui.sel) : !ui.sel);
   $('kaart').hidden = !kaart;
@@ -932,7 +1003,7 @@ function route() {
   if (!ui.sel && isBreed() && v === 'nu' && ui.nfilter === 'nu' && B) { const b = aanDeBeurt(), e = b.anders[0] || b.taken[0] || (b.terug[0] && b.terug[0].it); if (e) ui.sel = e.id; }
   bewaarUi();
   renderAll();
-  if (v === 'zoek' && !id) setTimeout(() => { $('q').focus(); }, 30);
+  if (v === 'zoek' && !id) setTimeout(() => { if (nsheet.hidden) $('q').focus(); }, 30);
 }
 window.addEventListener('hashchange', route);
 
@@ -957,7 +1028,16 @@ $('q').addEventListener('keydown', (e) => {
 });
 
 let tt = 0;
-const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => { t.classList.remove('on'); }, 3200); };
+const toast = (msg, knop, doe) => {
+  /* Een knop die niet meer te zien is, mag ook met het toetsenbord niet meer werken */
+  const t = $('toast'), weg = () => { t.classList.remove('on'); const b = t.querySelector('button'); if (b) b.disabled = true; };
+  t.textContent = msg;
+  t.classList.toggle('metknop', !!knop);
+  if (knop) { const b = make('button', '', knop); b.type = 'button'; b.addEventListener('click', () => { weg(); doe(); }); t.append(b); }
+  t.classList.add('on');
+  clearTimeout(tt);
+  tt = setTimeout(weg, knop ? 7000 : 3200);
+};
 
 /* Kaart: de mindmap */
 const NARROW = { M: 16, GX: 30, GY: 10, GB: 22, RG: 30, BOOG: 0.16 };
@@ -1384,9 +1464,10 @@ vp.addEventListener('pointercancel', stopDrag);
 
 const sheet = $('sheet');
 addEventListener('keydown', (e) => {
-  if (e.defaultPrevented || !sheet.hidden || !$('isheet').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.defaultPrevented || !sheet.hidden || !$('isheet').hidden || !$('nsheet').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target && e.target.closest && e.target.closest('input')) return;
   if (e.key === '/') { e.preventDefault(); openZoek(); return; }
+  if (e.key === 'n' && kanSchrijven()) { e.preventDefault(); openInvoer(); return; }
   if (ui.view === 'kaart') {
     if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAnim(1.25); }
     else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomAnim(0.8); }
@@ -1405,26 +1486,34 @@ const schoon = (i) => {
 let inst = schoon(store.get(KEY_INST)), laatst = 0;
 
 const probleem = (m, blijvend) => { const e = new Error(m); e.blijvend = blijvend; return e; };
-function haal(i) {
-  const url = 'https://api.github.com/repos/' + encodeURIComponent(i.eig) + '/' + encodeURIComponent(i.ops) + '/contents/' + i.pad.split('/').map(encodeURIComponent).join('/');
-  return fetch(url, { headers: { Authorization: 'Bearer ' + i.sl, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }).then((r) => {
-    if (r.status === 401) throw probleem('De leessleutel klopt niet of is verlopen.', true);
+/* GitHub maakt bij gebruiker en opslagplaats geen verschil tussen hoofdletters en kleine letters */
+const adres = (i) => (i.eig + '/' + i.ops).toLowerCase() + '/' + i.pad;
+const apiUrl = (i) => 'https://api.github.com/repos/' + encodeURIComponent(i.eig) + '/' + encodeURIComponent(i.ops) + '/contents/' + i.pad.split('/').map(encodeURIComponent).join('/');
+/* Geeft het brein. Met versie erbij ook het kenmerk (sha) dat GitHub vraagt om te mogen schrijven. */
+function haal(i, metVersie) {
+  return fetch(apiUrl(i), { headers: { Authorization: 'Bearer ' + i.sl, Accept: metVersie ? 'application/vnd.github.object+json' : 'application/vnd.github.raw+json' }, cache: 'no-store' }).then((r) => {
+    if (r.status === 401) throw probleem('De sleutel klopt niet of is verlopen.', true);
     if (r.status === 403) throw probleem('GitHub weigert de toegang. Mag deze sleutel de opslagplaats lezen?', true);
     if (r.status === 404) throw probleem('Niet gevonden. Controleer de namen, en of de sleutel bij deze opslagplaats mag.', true);
     if (!r.ok) throw probleem('GitHub gaf foutcode ' + r.status + '.', false);
-    return r.text();
-  }, () => { throw probleem('Geen verbinding met GitHub.', false); }).then((t) => {
+    return metVersie ? r.json() : r.text();
+  }, () => { throw probleem('Geen verbinding met GitHub.', false); }).then((a) => {
+    if (metVersie && a.encoding !== 'base64') throw probleem('Je brein is te groot om vanuit de app te wijzigen.', true);
+    const t = metVersie ? new TextDecoder().decode(Uint8Array.from(atob(a.content), (c) => c.charCodeAt(0))) : a;
     let j = null;
     try { j = JSON.parse(t); } catch (e) { throw probleem('Het bestand is geen geldige JSON.', true); }
     if (!j || typeof j !== 'object' || !Array.isArray(j.items)) throw probleem('Het bestand heeft niet de vorm van een brein.', true);
-    return j;
+    return metVersie ? { brein: j, sha: a.sha } : j;
   });
 }
 function voorbeeld() {
   return fetch('voorbeeld.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('Het voorbeeld kon niet laden.'); return r.json(); });
 }
 function toon(b, wie) {
-  const s = wie + JSON.stringify(b);
+  const r = wie === 'eigen' ? mijnRij() : [];
+  basis = b;
+  if (r.length) { b = JSON.parse(JSON.stringify(b)); pasToe(b, r); }
+  const s = wie + r.map((o) => o.nr).join() + JSON.stringify(b);
   if (s === sig && B) return;
   sig = s; B = b; bron = wie;
   prep(b);
@@ -1434,17 +1523,199 @@ function toon(b, wie) {
 }
 function laden() {
   if (!inst) return voorbeeld().then((b) => { toon(b, 'voorbeeld'); laatst = Date.now(); });
-  const i = inst;
+  const i = inst, nr = schrijfNr;
   return haal(i).then((b) => {
-    if (inst !== i) return;
-    opgehaald = Date.now();
-    store.set(KEY_CACHE, { b: b, t: opgehaald, van: i.eig + '/' + i.ops + '/' + i.pad });
-    fout = ''; foutBlijvend = false; laatsteFout = '';
-    toon(b, 'eigen');
-    laatst = Date.now();
-    zetSub();
+    /* Intussen zelf iets geschreven? Dan is dit antwoord ouder dan wat je ziet. */
+    if (inst === i && nr === schrijfNr) opgehaaldBrein(i, b);
   });
 }
+function opgehaaldBrein(i, b) {
+  opgehaald = laatst = Date.now();
+  store.set(KEY_CACHE, { b: b, t: opgehaald, van: adres(i) });
+  fout = ''; foutBlijvend = false; laatsteFout = '';
+  toon(b, 'eigen');
+  zetSub();
+}
+
+/* Wijzigen vanuit de app. Elke wijziging komt eerst in een wachtrij op dit apparaat, is meteen te zien en gaat dan naar GitHub.
+   Schrijven gaat zo: haal het nieuwste bestand op, pas alleen deze wijzigingen toe en stuur het terug met de sha van wat je ophaalde.
+   Heeft iemand anders intussen geschreven, dan weigert GitHub (409) en begint de app opnieuw met het nieuwste bestand.
+   Zo raakt werk van Claude of van een ander apparaat nooit kwijt. Dezelfde wijziging twee keer toepassen doet niets extra's. */
+const KEY_RIJ = 'brein.wachtrij', KEY_CONCEPT = 'brein.concept', POGINGEN = 5, WACHT_OPNIEUW = 30000;
+let basis = null, stuurt = false, schrijfFout = '', alleenLezen = false, schrijfNr = 0, laatstePoging = 0;
+const kanSchrijven = () => !!inst && bron === 'eigen';
+const rij = () => { const r = store.get(KEY_RIJ); return Array.isArray(r) ? r.filter((o) => o && o.nr) : []; };
+const zetRij = (r) => { if (r.length) return store.set(KEY_RIJ, r); store.del(KEY_RIJ); return true; };
+const mijnRij = () => (inst ? rij().filter((o) => o.van === adres(inst)) : []);
+const nummer = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+
+/* Past wijzigingen toe op de inhoud van brein.json en zegt of er iets veranderde */
+function pasToe(b, wijzigingen) {
+  let anders = false;
+  wijzigingen.forEach((o) => {
+    if (o.op === 'status') {
+      const k = b.items.findIndex((it) => it && txt(it.id) === o.id), it = b.items[k];
+      if (!it || (it.status || '') === o.status) return;
+      const nieuw = {};
+      Object.keys(it).forEach((s) => { if (s !== 'status') nieuw[s] = it[s]; if (s === 'titel' && o.status) nieuw.status = o.status; });
+      b.items[k] = nieuw;
+      anders = true;
+    } else if (o.op === 'post') {
+      const lijst = Array.isArray(b.postvak) ? b.postvak : [];
+      if (lijst.some((p) => p && txt(p.id) === o.post.id)) return;
+      b.postvak = lijst.concat(o.post);
+      anders = true;
+    } else if (o.op === 'postweg' && Array.isArray(b.postvak)) {
+      const over = b.postvak.filter((p) => !p || txt(p.id) !== o.id);
+      if (over.length === b.postvak.length) return;
+      if (over.length) b.postvak = over; else delete b.postvak;
+      anders = true;
+    }
+  });
+  if (anders) b.bijgewerkt = vandaag();
+  return anders;
+}
+/* Dezelfde opmaak als Claude gebruikt: elk item uitgeschreven, notities en takken op één regel. Zo blijft de geschiedenis leesbaar. */
+function alsTekst(b) {
+  const enkel = (v) => !v || typeof v !== 'object';
+  const vorm = (v, rand, naam) => {
+    if (enkel(v)) return JSON.stringify(v);
+    const dieper = rand + '  ', lijst = Array.isArray(v), delen = Object.keys(v);
+    if (!delen.length) return lijst ? '[]' : '{}';
+    const regels = delen.map((k) => {
+      const x = v[k];
+      if (!lijst) return JSON.stringify(k) + ': ' + vorm(x, dieper, k);
+      if (enkel(x) || Array.isArray(x) || naam === 'items' || !Object.keys(x).length || !Object.keys(x).every((s) => enkel(x[s]))) return vorm(x, dieper, '');
+      return '{ ' + Object.keys(x).map((s) => JSON.stringify(s) + ': ' + JSON.stringify(x[s])).join(', ') + ' }';
+    });
+    return (lijst ? '[' : '{') + '\n' + dieper + regels.join(',\n' + dieper) + '\n' + rand + (lijst ? ']' : '}');
+  };
+  return vorm(b, '', '') + '\n';
+}
+function omschrijf(wijzigingen) {
+  const t = wijzigingen.map((o) => (o.op === 'status' ? (o.status === 'klaar' ? 'Klaar: ' : 'Weer open: ') + o.titel : (o.op === 'post' ? 'Postvak: nieuwe gedachte' : 'Postvak: gedachte weggehaald')));
+  return (t.length > 3 ? t.length + ' wijzigingen' : t.join(', ')) + ' (vanuit de app)';
+}
+function schrijf(i, wijzigingen, poging) {
+  return haal(i, true).then((v) => {
+    if (!pasToe(v.brein, wijzigingen)) return v.brein;
+    const bytes = new TextEncoder().encode(alsTekst(v.brein));
+    let ruw = '';
+    for (let k = 0; k < bytes.length; k += 8192) ruw += String.fromCharCode.apply(null, bytes.subarray(k, k + 8192));
+    return fetch(apiUrl(i), {
+      method: 'PUT',
+      headers: { Authorization: 'Bearer ' + i.sl, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: omschrijf(wijzigingen), content: btoa(ruw), sha: v.sha })
+    }).then((r) => {
+      if (r.ok) return v.brein;
+      if (r.status === 409 && poging < POGINGEN) return new Promise((klaar) => { setTimeout(klaar, 300 * Math.pow(2, poging) + Math.random() * 300); }).then(() => schrijf(i, wijzigingen, poging + 1));
+      if (r.status === 401) throw probleem('De sleutel klopt niet of is verlopen.', true);
+      return r.text().then((t) => {
+        /* Te veel verzoeken geeft ook 403, maar gaat vanzelf over */
+        const e = probleem('GitHub gaf foutcode ' + r.status + '.', false);
+        if (r.status === 404 || (r.status === 403 && !/rate limit/i.test(t))) { e.message = 'Deze sleutel mag je brein alleen lezen.'; e.blijvend = e.alleenLezen = true; }
+        throw e;
+      });
+    }, () => { throw probleem('Geen verbinding met GitHub.', false); });
+  });
+}
+function verstuur() {
+  const i = inst, r = mijnRij();
+  if (!r.length || stuurt) return;
+  stuurt = true;
+  laatstePoging = Date.now();
+  schrijf(i, r, 0).then((b) => {
+    const af = r.map((o) => o.nr);
+    zetRij(rij().filter((o) => af.indexOf(o.nr) < 0));
+    schrijfFout = ''; alleenLezen = false;
+    if (inst && adres(inst) === adres(i)) { schrijfNr += 1; opgehaaldBrein(inst, b); }
+  }, (err) => {
+    const nieuw = err.message !== schrijfFout;
+    schrijfFout = err.message; alleenLezen = err.alleenLezen === true;
+    if (nieuw && sheet.hidden) toast('Nog niet verstuurd. ' + err.message + ' Je wijziging blijft bewaard.');
+  }).then(() => {
+    stuurt = false;
+    zetSub();
+    if (!schrijfFout) verstuur();
+  });
+}
+function wijzig(o) {
+  o.nr = nummer();
+  o.van = adres(inst);
+  /* Een nieuwe keuze voor hetzelfde item vervangt de vorige die nog wacht */
+  const bewaard = zetRij(rij().filter((x) => !(x.van === o.van && ((o.op === 'status' && x.op === 'status' && x.id === o.id) || (o.op === 'postweg' && x.op === 'post' && x.post.id === o.id)))).concat(o));
+  if (!bewaard) { toast('Dit apparaat kan niets bewaren, dus er is niets gewijzigd. Is de opslag vol?'); return false; }
+  toon(basis, 'eigen');
+  verstuur();
+  return true;
+}
+function zetStatus(id, status) {
+  const it = byId[id];
+  if (!it || !kanSchrijven()) return;
+  const oud = it.status || '', titel = it.titel;
+  if (!wijzig({ op: 'status', id: id, status: status, titel: titel })) return;
+  toast(status === 'klaar' ? 'Op klaar gezet.' : 'Staat weer open.', 'Ongedaan maken', () => { if (kanSchrijven()) wijzig({ op: 'status', id: id, status: oud, titel: titel }); });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest ? e.target.closest('[data-klaar], [data-aanvul], [data-weg]') : null;
+  if (!b || !kanSchrijven()) return;
+  const id = b.getAttribute('data-klaar') || b.getAttribute('data-aanvul');
+  if (b.hasAttribute('data-weg')) { if (wijzig({ op: 'postweg', id: b.getAttribute('data-weg') })) toast('Weggehaald.'); }
+  else if (b.hasAttribute('data-aanvul')) openInvoer(id);
+  else if (byId[id]) zetStatus(id, byId[id].status !== 'klaar' ? 'klaar' : (byId[id].tak === 'projecten' ? 'loopt' : ''));
+});
+
+/* Een gedachte typen. Wat je typt blijft bewaard, ook als je de app sluit voordat je op Bewaar tikt. */
+const nsheet = $('nsheet');
+let invoerBij = '', nterug = null;
+const concepten = () => { const c = store.get(KEY_CONCEPT); return c && typeof c === 'object' && !Array.isArray(c) ? c : {}; };
+function zetConcept(t) {
+  const c = concepten(), k = invoerBij || '-';
+  if (t.trim()) c[k] = t; else delete c[k];
+  if (Object.keys(c).length) store.set(KEY_CONCEPT, c); else store.del(KEY_CONCEPT);
+  $('n-bewaar').disabled = !t.trim();
+}
+function openInvoer(bij) {
+  const it = bij ? byId[bij] : null;
+  invoerBij = it ? it.id : '';
+  nterug = document.activeElement;
+  $('nsheet-t').textContent = it ? 'Aanvullen: ' + it.titel : 'Nieuwe gedachte';
+  $('n-tekst').placeholder = it ? 'Wat wil je erbij zetten?' : 'Wat wil je onthouden?';
+  $('n-uitleg').textContent = it ? 'Claude verwerkt dit bij ' + it.titel + '. Je kunt ook een datum noemen, zoals: herinner me donderdag.' : 'Claude deelt dit in bij projecten, ideeën, gedachten of taken. Tot die tijd staat het bovenaan in Stroom.';
+  $('n-tekst').value = concepten()[invoerBij || '-'] || '';
+  $('n-bewaar').disabled = !$('n-tekst').value.trim();
+  nsheet.hidden = false;
+  /* Meteen, niet later: anders opent de iPhone het toetsenbord niet */
+  $('n-tekst').focus();
+}
+function sluitInvoer() {
+  nsheet.hidden = true;
+  if (nterug && nterug.focus && document.contains(nterug)) nterug.focus({ preventScroll: true }); else $('n-tekst').blur();
+}
+$('plus').addEventListener('click', () => openInvoer());
+$('s-nieuw').addEventListener('click', () => openInvoer());
+$('n-sluit').addEventListener('click', sluitInvoer);
+$('n-tekst').addEventListener('input', () => zetConcept($('n-tekst').value));
+$('n-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const t = $('n-tekst').value.trim();
+  if (!t || !kanSchrijven()) return;
+  const p = { id: 'p-' + nummer(), datum: vandaag(), tekst: t };
+  if (invoerBij) p.bij = invoerBij;
+  if (!wijzig({ op: 'post', post: p })) return;
+  zetConcept('');
+  sluitInvoer();
+  toast(p.bij ? 'Bewaard. Claude verwerkt het.' : 'Bewaard. Claude deelt het in.');
+});
+nsheet.addEventListener('click', (e) => { if (e.target === nsheet) sluitInvoer(); });
+nsheet.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); sluitInvoer(); return; }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('n-form').requestSubmit(); return; }
+  if (e.key !== 'Tab') return;
+  const eerste = $('n-tekst'), laatste = $('n-sluit');
+  if (e.shiftKey && document.activeElement === eerste) { e.preventDefault(); laatste.focus(); }
+  else if (!e.shiftKey && document.activeElement === laatste) { e.preventDefault(); eerste.focus(); }
+});
 
 let terug = null;
 const bericht = (m, ok) => { const e = $('f-msg'); e.textContent = m || ''; e.className = ok ? 'msg ok' : 'msg'; };
@@ -1454,7 +1725,7 @@ function openSheet(m, ok) {
   $('f-ops').value = inst ? inst.ops : 'Brein-data';
   $('f-pad').value = inst ? inst.pad : 'brein.json';
   $('f-sl').value = '';
-  $('f-sl').placeholder = inst ? 'Opgeslagen; laat leeg om te houden' : 'Plak hier je leessleutel';
+  $('f-sl').placeholder = inst ? 'Opgeslagen; laat leeg om te houden' : 'Plak hier je sleutel';
   $('b-ververs').hidden = !inst;
   $('b-wis').hidden = !inst;
   bericht(m, ok);
@@ -1639,7 +1910,13 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
 $('v-koppel').addEventListener('click', () => { sluitInstellingen(true); openSheet(achter() ? 'Verversen lukte niet. ' + fout : ''); });
 document.addEventListener('click', (e) => {
   if (!(e.target.closest && e.target.closest('.oud'))) return;
+  if (e.target.closest('.wacht') && !alleenLezen) { schrijfFout = ''; toast('Opnieuw versturen…'); verstuur(); return; }
   if (!isheet.hidden) sluitInstellingen(true);
+  if (e.target.closest('.wacht')) {
+    openSheet('Deze sleutel mag je brein alleen lezen. Je wijziging blijft op dit apparaat wachten. Maak een sleutel met Contents op Read and write; dat staat hieronder uitgelegd.');
+    $('hulp').open = true;
+    return;
+  }
   openSheet('Verversen lukte niet. ' + fout);
 });
 $('b-sluit').addEventListener('click', sluitSheet);
@@ -1656,7 +1933,7 @@ sheet.addEventListener('keydown', (e) => {
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   const n = schoon({ eig: $('f-eig').value, ops: $('f-ops').value, pad: $('f-pad').value, sl: $('f-sl').value || (inst ? inst.sl : '') });
-  if (!n) { bericht('Vul je GitHub-gebruiker en je leessleutel in.'); return; }
+  if (!n) { bericht('Vul je GitHub-gebruiker en je sleutel in.'); return; }
   bericht('Laden…', true);
   const oud = inst;
   inst = n;
@@ -1666,19 +1943,29 @@ $('form').addEventListener('submit', (e) => {
     $('f-sl').value = '';
     sluitSheet();
     toast('Je brein is geladen.');
+    verstuur();
   }, (err) => { inst = oud; bericht(err.message); });
 });
 $('b-ververs').addEventListener('click', () => {
   bericht('Verversen…', true);
-  laden().then(() => { bericht('Bijgewerkt.', true); }, (err) => { bericht(err.message); });
+  laden().then(() => { bericht('Bijgewerkt.', true); verstuur(); }, (err) => { bericht(err.message); });
 });
 $('b-voorbeeld').addEventListener('click', () => {
   store.set(KEY_WELKOM, 1);
   voorbeeld().then((b) => { toon(b, 'voorbeeld'); sluitSheet(); }, (err) => { bericht(err.message); });
 });
+let wisZeker = 0;
 $('b-wis').addEventListener('click', () => {
+  if ((rij().length || Object.keys(concepten()).length) && Date.now() - wisZeker > 10000) {
+    wisZeker = Date.now();
+    bericht('Er staat nog iets op dit apparaat dat niet is verstuurd. Tik nog eens op Sleutel wissen om ook dat te wissen.');
+    return;
+  }
   store.del(KEY_INST);
   store.del(KEY_CACHE);
+  store.del(KEY_RIJ);
+  store.del(KEY_CONCEPT);
+  schrijfFout = ''; alleenLezen = false;
   inst = null;
   voorbeeld().then((b) => { toon(b, 'voorbeeld'); }, () => { /* het voorbeeld is niet nodig */ });
   openSheet('De sleutel is van dit apparaat gewist.', true);
@@ -1688,7 +1975,7 @@ $('b-wis').addEventListener('click', () => {
 const ELKE_MINUUT = 60000, VERSIE_ELKE = 600000, KEY_HERLAAD = 'brein.herladen';
 let laatsteActie = Date.now(), laatsteVersieCheck = 0, nieuweVersie = '', laatsteFout = '', bezig = false;
 ['pointerdown', 'keydown', 'wheel', 'touchstart', 'touchmove'].forEach((t) => { addEventListener(t, () => { laatsteActie = Date.now(); if (vk.wakker && !wakeLock) wakker(false); }, { passive: true, capture: true }); });
-const rustig = () => Date.now() - laatsteActie > 8000 && sheet.hidden && isheet.hidden && !(document.activeElement && /^(INPUT|SELECT)$/.test(document.activeElement.tagName));
+const rustig = () => Date.now() - laatsteActie > 8000 && sheet.hidden && isheet.hidden && nsheet.hidden && !stuurt && !(document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName));
 const sessie = {
   get: () => { try { return JSON.parse(sessionStorage.getItem(KEY_HERLAAD) || 'null'); } catch (e) { return null; } },
   set: (v) => { try { sessionStorage.setItem(KEY_HERLAAD, JSON.stringify(v)); } catch (e) { /* geen opslag */ } },
@@ -1759,11 +2046,14 @@ setInterval(() => {
   if (fout) zetSub();
   if (nieuweVersie && rustig() && herlaad()) return;
   if (Date.now() - laatsteVersieCheck > VERSIE_ELKE) controleerVersie();
+  if (!alleenLezen && Date.now() - laatstePoging > WACHT_OPNIEUW) verstuur();
   if (inst && Date.now() - laatst > ELKE_MINUUT - 1000 && rustig()) verversStil();
 }, 10000);
+addEventListener('online', verstuur);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
-  if (nieuweVersie && herlaad()) return;
+  if (nieuweVersie && nsheet.hidden && !stuurt && herlaad()) return;
+  verstuur();
   nieuweDag();
   if (B) renderNav();
   controleerMelding();
@@ -1786,6 +2076,7 @@ const start = () => {
   if (inst && c && c.b && Array.isArray(c.b.items)) { opgehaald = typeof c.t === 'number' ? c.t : 0; toon(c.b, 'eigen'); }
   laden().then(() => {
     if (!inst && !store.get(KEY_WELKOM)) openSheet();
+    verstuur();
   }, (err) => {
     if (B) { zetFout(err); return; }
     zetFout(err, true);

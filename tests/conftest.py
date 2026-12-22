@@ -3,6 +3,8 @@
 De tests starten een eigen webserver voor de app en bootsen api.github.com na.
 Ze gebruiken alleen voorbeeld.json: nooit een echt brein en nooit een echte sleutel.
 """
+import base64
+import hashlib
 import json
 import os
 import re
@@ -73,15 +75,56 @@ class Server:
 
 
 class NepGitHub:
-    """Speelt api.github.com na. modus: ok, offline of 401."""
+    """Speelt api.github.com na. modus: ok, offline of 401.
 
-    def __init__(self, data=None):
+    Schrijven gaat zoals bij GitHub: alleen met de sha van het bestand dat er nu staat, anders een 409.
+    alleen_lezen geeft een 403, net als bij een sleutel zonder schrijfrecht. tussendoor(self) loopt één keer, vlak
+    voor een schrijfverzoek aankomt: zo schrijft er iemand anders tussendoor. antwoord_kwijt slaat het schrijven wel
+    op, maar het antwoord komt niet aan.
+    """
+
+    def __init__(self, data=None, alleen_lezen=False):
         self.modus = 'ok'
         self.data = data or VOORBEELD
         self.aanroepen = 0
+        self.alleen_lezen = alleen_lezen
+        self.tussendoor = None
+        self.antwoord_kwijt = False
+        self.geschreven = []    # (boodschap, tekst) per gelukte keer
+        self.geweigerd = 0
+
+    def tekst(self):
+        return json.dumps(self.data, ensure_ascii=False)
+
+    def sha(self):
+        ruw = self.tekst().encode()
+        return hashlib.sha1(b'blob %d\0' % len(ruw) + ruw).hexdigest()
+
+    def schrijf(self, route, cors):
+        if self.alleen_lezen:
+            route.fulfill(status=403, headers=cors, body='{"message": "Resource not accessible by personal access token"}')
+            return
+        if self.tussendoor:
+            doe, self.tussendoor = self.tussendoor, None
+            doe(self)
+        v = json.loads(route.request.post_data)
+        if v.get('sha') != self.sha():
+            self.geweigerd += 1
+            route.fulfill(status=409, headers=cors, body='{"message": "brein.json does not match"}')
+            return
+        tekst = base64.b64decode(v['content'], validate=True).decode()
+        self.data = json.loads(tekst)
+        self.geschreven.append((v['message'], tekst))
+        if self.antwoord_kwijt:
+            self.antwoord_kwijt = False
+            route.abort('connectionreset')
+            return
+        route.fulfill(status=200, headers=cors, body='{}')
 
     def __call__(self, route):
-        cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Accept'}
+        # Dezelfde CORS-regels als api.github.com
+        cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+                'Access-Control-Allow-Methods': 'GET, POST, PATCH, PUT, DELETE'}
         if route.request.method == 'OPTIONS':
             route.fulfill(status=204, headers=cors)
             return
@@ -90,9 +133,16 @@ class NepGitHub:
             route.abort('internetdisconnected')
         elif self.modus == '401':
             route.fulfill(status=401, headers=cors, body='{}')
+        elif route.request.method == 'PUT':
+            self.schrijf(route, cors)
+        elif 'object+json' in route.request.headers['accept']:
+            # GitHub knipt base64 af op 60 tekens per regel
+            inhoud = base64.encodebytes(self.tekst().encode()).decode()
+            route.fulfill(status=200, headers={**cors, 'Content-Type': 'application/json'},
+                          body=json.dumps({'type': 'file', 'encoding': 'base64', 'content': inhoud, 'sha': self.sha()}))
         else:
             route.fulfill(status=200, headers={**cors, 'Content-Type': 'application/vnd.github.raw+json'},
-                          body=json.dumps(self.data, ensure_ascii=False))
+                          body=self.tekst())
 
 
 @pytest.fixture(scope='session')

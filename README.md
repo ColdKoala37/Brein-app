@@ -9,7 +9,7 @@ Zonder sleutel toont de app een voorbeeldbrein (`voorbeeld.json`).
 - **Projecten** is het startscherm: per project een kaart met waar je staat, de volgende stap en het aantal notities. Filter op Loopt, Stil, Klaar of Alles. Kies Bord om alles in kolommen te zien: Idee, Loopt, Stil en Klaar.
 - **Ideeën** toont kaartjes in twee kolommen. Vastgezette ideeën staan bovenaan.
 - **Aan de beurt** (op een telefoon: Nu) toont wat nu aandacht vraagt: taken, herinneringen en gedachten om weer even te bekijken. Zie hieronder.
-- **Stroom** toont gedachten, notities en nieuwe items op datum, met de nieuwste eerst.
+- **Stroom** toont gedachten, notities en nieuwe items op datum, met de nieuwste eerst. Bovenaan staat het postvak: wat je in de app typte en Claude nog niet heeft ingedeeld.
 - **Kaart** is de mindmap, met je brein in het midden.
 
 Tik op een kaart voor alle details en notities. Op een telefoon staan de tabbladen onderin. Op een scherm van minstens 900 pixels breed, zoals een pc of een liggende iPad, toont de app drie kolommen: menu, lijst en details.
@@ -18,13 +18,25 @@ Tik op een kaart voor alle details en notities. Op een telefoon staan de tabblad
 
 1. Open de app via GitHub Pages, bijvoorbeeld `https://<gebruiker>.github.io/Brein-app/`.
 2. Zet hem op je beginscherm. Op iPhone en iPad: Safari, Deel, Zet op beginscherm. Open de app daarna via het icoon.
-3. Tik op het instellingenicoon, kies Koppeling met GitHub en vul je GitHub-gebruiker, opslagplaats, bestand en leessleutel in.
+3. Tik op het instellingenicoon, kies Koppeling met GitHub en vul je GitHub-gebruiker, opslagplaats, bestand en sleutel in.
 
 Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Een nieuwe versie van de app laadt hij vanzelf, zodra je hem even niet gebruikt. Opnieuw starten is dus niet nodig. Wil je niet wachten, tik dan in de instellingen bij Nieuwe versie op Zoek nu.
 
-Zonder internet opent de app gewoon, met je laatst geladen brein. Lukt verversen niet, bijvoorbeeld omdat je leessleutel is verlopen, dan staat onder de titel een rode melding: Niet ververst sinds, met het tijdstip. Tik erop om de koppeling te controleren. Bij een korte storing wacht de app vijf minuten met die melding; bij een verlopen of verkeerde sleutel verschijnt hij meteen.
+Zonder internet opent de app gewoon, met je laatst geladen brein. Lukt verversen niet, bijvoorbeeld omdat je sleutel is verlopen, dan staat onder de titel een rode melding: Niet ververst sinds, met het tijdstip. Tik erop om de koppeling te controleren. Bij een korte storing wacht de app vijf minuten met die melding; bij een verlopen of verkeerde sleutel verschijnt hij meteen.
 
 Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van zaken, volgende stappen, omschrijvingen en notities. Met meer woorden vind je alles waarin elk woord voorkomt, ook als de woorden in verschillende velden staan. Zo vindt `scriptie bronnen` de notitie over bronnen bij je scriptie. Op de kaart schuif je met één vinger en zoom je met twee. Op een computer sleep je met de muis en zoom je met Ctrl en het scrollwiel.
+
+## Voltooien en invoeren
+
+Dit werkt met je eigen brein en een sleutel die mag schrijven. In het voorbeeld zie je de knoppen niet.
+
+- **Klaar**: tik op het rondje bij een taak, of op Klaar op de pagina van een project, idee of gedachte. De app zet dat meteen in je `brein.json`. Met Ongedaan maken of Toch niet klaar draai je het terug.
+- **Nieuwe gedachte**: tik op de plus, of op een toetsenbord op `n`. De tekst komt in het veld `postvak` van je `brein.json`. Claude, of jijzelf, deelt hem daarna in. Met Weghalen trek je hem terug.
+- **Aanvullen**: op de pagina van een item zet je er tekst bij, ook via het postvak.
+
+Je ziet een wijziging meteen. Lukt versturen niet, dan bewaart de app hem op je apparaat, staat onder de titel hoeveel er wachten, en probeert hij het vanzelf opnieuw.
+
+Schrijven overschrijft niets van een ander. De app haalt eerst het nieuwste bestand op, past alleen jouw wijziging toe en stuurt het terug met het kenmerk (`sha`) van wat hij ophaalde. Heeft iemand intussen iets anders geschreven, dan weigert GitHub en begint de app opnieuw met het nieuwste bestand.
 
 ## Aan de beurt
 
@@ -71,9 +83,9 @@ Op de kaart klapt **Alles open** in één keer alle takken, projecten en notitie
 ## Je eigen brein koppelen
 
 1. Maak een privé-opslagplaats, bijvoorbeeld `Brein-data`, met een bestand `brein.json` volgens het schema hieronder.
-2. Maak een leessleutel op [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new):
+2. Maak een sleutel op [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new):
    - kies bij Repository access voor Only select repositories en selecteer alleen je privé-opslagplaats;
-   - zet onder Permissions het onderdeel Contents op Read-only.
+   - zet onder Permissions het onderdeel Contents op Read and write. Met Read-only kun je alles bekijken, maar niets vanuit de app wijzigen.
 3. Vul de sleutel in de app in. Doe dat op elk apparaat één keer, en op iPhone of iPad pas nadat je de app op het beginscherm hebt gezet.
 
 ## Schema `brein/1`
@@ -121,16 +133,20 @@ Op de kaart klapt **Alles open** in één keer alle takken, projecten en notitie
   "overzicht": {
     "datum": "2026-12-20",
     "terug": [{ "id": "widget" }, { "id": "scriptie", "notitie": "Twee extra bronnen gevonden." }]
-  }
+  },
+  "postvak": [
+    { "id": "p-mb1x2c-a4f9k2", "datum": "2026-12-20", "tekst": "Vraag om een afspraak in januari.", "bij": "scriptie" }
+  ]
 }
 ```
 
 - De tabbladen gebruiken de tak-ids `projecten`, `ideeen`, `gedachten` en `te-doen`. Items in een andere tak staan in de Stroom, bij Zoeken en op de Kaart. Met een `status` tellen ze ook als project.
-- `status` is `loopt`, `stil` of `klaar`. Een project zonder status telt als lopend.
+- `status` is `loopt`, `stil` of `klaar`. Een project zonder status telt als lopend. Ook een taak, idee of gedachte kan `klaar` zijn.
 - `sinds` is de datum waarop het item erbij kwam. De Stroom en de volgorde gebruiken die datum, dus vul hem altijd in.
 - `matrix` geeft een taak een plek: `nu-doen`, `inplannen`, `afhandelen` of `later`. `moeite` is `klein`, `middel` of `groot`.
 - `deadline` is de laatste dag waarop een taak nog kan. `herinner` is de dag waarop je iets terug wilt zien; dat mag bij elk item.
 - `overzicht` is niet verplicht: de gedachten en notities voor Weer even bekijken. `notitie` is de letterlijke tekst van een notitie bij dat item.
+- `postvak` is niet verplicht: tekst uit de app die nog een plek moet krijgen. `bij` is het `id` van het item waar hij bij hoort.
 - `vast: true` zet een idee bovenaan bij Ideeën.
 - `waar`, `volgende`, `tekst` en `notities` zijn niet verplicht.
 - Zet notities met de oudste eerst. De projectpagina toont ze allemaal, de kaart de nieuwste acht.
@@ -138,7 +154,7 @@ Op de kaart klapt **Alles open** in één keer alle takken, projecten en notitie
 ## Privacy
 
 - De sleutel blijft in de browser van je apparaat en gaat alleen naar `api.github.com`.
-- De sleutel kan je bestand alleen lezen.
+- Wie de sleutel heeft, kan alles in je privé-opslagplaats lezen en wijzigen, ook de geschiedenis. Geef hem daarom alleen toegang tot die ene opslagplaats en trek hem in op GitHub als je een apparaat kwijtraakt. Wil je dat risico niet, neem dan een sleutel met Contents op Read-only.
 - Een melding loopt via de maker van je browser, zoals Apple of Google. De inhoud is versleuteld; alleen je apparaat kan hem lezen. Hij kan wel op je vergrendelscherm staan.
 - De app laadt geen scripts, lettertypes of gegevens van andere sites. Een beveiligingsregel in de pagina (Content Security Policy) dwingt dat af: de browser laat de app alleen verbinding maken met de eigen site en met `api.github.com`.
 

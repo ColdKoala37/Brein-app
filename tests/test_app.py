@@ -610,3 +610,275 @@ def test_tik_op_melding_opent_de_goede_plek(maak, server):
     sw.evaluate(tik, 'https://example.org/#kwaad')
     wacht(pg, 300)
     assert pg.evaluate('location.hash') == '#nu' and pg.url.startswith(server.url)
+
+
+# Voltooien en invoeren vanuit de app
+
+def eigen(maak, server, waar, gh, formaat='telefoon', **k):
+    pg = maak(formaat, sleutel=True, github=gh, **k)
+    pg.clock.set_fixed_time(datetime.fromisoformat('2026-12-25T10:00:00'))
+    pg.goto(server.url + '#' + waar)
+    wacht(pg)
+    return pg
+
+
+def kopie(data=BEURT):
+    return json.loads(json.dumps(data))
+
+
+def item(gh, id):
+    return next(i for i in gh.data['items'] if i['id'] == id)
+
+
+def rij(pg):
+    return json.loads(pg.evaluate("localStorage.getItem('brein.wachtrij')") or '[]')
+
+
+def typ(pg, tekst_):
+    pg.fill('#n-tekst', tekst_)
+    pg.click('#n-bewaar')
+    wacht(pg, 400)
+
+
+def test_klaar_op_de_kaart_en_ongedaan(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu', gh)
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 400)
+    # Alleen dit item en de datum veranderen
+    verwacht = kopie()
+    next(i for i in verwacht['items'] if i['id'] == 'haast')['status'] = 'klaar'
+    verwacht['bijgewerkt'] = '2026-12-25'
+    assert gh.data == verwacht
+    assert [m for m, _ in gh.geschreven] == ['Klaar: Haast (vanuit de app)']
+    assert 'Haast' not in tekst(pg, '#l-body .titel') and rij(pg) == []
+    pg.click('#toast button')
+    wacht(pg, 400)
+    assert 'status' not in item(gh, 'haast') and 'Haast' in tekst(pg, '#l-body .titel')
+    # In de lijst Klaar zet het rondje een taak weer open
+    pg.click('#l-rij .chip[data-w="klaar"]')
+    assert pg.get_attribute('[data-klaar="af"]', 'aria-pressed') == 'true'
+    pg.click('[data-klaar="af"]')
+    wacht(pg, 400)
+    assert 'status' not in item(gh, 'af')
+
+
+def test_klaar_bij_project_en_gedachte(maak, server):
+    data = kopie()
+    data['items'][-1]['status'] = 'stil'
+    gh = NepGitHub(data)
+    pg = eigen(maak, server, 'projecten/project', gh)
+    pg.click('#d-body [data-klaar]')
+    wacht(pg, 400)
+    assert item(gh, 'project')['status'] == 'klaar' and tekst(pg, '.dmeta .pil') == ['Klaar']
+    # Ongedaan maken zet de vorige status terug, Toch niet klaar maakt het lopend
+    pg.click('#toast button')
+    wacht(pg, 400)
+    assert item(gh, 'project')['status'] == 'stil'
+    pg.click('#d-body [data-klaar]')
+    wacht(pg, 400)
+    assert pg.text_content('#d-body [data-klaar]') == 'Toch niet klaar'
+    pg.click('#d-body [data-klaar]')
+    wacht(pg, 400)
+    assert item(gh, 'project')['status'] == 'loopt'
+    # Een gedachte of idee kan ook klaar zijn en verdwijnt dan uit Weer even bekijken
+    pg.goto(server.url + '#ideeen/oud')
+    wacht(pg, 300)
+    pg.click('#d-body [data-klaar]')
+    wacht(pg, 400)
+    assert item(gh, 'oud')['status'] == 'klaar' and tekst(pg, '.dmeta .pil') == ['Idee', 'Klaar']
+    pg.goto(server.url + '#nu')
+    wacht(pg, 300)
+    assert 'Oud idee' not in tekst(pg, '#l-body .titel')
+
+
+def test_gedachte_invoeren_en_weghalen(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'projecten', gh)
+    pg.click('#plus')
+    assert pg.evaluate('document.activeElement.id') == 'n-tekst' and pg.is_disabled('#n-bewaar')
+    lastig = 'Eén idee: "<b>vet</b>" & 🧠\nop twee regels'
+    typ(pg, lastig)
+    p = gh.data['postvak']
+    assert len(p) == 1 and p[0]['tekst'] == lastig and p[0]['datum'] == '2026-12-25' and 'bij' not in p[0]
+    assert gh.data['items'] == BEURT['items'] and gh.geschreven[0][0] == 'Postvak: nieuwe gedachte (vanuit de app)'
+    assert not pg.is_visible('#nsheet')
+    pg.goto(server.url + '#stroom')
+    wacht(pg, 300)
+    assert tekst(pg, '.wr .slbl') == ['Wacht op Claude'] and tekst(pg, '.wr .stxt') == [lastig]
+    assert not pg.query_selector('.wr b')
+    pg.click('.weghaal')
+    wacht(pg, 400)
+    assert 'postvak' not in gh.data and not pg.query_selector('.wr')
+
+
+def test_aanvullen_bij_een_item(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu/haast', gh)
+    pg.click('[data-aanvul]')
+    assert pg.text_content('#nsheet-t') == 'Aanvullen: Haast'
+    typ(pg, 'Herinner me donderdag.')
+    assert [(p['bij'], p['tekst']) for p in gh.data['postvak']] == [('haast', 'Herinner me donderdag.')]
+    assert tekst(pg, '#d-body .wr .stxt') == ['Herinner me donderdag.']
+    # Zodra Claude het heeft verwerkt, verdwijnt het uit het postvak
+    del gh.data['postvak']
+    item(gh, 'haast')['notities'] = [{'datum': '2026-12-25', 'tekst': 'Herinner me donderdag.'}]
+    pg.reload()
+    wacht(pg)
+    assert not pg.query_selector('#d-body .wr') and tekst(pg, '.tijd p') == ['Herinner me donderdag.']
+
+
+def test_schrijven_overschrijft_niets_van_een_ander(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu', gh, netwerkfouten=True)
+
+    def claude(g):
+        g.data = kopie(g.data)
+        g.data['items'].append({'id': 'nieuw', 'tak': 'gedachten', 'titel': 'Van Claude', 'sinds': '2026-12-25'})
+        item(g, 'haast')['notities'] = [{'datum': '2026-12-25', 'tekst': 'Ook van Claude.'}]
+    gh.tussendoor = claude
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 1500)
+    # GitHub weigerde één keer; daarna staan beide wijzigingen erin
+    assert gh.geweigerd == 1 and len(gh.geschreven) == 1
+    assert item(gh, 'haast')['status'] == 'klaar' and item(gh, 'haast')['notities'][0]['tekst'] == 'Ook van Claude.'
+    assert item(gh, 'nieuw')['titel'] == 'Van Claude' and rij(pg) == []
+
+
+def test_zonder_internet_blijft_alles_bewaard(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu', gh, netwerkfouten=True)
+    gh.modus = 'offline'
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 300)
+    pg.click('#plus')
+    typ(pg, 'In de trein bedacht.')
+    assert 'Haast' not in tekst(pg, '#l-body .titel') and len(rij(pg)) == 2
+    assert pg.text_content('#l-sub .oud') == '2 wijzigingen nog niet verstuurd'
+    # Ook na opnieuw openen, en verstuurd zodra het weer kan
+    pg.reload()
+    wacht(pg)
+    assert 'Haast' not in tekst(pg, '#l-body .titel') and gh.geschreven == []
+    pg.goto(server.url + '#stroom')
+    wacht(pg, 300)
+    assert tekst(pg, '.wr .slbl') == ['Nog niet verstuurd']
+    gh.modus = 'ok'
+    pg.evaluate("dispatchEvent(new Event('online'))")
+    wacht(pg, 500)
+    assert [m for m, _ in gh.geschreven] == ['Klaar: Haast, Postvak: nieuwe gedachte (vanuit de app)']
+    assert item(gh, 'haast')['status'] == 'klaar' and len(gh.data['postvak']) == 1
+    assert rij(pg) == [] and not pg.query_selector('#l-sub .oud') and tekst(pg, '.wr .slbl') == ['Wacht op Claude']
+
+
+def test_antwoord_kwijt_geeft_niets_dubbel(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu', gh, netwerkfouten=True)
+    gh.antwoord_kwijt = True
+    pg.click('#plus')
+    typ(pg, 'Maar één keer.')
+    assert len(rij(pg)) == 1
+    pg.evaluate("dispatchEvent(new Event('online'))")
+    wacht(pg, 500)
+    assert [p['tekst'] for p in gh.data['postvak']] == ['Maar één keer.'] and len(gh.geschreven) == 1 and rij(pg) == []
+
+
+def test_sleutel_die_alleen_mag_lezen(maak, server):
+    gh = NepGitHub(kopie(), alleen_lezen=True)
+    pg = eigen(maak, server, 'nu', gh, netwerkfouten=True)
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 400)
+    assert pg.text_content('#l-sub .oud') == '1 wijziging nog niet verstuurd'
+    pg.click('#l-sub .oud')
+    wacht(pg, 200)
+    assert 'alleen lezen' in pg.text_content('#f-msg') and pg.evaluate("document.getElementById('hulp').open")
+    # Wissen vraagt eerst of de wachtende wijziging ook weg mag
+    pg.click('#b-wis')
+    assert 'niet is verstuurd' in pg.text_content('#f-msg') and len(rij(pg)) == 1
+    # Met een sleutel die mag schrijven gaat de wijziging alsnog, ook als je de naam met andere hoofdletters typt
+    gh.alleen_lezen = False
+    pg.fill('#f-eig', 'Voorbeeld')
+    pg.fill('#f-sl', 'andere-sleutel')
+    pg.click('#form .primary')
+    wacht(pg)
+    assert item(gh, 'haast')['status'] == 'klaar' and rij(pg) == [] and not pg.query_selector('#l-sub .oud')
+
+
+def test_getypte_tekst_raakt_niet_kwijt(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu', gh)
+    pg.click('#plus')
+    pg.fill('#n-tekst', 'Nog niet af')
+    pg.reload()
+    wacht(pg)
+    pg.click('#plus')
+    assert pg.input_value('#n-tekst') == 'Nog niet af'
+    # Bij een ander item begint het veld leeg
+    pg.press('#n-tekst', 'Escape')
+    pg.goto(server.url + '#nu/haast')
+    wacht(pg, 300)
+    pg.click('[data-aanvul]')
+    assert pg.input_value('#n-tekst') == ''
+    assert gh.geschreven == []
+
+
+def test_opmaak_van_het_bestand_blijft(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu', gh)
+    pg.click('#plus')
+    typ(pg, 'Een gedachte.')
+    regels = gh.geschreven[0][1].split('\n')
+    # Takken, notities en het postvak op één regel, items uitgeschreven, en een lege regel aan het eind
+    assert '    { "id": "projecten", "naam": "Projecten", "kleur": "#FF8A4C" },' in regels
+    assert '        { "datum": "2026-11-02", "tekst": "Een vergeten notitie." }' in regels
+    assert '      "id": "haast",' in regels and '  "overzicht": {' in regels and regels[-1] == ''
+    assert [r for r in regels if 'Een gedachte.' in r][0].startswith('    { "id": "p-')
+
+
+def test_voorbeeld_kun_je_niet_wijzigen(maak, server):
+    pg = maak('telefoon')
+    pg.goto(server.url + '#nu')
+    wacht(pg)
+    assert not pg.is_visible('#plus') and not pg.query_selector('[data-klaar]')
+    pg.goto(server.url + '#nu/tandarts')
+    wacht(pg, 300)
+    assert not pg.query_selector('.acties')
+
+
+def test_invoeren_op_de_pc(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'projecten', gh, formaat='pc')
+    assert pg.is_visible('#s-nieuw') and not pg.is_visible('#plus')
+    pg.keyboard.press('n')
+    pg.keyboard.type('Met de sneltoets n')
+    pg.keyboard.press('Control+Enter')
+    wacht(pg, 400)
+    assert [p['tekst'] for p in gh.data['postvak']] == ['Met de sneltoets n'] and not pg.is_visible('#nsheet')
+
+
+def test_volle_opslag_laat_je_tekst_staan(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu', gh)
+    pg.click('#plus')
+    pg.fill('#n-tekst', 'Past er niet meer bij.')
+    pg.evaluate("(() => { Storage.prototype.setItem = () => { throw new Error('vol'); }; })()")
+    pg.click('#n-bewaar')
+    wacht(pg, 300)
+    # Geen valse bevestiging: het veld blijft open met de tekst erin
+    assert pg.is_visible('#nsheet') and pg.input_value('#n-tekst') == 'Past er niet meer bij.'
+    assert 'niets gewijzigd' in pg.text_content('#toast') and gh.geschreven == []
+
+
+def test_klaar_met_getal_als_id_en_eigen_tak(maak, server):
+    data = kopie()
+    data['items'].append({'id': 12, 'tak': 'boeken', 'titel': 'Een boek', 'sinds': '2026-12-01'})
+    gh = NepGitHub(data)
+    pg = eigen(maak, server, 'stroom/12', gh)
+    pg.click('#d-body [data-klaar]')
+    wacht(pg, 400)
+    assert item(gh, 12)['status'] == 'klaar'
+    # Weer open: het item krijgt geen status die het tot project maakt. De oude knop Ongedaan maken doet niets meer.
+    pg.click('#d-body [data-klaar]')
+    wacht(pg, 400)
+    assert 'status' not in item(gh, 12)
+    pg.clock.run_for(8000)
+    assert pg.is_disabled('#toast button')

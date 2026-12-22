@@ -32,6 +32,20 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_service_worker_laat_nieuwe_versie_door` | Een nieuwe versie komt ook met de offline-laag binnen |
 | `test_nieuwe_versie_laadt_vanzelf` | De app laadt een nieuwe versie vanzelf, zonder herlaadlus |
 | `test_knop_zoek_nu` | De knop Zoek nu: nieuwste versie, geen verbinding en een nieuwe versie laden |
+| `test_klaar_op_de_kaart_en_ongedaan` | Klaar, ongedaan maken en weer openzetten; alleen dat item verandert |
+| `test_klaar_bij_project_en_gedachte` | Klaar bij een project, idee of gedachte, en terug naar de vorige status |
+| `test_gedachte_invoeren_en_weghalen` | Een gedachte komt in het postvak en is weg te halen; vreemde tekens blijven tekst |
+| `test_aanvullen_bij_een_item` | Aanvullen bij een item, tot Claude het verwerkt |
+| `test_schrijven_overschrijft_niets_van_een_ander` | Schrijft iemand tussendoor, dan blijven beide wijzigingen staan |
+| `test_zonder_internet_blijft_alles_bewaard` | Wijzigingen wachten op het apparaat en gaan later alsnog |
+| `test_antwoord_kwijt_geeft_niets_dubbel` | Opnieuw versturen zet niets dubbel neer |
+| `test_sleutel_die_alleen_mag_lezen` | Een sleutel zonder schrijfrecht: uitleg, en niets raakt kwijt |
+| `test_getypte_tekst_raakt_niet_kwijt` | Half getypte tekst overleeft opnieuw laden |
+| `test_opmaak_van_het_bestand_blijft` | De app houdt de opmaak van `brein.json` aan |
+| `test_voorbeeld_kun_je_niet_wijzigen` | In het voorbeeld zijn er geen knoppen om te wijzigen |
+| `test_volle_opslag_laat_je_tekst_staan` | Kan het apparaat niets bewaren, dan blijft je tekst staan |
+| `test_klaar_met_getal_als_id_en_eigen_tak` | Klaar bij een item in een eigen tak, met een getal als id |
+| `test_invoeren_op_de_pc` | Invoeren met de sneltoets op de pc |
 | `test_alleen_eigen_site_en_github` | De app praat alleen met zichzelf en met GitHub |
 | `test_beveiligingsregel_blokkeert_andere_sites` | De beveiligingsregel blokkeert andere sites |
 
