@@ -340,7 +340,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <div id="r-meld" class="meldcode" hidden>
 <ol>
 <li>Tik op Kopieer de code. Plak hem nergens anders dan op GitHub.</li>
-<li>Tik op Open GitHub en log in als dat nodig is.</li>
+<li>Tik op Open GitHub en log in. Zie je een 404, dan ben je met een ander account ingelogd.</li>
 <li>Vul bij Name <b id="v-meldnaam"></b> in, plak de code bij Secret en tik op Add secret. Bestaat die naam al, open dan dat geheim en plak de nieuwe code.</li>
 </ol>
 <div class="knoppen"><button id="b-meldkopie" type="button">Kopieer de code</button><a id="a-meld" target="_blank" rel="noopener">Open GitHub</a></div>
@@ -388,7 +388,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 
 <script>
 {
-const VERSIE = '2026.12.22.2';
+const VERSIE = '2026.12.22.3';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -683,7 +683,19 @@ function aanDeBeurt() {
   const n = terugblik ? dagenTot(terugblik.datum) : 1;
   const terug = n > 0 || n < -WEEK ? [] : terugblik.terug.map((t) => ({ it: byId[t.id], notitie: t.notitie }))
     .filter((t) => t.it && t.it.status !== 'klaar' && (t.notitie ? t.it.notities.some((x) => x.tekst === t.notitie) : !al[t.it.id]));
-  return { taken: taken.map((x) => x.it), anders: anders, terug: terug, dringt: taken.filter((x) => x.plek <= 1).length + anders.length };
+  return { taken: taken.map((x) => x.it), anders: anders, terug: terug, dringt: taken.filter((x) => x.plek <= 1).map((x) => x.it).concat(anders) };
+}
+/* Het getal bij het tabblad telt alleen wat dringt en wat je nog niet zag. Wie het tabblad opent, heeft het gezien.
+   Het komt terug als er iets nieuws dringt, een datum verandert, of de laatste dag eraan komt. */
+const KEY_GEZIEN = 'brein.gezien';
+const merkVan = (it) => [it.id, it.matrix, it.deadline, it.herinner, it.deadline && dagenTot(it.deadline) <= 1 ? 'laatste' : ''].join('|');
+function nieuwAanDeBeurt() {
+  const nu = aanDeBeurt().dringt.map(merkVan), oud = store.get(KEY_GEZIEN), gezien = Array.isArray(oud) ? oud : [];
+  if (ui.view === 'nu' && document.visibilityState === 'visible') {
+    if (bron === 'eigen' && (nu.length !== gezien.length || nu.some((m) => gezien.indexOf(m) < 0))) store.set(KEY_GEZIEN, nu);
+    return 0;
+  }
+  return nu.filter((m) => gezien.indexOf(m) < 0).length;
 }
 function deadlineTekst(it) {
   const n = dagenTot(it.deadline);
@@ -876,9 +888,9 @@ const TABS = ['projecten', 'ideeen', 'nu', 'stroom', 'kaart'];
 const TABNAAM = { nu: 'Nu' };
 const tabKleur = (v) => (v === 'projecten' ? kleurTak('projecten') : (v === 'ideeen' ? kleurTak('ideeen') : (v === 'nu' ? kleurTak(TAAK) : (v === 'stroom' ? kleurTak('gedachten') : '#FFFFFF')))) || '#FFFFFF';
 function renderNav() {
-  const actief = ui.view === 'zoek' ? '' : ui.view, dringt = B ? aanDeBeurt().dringt : 0;
-  $('tabs').innerHTML = TABS.map((v) => { const on = v === actief; return '<a href="#' + v + '"' + (on ? ' aria-current="page"' : '') + ' style="color:' + (on ? tabKleur(v) : '#8E939A') + '"><span class="tic">' + icon(v, 24) + (v === 'nu' && dringt ? '<span class="tbadge" aria-hidden="true">' + dringt + '</span>' : '') + '</span><span>' + (TABNAAM[v] || NAMEN[v]) + '</span></a>'; }).join('');
-  const tel = { projecten: items.filter(isProject).length, ideeen: items.filter(isIdee).length, nu: dringt || '', stroom: '', kaart: '' };
+  const actief = ui.view === 'zoek' ? '' : ui.view, nieuw = B ? nieuwAanDeBeurt() : 0;
+  $('tabs').innerHTML = TABS.map((v) => { const on = v === actief; return '<a href="#' + v + '"' + (on ? ' aria-current="page"' : '') + ' style="color:' + (on ? tabKleur(v) : '#8E939A') + '"><span class="tic">' + icon(v, 24) + (v === 'nu' && nieuw ? '<span class="tbadge" aria-hidden="true">' + nieuw + '</span>' : '') + '</span><span>' + (TABNAAM[v] || NAMEN[v]) + '</span></a>'; }).join('');
+  const tel = { projecten: items.filter(isProject).length, ideeen: items.filter(isIdee).length, nu: openTaken().length, stroom: '', kaart: '' };
   $('s-nav').innerHTML = TABS.map((v) => { const on = v === actief; return '<a href="#' + v + '"' + (on ? ' aria-current="page"' : '') + ' style="color:' + (on ? tabKleur(v) : '#C9CDD2') + '">' + icon(v, 20) + '<span>' + NAMEN[v] + '</span>' + (B && tel[v] !== '' ? '<span class="tel">' + tel[v] + '</span>' : '') + '</a>'; }).join('');
   zetSub();
 }
@@ -1561,14 +1573,15 @@ function vulMelding() {
   else if (Notification.permission === 'denied') t = 'Geblokkeerd. Sta meldingen voor Brein toe in de instellingen van je apparaat.';
   else if (meldBezig) t = 'Even geduld…';
   else if (meldFout) t = meldFout;
-  else if (aan) t = laatsteMelding ? 'Aan. Laatste melding ' + wanneerLang(laatsteMelding) : (meldCode ? 'Bijna klaar: zet de code op GitHub' : 'Aan. Nog geen melding ontvangen');
+  else if (aan) t = laatsteMelding ? 'Aan. Laatste melding ' + wanneerLang(laatsteMelding) : (meldCode ? 'Bijna klaar: zet de code op GitHub' : 'Aan. Nog geen melding ontvangen. Code kwijt? Zet uit en weer aan voor een nieuwe.');
   $('s-meld').textContent = t;
   $('s-meld').className = 'isub' + (meldFout && !meldBezig ? ' rood' : '');
   b.textContent = aan ? 'Uitzetten' : 'Aanzetten';
   b.disabled = meldBezig || !kanMelden || (!aan && (!inst || Notification.permission === 'denied'));
   $('r-meld').hidden = !(aan && meldCode);
   $('v-meldnaam').textContent = meldNaam;
-  if (inst) $('a-meld').href = 'https://github.com/' + encodeURIComponent(inst.eig) + '/' + encodeURIComponent(inst.ops) + '/settings/secrets/actions/new';
+  /* Langs het inloggen: wie niet is ingelogd, krijgt van GitHub anders een 404 bij een privé-opslagplaats */
+  if (inst) $('a-meld').href = 'https://github.com/login?return_to=' + encodeURIComponent('https://github.com/' + encodeURIComponent(inst.eig) + '/' + encodeURIComponent(inst.ops) + '/settings/secrets/actions/new');
 }
 function abonneer(reg) {
   return reg.pushManager.getSubscription().then((s) => (s ? s.unsubscribe() : null))
@@ -1752,6 +1765,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   if (nieuweVersie && herlaad()) return;
   nieuweDag();
+  if (B) renderNav();
   controleerMelding();
   wakker(false);
   if (inst && Date.now() - laatst > ELKE_MINUUT) verversStil();

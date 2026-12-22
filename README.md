@@ -30,7 +30,7 @@ Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van
 
 Taken en beslissingen staan in de tak `te-doen`. Dit tabblad toont niet alles tegelijk, maar wat er nu toe doet:
 
-- **Dringt**: taken met de plek Nu doen, een uiterste datum binnen een week, of een herinnering van de afgelopen week. Die staan er altijd. Het getal bij het tabblad telt alleen deze.
+- **Dringt**: taken met de plek Nu doen, een uiterste datum binnen een week, of een herinnering van de afgelopen week. Die staan er altijd. Het getal bij het tabblad telt alleen deze, en verdwijnt zodra je het tabblad opent. Het komt terug als er iets nieuws dringt of als de laatste dag eraan komt.
 - **Aanvulling**: daarna komen andere taken erbij, tot 4 punten samen. Een kleine taak kost 1 punt, een middelgrote 2 en een grote 4. Bij zware taken zie je er dus minder.
 - **Weer even bekijken**: gedachten, ideeën en notities uit `overzicht`, een week lang.
 

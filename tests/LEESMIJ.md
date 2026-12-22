@@ -13,6 +13,7 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_aan_de_beurt` | Wat dringt, aanvullen tot 4 punten, Weer even bekijken, Alle taken en Klaar |
 | `test_aan_de_beurt_op_andere_dagen` | Te laat, voorbij, en een herinnering op de dag zelf |
 | `test_aan_de_beurt_nieuwe_dag` | Na middernacht klopt het tabblad weer |
+| `test_getal_verdwijnt_na_kijken` | Het getal bij Nu gaat weg na kijken en komt terug bij iets nieuws |
 | `test_niets_aan_de_beurt` | Leeg tabblad zonder getal |
 | `test_taak_is_geen_project` | Afgeronde taken staan niet tussen de projecten; de taakpagina |
 | `test_tabbladen_passen_op_een_kleine_telefoon` | Vijf tabbladen passen op 320 pixels |

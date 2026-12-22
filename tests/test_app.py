@@ -427,7 +427,6 @@ def test_aan_de_beurt(maak, server):
     assert tekst(pg, '#l-body .titel') == ['Terugzien', 'Nu doen', 'Haast', 'Kleine klus', 'Oud idee', 'Een vergeten notitie.']
     assert tekst(pg, '#l-body .pk .pil')[:4] == ['Nu doen', 'Middel', 'Nog 3 dagen', 'Later']
     assert 'Nog 2 taken kunnen wachten' in pg.text_content('#l-body')
-    assert pg.text_content('#tabs .tbadge') == '3'
     pg.click('#l-rij .chip[data-w="alles"]')
     assert tekst(pg, '#l-body .zgroep') == ['Nu doen', 'Inplannen', 'Snel afhandelen', 'Later']
     assert 'Komt terug op 5 jan' in pg.text_content('#l-body')
@@ -454,6 +453,35 @@ def test_aan_de_beurt_nieuwe_dag(maak, server):
     pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
     wacht(pg, 300)
     assert 'Vandaag de laatste dag' in tekst(pg, '#l-body .pil')
+
+
+def test_getal_verdwijnt_na_kijken(maak, server):
+    data = json.loads(json.dumps(BEURT))
+    pg = maak('telefoon', sleutel=True, github=NepGitHub(data))
+    getal = lambda: tekst(pg, '#tabs .tbadge')
+
+    def kijk(dag, waar):
+        pg.clock.set_fixed_time(datetime.fromisoformat(dag + 'T10:00:00'))
+        pg.goto(server.url + '#' + waar)
+        pg.reload()
+        wacht(pg, 400)
+    kijk('2026-12-25', 'projecten')
+    assert getal() == ['3']
+    # Tabblad geopend: getal weg, ook daarna en na opnieuw openen van de app
+    pg.click('#tabs a[href="#nu"]')
+    wacht(pg, 200)
+    assert getal() == []
+    pg.click('#tabs a[href="#projecten"]')
+    wacht(pg, 200)
+    assert getal() == []
+    kijk('2026-12-26', 'projecten')
+    assert getal() == []
+    # De laatste dag komt eraan, en er komt iets nieuws bij dat dringt
+    kijk('2026-12-27', 'projecten')
+    assert getal() == ['1']
+    data['items'].append({'id': 'extra', 'tak': 'te-doen', 'titel': 'Nieuw', 'sinds': '2026-12-27', 'matrix': 'nu-doen', 'moeite': 'klein'})
+    kijk('2026-12-27', 'projecten')
+    assert getal() == ['2']
 
 
 def test_niets_aan_de_beurt(maak, server):
@@ -509,7 +537,7 @@ def test_meldingen_aanzetten(maak, server):
     wacht(pg)
     assert pg.evaluate('window.gevraagd') and pg.evaluate('window.opties.userVisibleOnly')
     assert pg.is_visible('#r-meld') and pg.text_content('#s-meld') == 'Bijna klaar: zet de code op GitHub'
-    assert pg.get_attribute('#a-meld', 'href') == 'https://github.com/voorbeeld/Brein-data/settings/secrets/actions/new'
+    assert pg.get_attribute('#a-meld', 'href') == 'https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fvoorbeeld%2FBrein-data%2Fsettings%2Fsecrets%2Factions%2Fnew'
     pg.click('#b-meldkopie')
     code = pg.evaluate('window.klembord')
     assert code.startswith('brein1.')
