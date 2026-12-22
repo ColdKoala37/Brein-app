@@ -115,6 +115,28 @@ def test_kaart_alles_open(maak, server):
         assert pg.evaluate('() => ' + ZICHTBAAR + '.length') == voor, formaat
 
 
+def test_kaart_kapt_titels_niet_af(maak, server):
+    brein = json.loads(json.dumps(VOORBEELD))
+    lang = 'Beslissen welke boeken en welke planken er in de nieuwe kast in de woonkamer komen'
+    brein['items'] += [{'id': 'lang-vol', 'tak': 'te-doen', 'titel': lang, 'tekst': 'Met een omschrijving.'},
+                       {'id': 'lang-leeg', 'tak': 'te-doen', 'titel': lang},
+                       {'id': 'lang-woord', 'tak': 'te-doen', 'titel': 'Hottentottententententoonstellingsterrein'}]
+    for formaat in ['telefoon', 'pc']:
+        pg = maak(formaat, sleutel=True, github=NepGitHub(brein))
+        pg.goto(server.url + '#kaart')
+        wacht(pg, 800)
+        pg.click('#allesopen')
+        wacht(pg, 800)
+        assert tekst(pg, '.kl').count(lang) == 2
+        # Een lange titel loopt door op een volgende regel en past helemaal in zijn vakje
+        assert pg.evaluate("""() => [...document.querySelectorAll('#origin .kl')].filter(e => {
+          const t = e.getBoundingClientRect(), v = e.parentElement.getBoundingClientRect();
+          return e.scrollWidth > e.clientWidth || getComputedStyle(e).textOverflow === 'ellipsis' ||
+            t.left < v.left || t.right > v.right || t.top < v.top || t.bottom > v.bottom;
+        }).map(e => e.textContent)""") == [], formaat
+        assert overlap(pg) == [], formaat
+
+
 def test_kaart_opent_met_alles_open(maak, server):
     pg = maak('telefoon', init="localStorage.setItem('brein.voorkeuren', JSON.stringify({ kaartWerk: true }));")
     pg.goto(server.url + '#kaart')

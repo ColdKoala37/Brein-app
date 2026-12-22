@@ -21,6 +21,7 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_tik_op_melding_opent_de_goede_plek` | Tikken opent de taak; vreemde adressen tellen niet |
 | `test_kaart_overlapt_niet` | De kaart: alle takken open zonder overlap |
 | `test_kaart_alles_open` | De knop Alles open: alles zichtbaar zonder overlap, en terug |
+| `test_kaart_kapt_titels_niet_af` | Een lange titel loopt door op een volgende regel, zonder puntjes |
 | `test_kaart_opent_met_alles_open` | De instelling Kaart opent met alles open |
 | `test_zoeken_op_meer_woorden` | Zoeken op één en meer woorden, en het markeren |
 | `test_eigen_brein_en_instellingen` | Je eigen brein laden, Bijgewerkt in de instellingen, voorkeuren bewaren |
