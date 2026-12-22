@@ -515,10 +515,15 @@ def test_meldingen_aanzetten(maak, server):
 
 def test_melding_komt_binnen(maak, server):
     pg = maak('telefoon', sleutel=True, github=NepGitHub(BEURT), service_worker=True)
-    pg.context.grant_permissions(['notifications'], origin=server.url.rstrip('/'))
     pg.goto(server.url)
     pg.evaluate('navigator.serviceWorker.ready.then(() => true)')
     wacht(pg)
+    # De testbrowser op GitHub kan zelf geen meldingen tonen. Onthoud daarom wat de app wil laten zien.
+    sw = pg.context.service_workers[0]
+    sw.evaluate("""() => {
+      self.getoond = [];
+      ServiceWorkerRegistration.prototype.showNotification = (titel, o) => { self.getoond.push([titel, o.body, o.data.url]); return Promise.resolve(); };
+    }""")
     cdp = pg.context.new_cdp_session(pg)
     reg = []
     cdp.on('ServiceWorker.workerRegistrationUpdated', lambda e: reg.extend(e['registrations']))
@@ -528,13 +533,11 @@ def test_melding_komt_binnen(maak, server):
     def stuur(data):
         cdp.send('ServiceWorker.deliverPushMessage', {'origin': server.url.rstrip('/'), 'registrationId': reg[-1]['registrationId'], 'data': data})
         wacht(pg, 500)
-        return pg.evaluate("navigator.serviceWorker.ready.then(r => r.getNotifications()).then(l => l.map(n => [n.title, n.body, n.data.url]))")
+        return sw.evaluate('self.getoond')
     url = server.url + '#nu/haast'
     assert stuur(json.dumps({'web_push': 8030, 'notification': {'title': 'Aan de beurt', 'body': 'Haast: nog 3 dagen', 'navigate': url}})) == [['Aan de beurt', 'Haast: nog 3 dagen', url]]
     # Ook een onleesbaar bericht geeft een melding, anders raakt het abonnement kwijt
     assert ['Brein', 'Er is iets aan de beurt.', ''] in stuur('geen json')
-    pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
-    pg.evaluate("localStorage.setItem('brein.meldingen', '{}')")
     assert int(pg.evaluate("caches.match('laatste-melding').then(r => r.text())")) > 0
 
 
