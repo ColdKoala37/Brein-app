@@ -5,7 +5,8 @@
   "takken": [
     { "id": "projecten", "naam": "Projecten", "kleur": "#FF8A4C" },
     { "id": "ideeen", "naam": "Ideeën", "kleur": "#FFD447" },
-    { "id": "gedachten", "naam": "Gedachten", "kleur": "#5EE6F5" }
+    { "id": "gedachten", "naam": "Gedachten", "kleur": "#5EE6F5" },
+    { "id": "te-doen", "naam": "Nog te doen", "kleur": "#7CF29A" }
   ],
   "items": [
     {
@@ -86,6 +87,31 @@
       "titel": "Klusjes uitstellen",
       "sinds": "2026-12-11",
       "tekst": "Kleine klusjes schuif ik op tot ze groot voelen."
+    },
+    {
+      "id": "cadeau",
+      "tak": "te-doen",
+      "titel": "Cadeau voor Sam uitzoeken",
+      "sinds": "2026-12-16",
+      "matrix": "nu-doen",
+      "moeite": "klein"
+    },
+    {
+      "id": "tandarts",
+      "tak": "te-doen",
+      "titel": "Tandarts bellen",
+      "sinds": "2026-12-13",
+      "matrix": "inplannen",
+      "moeite": "klein"
+    },
+    {
+      "id": "fiets",
+      "tak": "te-doen",
+      "titel": "Fiets laten maken",
+      "status": "klaar",
+      "sinds": "2026-12-08",
+      "matrix": "afhandelen",
+      "moeite": "klein"
     }
   ]
 }

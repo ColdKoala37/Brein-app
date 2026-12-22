@@ -1,8 +1,10 @@
-"""Tests voor de Brein-app: tabbladen, kaart, zoeken, instellingen, verversen, offline en beveiliging."""
+"""Tests voor de Brein-app: tabbladen, aan de beurt, meldingen, kaart, zoeken, instellingen, verversen, offline en beveiliging."""
+import base64
 import json
 import shutil
+from datetime import datetime
 
-from conftest import HTML, VERSIE, NepGitHub, Server, tekst
+from conftest import HTML, VERSIE, VOORBEELD, NepGitHub, Server, tekst
 
 
 def wacht(pg, ms=600):
@@ -367,3 +369,191 @@ def test_knop_zoek_nu(maak, server):
     wacht(pg, 700)
     assert pg.text_content('#toast') == 'De app is bijgewerkt.'
     assert pg.evaluate("sessionStorage.getItem('laadteller')") == '2'
+
+
+# Aan de beurt
+
+BEURT = {
+    'schema': 'brein/1', 'titel': 'Test', 'bijgewerkt': '2026-12-20',
+    'takken': VOORBEELD['takken'],
+    'items': [
+        {'id': 'groot', 'tak': 'te-doen', 'titel': 'Grote klus', 'sinds': '2026-12-01', 'matrix': 'inplannen', 'moeite': 'groot'},
+        {'id': 'haast', 'tak': 'te-doen', 'titel': 'Haast', 'sinds': '2026-12-02', 'matrix': 'later', 'moeite': 'klein', 'deadline': '2026-12-28'},
+        {'id': 'nu', 'tak': 'te-doen', 'titel': 'Nu doen', 'sinds': '2026-12-03', 'matrix': 'nu-doen', 'moeite': 'middel'},
+        {'id': 'klein', 'tak': 'te-doen', 'titel': 'Kleine klus', 'sinds': '2026-12-04', 'matrix': 'afhandelen', 'moeite': 'klein'},
+        {'id': 'wacht', 'tak': 'te-doen', 'titel': 'Later terug', 'sinds': '2026-12-04', 'matrix': 'nu-doen', 'moeite': 'klein', 'herinner': '2027-01-05'},
+        {'id': 'af', 'tak': 'te-doen', 'titel': 'Al gedaan', 'sinds': '2026-12-05', 'matrix': 'nu-doen', 'status': 'klaar', 'deadline': '2026-12-20'},
+        {'id': 'gedachte', 'tak': 'gedachten', 'titel': 'Terugzien', 'sinds': '2026-12-01', 'tekst': 'Iets om over na te denken.', 'herinner': '2026-12-24'},
+        {'id': 'oud', 'tak': 'ideeen', 'titel': 'Oud idee', 'sinds': '2026-11-01', 'tekst': 'Een idee.'},
+        {'id': 'project', 'tak': 'projecten', 'titel': 'Project', 'sinds': '2026-11-01', 'notities': [{'datum': '2026-11-02', 'tekst': 'Een vergeten notitie.'}]},
+    ],
+    'overzicht': {'datum': '2026-12-20', 'terug': [{'id': 'oud'}, {'id': 'project', 'notitie': 'Een vergeten notitie.'}, {'id': 'project', 'notitie': 'Bestaat niet meer.'}, {'id': 'weg'}]},
+}
+
+
+def open_op(maak, server, dag, data=BEURT, formaat='telefoon', **k):
+    pg = maak(formaat, sleutel=True, github=NepGitHub(data), **k)
+    pg.clock.set_fixed_time(datetime.fromisoformat(dag + 'T10:00:00'))
+    pg.goto(server.url + '#nu')
+    wacht(pg)
+    return pg
+
+
+def test_aan_de_beurt(maak, server):
+    pg = open_op(maak, server, '2026-12-25')
+    # Eerst de herinnering, dan wat dringt, dan aanvullen tot 4 punten; de grote klus past er niet meer bij
+    assert tekst(pg, '#l-body .titel') == ['Terugzien', 'Nu doen', 'Haast', 'Kleine klus', 'Oud idee', 'Een vergeten notitie.']
+    assert tekst(pg, '#l-body .pk .pil')[:4] == ['Nu doen', 'Middel', 'Nog 3 dagen', 'Later']
+    assert 'Nog 2 taken kunnen wachten' in pg.text_content('#l-body')
+    assert pg.text_content('#tabs .tbadge') == '3'
+    pg.click('#l-rij .chip[data-w="alles"]')
+    assert tekst(pg, '#l-body .zgroep') == ['Nu doen', 'Inplannen', 'Snel afhandelen', 'Later']
+    assert 'Komt terug op 5 jan' in pg.text_content('#l-body')
+    pg.click('#l-rij .chip[data-w="klaar"]')
+    assert tekst(pg, '#l-body .titel') == ['Al gedaan']
+    assert tekst(pg, '#l-body .pil') == ['Klaar']
+
+
+def test_aan_de_beurt_op_andere_dagen(maak, server):
+    # Voor de deadline, te laat, en als herinnering en overzicht voorbij zijn
+    pg = open_op(maak, server, '2026-12-18')
+    assert 'Terugzien' not in tekst(pg, '#l-body .titel') and 'Weer even bekijken' not in pg.text_content('#l-body')
+    pg = open_op(maak, server, '2026-12-29')
+    assert '1 dag te laat' in tekst(pg, '#l-body .pil')
+    assert 'Weer even bekijken' not in pg.text_content('#l-body')
+    pg = open_op(maak, server, '2027-01-05')
+    assert 'Herinnering van 5 jan' in pg.text_content('#l-body') and 'Terugzien' not in tekst(pg, '#l-body .titel')
+
+
+def test_aan_de_beurt_nieuwe_dag(maak, server):
+    pg = open_op(maak, server, '2026-12-27')
+    assert 'Morgen de laatste dag' in tekst(pg, '#l-body .pil')
+    pg.clock.set_fixed_time(datetime.fromisoformat('2026-12-28T00:05:00'))
+    pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    wacht(pg, 300)
+    assert 'Vandaag de laatste dag' in tekst(pg, '#l-body .pil')
+
+
+def test_niets_aan_de_beurt(maak, server):
+    pg = open_op(maak, server, '2026-12-25', dict(BEURT, items=[], overzicht=None))
+    assert tekst(pg, '#l-body') == ['Niets aan de beurt.']
+    assert not pg.query_selector('#tabs .tbadge')
+
+
+def test_taak_is_geen_project(maak, server):
+    pg = open_op(maak, server, '2026-12-25')
+    pg.goto(server.url + '#projecten')
+    wacht(pg, 300)
+    pg.click('#l-rij .chip[data-w="alles"]')
+    assert tekst(pg, '.pk .titel') == ['Project']
+    # De taak zelf toont zijn uiterste datum
+    pg.goto(server.url + '#nu/haast')
+    wacht(pg, 300)
+    assert tekst(pg, '.dmeta .pil') == ['Nog te doen', 'Nog 3 dagen', 'Later', 'Klein']
+    assert pg.text_content('.ddata') == 'Uiterlijk 28 december 2026'
+    assert pg.text_content('#d-terug-t') == 'Aan de beurt'
+
+
+def test_tabbladen_passen_op_een_kleine_telefoon(maak, server):
+    pg = maak('telefoon')
+    pg.set_viewport_size({'width': 320, 'height': 600})
+    pg.goto(server.url)
+    wacht(pg)
+    assert pg.evaluate("[...document.querySelectorAll('#tabs a')].every(a => a.lastElementChild.getBoundingClientRect().width <= a.clientWidth)")
+
+
+# Meldingen. De pushdienst zelf is er in een test niet, dus het abonnement is nagebootst.
+
+NEP_PUSH = """(() => {
+  let sub = null;
+  const maak = (o) => ({ sleutel: o.applicationServerKey, unsubscribe: () => { sub = null; return Promise.resolve(true); },
+    toJSON: () => ({ endpoint: 'https://push.example/abc', keys: { p256dh: 'P', auth: 'A' } }) });
+  Notification.requestPermission = () => { window.gevraagd = navigator.userActivation.isActive; return Promise.resolve('granted'); };
+  Object.defineProperty(Notification, 'permission', { get: () => 'granted' });
+  PushManager.prototype.subscribe = (o) => { window.opties = o; sub = maak(o); return Promise.resolve(sub); };
+  PushManager.prototype.getSubscription = () => Promise.resolve(sub);
+  window.verlies = () => { sub = null; };
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.klembord = t; return Promise.resolve(); } } });
+})();"""
+
+
+def test_meldingen_aanzetten(maak, server):
+    pg = maak('telefoon', sleutel=True, github=NepGitHub(BEURT), service_worker=True, init=NEP_PUSH)
+    pg.goto(server.url + '#nu')
+    wacht(pg)
+    pg.click('#b-gear')
+    assert pg.text_content('#b-meld') == 'Aanzetten'
+    pg.click('#b-meld')
+    wacht(pg)
+    assert pg.evaluate('window.gevraagd') and pg.evaluate('window.opties.userVisibleOnly')
+    assert pg.is_visible('#r-meld') and pg.text_content('#s-meld') == 'Bijna klaar: zet de code op GitHub'
+    assert pg.get_attribute('#a-meld', 'href') == 'https://github.com/voorbeeld/Brein-data/settings/secrets/actions/new'
+    pg.click('#b-meldkopie')
+    code = pg.evaluate('window.klembord')
+    assert code.startswith('brein1.')
+    ruw = code[7:]
+    inhoud = json.loads(base64.urlsafe_b64decode(ruw + '=' * (-len(ruw) % 4)))
+    assert {k: inhoud[k] for k in 'epau'} == {'e': 'https://push.example/abc', 'p': 'P', 'a': 'A', 'u': server.url}
+    # De privésleutel in de code hoort bij de openbare sleutel van het abonnement
+    assert len(base64.urlsafe_b64decode(inhoud['k'] + '=')) == 32
+    assert pg.evaluate('window.opties.applicationServerKey.length') == 65
+    # De code blijft nergens op het apparaat staan
+    assert inhoud['k'] not in pg.evaluate('JSON.stringify(localStorage) + JSON.stringify(sessionStorage)')
+    # Raakt het abonnement kwijt, dan zegt de app dat
+    pg.click('#i-sluit')
+    pg.evaluate("window.verlies(); document.dispatchEvent(new Event('visibilitychange'))")
+    wacht(pg, 300)
+    assert 'Meldingen staan niet meer aan' in pg.text_content('#meldweg')
+    pg.click('#meldweg')
+    pg.click('#b-meld')
+    wacht(pg)
+    assert not pg.query_selector('#meldweg')
+    pg.click('#b-meld')
+    wacht(pg, 300)
+    assert pg.text_content('#b-meld') == 'Aanzetten' and not pg.is_visible('#r-meld')
+
+
+def test_melding_komt_binnen(maak, server):
+    pg = maak('telefoon', sleutel=True, github=NepGitHub(BEURT), service_worker=True)
+    pg.context.grant_permissions(['notifications'], origin=server.url.rstrip('/'))
+    pg.goto(server.url)
+    pg.evaluate('navigator.serviceWorker.ready.then(() => true)')
+    wacht(pg)
+    cdp = pg.context.new_cdp_session(pg)
+    reg = []
+    cdp.on('ServiceWorker.workerRegistrationUpdated', lambda e: reg.extend(e['registrations']))
+    cdp.send('ServiceWorker.enable')
+    wacht(pg, 300)
+
+    def stuur(data):
+        cdp.send('ServiceWorker.deliverPushMessage', {'origin': server.url.rstrip('/'), 'registrationId': reg[-1]['registrationId'], 'data': data})
+        wacht(pg, 500)
+        return pg.evaluate("navigator.serviceWorker.ready.then(r => r.getNotifications()).then(l => l.map(n => [n.title, n.body, n.data.url]))")
+    url = server.url + '#nu/haast'
+    assert stuur(json.dumps({'web_push': 8030, 'notification': {'title': 'Aan de beurt', 'body': 'Haast: nog 3 dagen', 'navigate': url}})) == [['Aan de beurt', 'Haast: nog 3 dagen', url]]
+    # Ook een onleesbaar bericht geeft een melding, anders raakt het abonnement kwijt
+    assert ['Brein', 'Er is iets aan de beurt.', ''] in stuur('geen json')
+    pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    pg.evaluate("localStorage.setItem('brein.meldingen', '{}')")
+    assert int(pg.evaluate("caches.match('laatste-melding').then(r => r.text())")) > 0
+
+
+def test_tik_op_melding_opent_de_goede_plek(maak, server):
+    pg = maak('telefoon', sleutel=True, github=NepGitHub(BEURT), service_worker=True)
+    pg.goto(server.url + '#kaart')
+    pg.evaluate('navigator.serviceWorker.ready.then(() => true)')
+    wacht(pg)
+    sw = pg.context.service_workers[0]
+    tik = """(url) => new Promise((klaar) => {
+      const e = new Event('notificationclick');
+      e.notification = { close() {}, data: { url: url } };
+      e.waitUntil = (p) => p.catch(() => {}).then(klaar);
+      self.dispatchEvent(e);
+    })"""
+    sw.evaluate(tik, server.url + '#nu/haast')
+    wacht(pg, 300)
+    assert pg.evaluate('location.hash') == '#nu/haast' and tekst(pg, '.dtitel') == ['Haast']
+    # Een vreemd adres telt niet
+    sw.evaluate(tik, 'https://example.org/#kwaad')
+    wacht(pg, 300)
+    assert pg.evaluate('location.hash') == '#nu' and pg.url.startswith(server.url)

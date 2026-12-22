@@ -10,6 +10,15 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_ideeen_zonder_extra_ruimte` | Ideekaartjes, vastgezet bovenaan, geen extra ruimte boven de titel |
 | `test_stroom_filters` | De stroom en het filter Gedachten |
 | `test_pc_drie_kolommen_en_bord` | Drie kolommen op de pc en het bord |
+| `test_aan_de_beurt` | Wat dringt, aanvullen tot 4 punten, Weer even bekijken, Alle taken en Klaar |
+| `test_aan_de_beurt_op_andere_dagen` | Te laat, voorbij, en een herinnering op de dag zelf |
+| `test_aan_de_beurt_nieuwe_dag` | Na middernacht klopt het tabblad weer |
+| `test_niets_aan_de_beurt` | Leeg tabblad zonder getal |
+| `test_taak_is_geen_project` | Afgeronde taken staan niet tussen de projecten; de taakpagina |
+| `test_tabbladen_passen_op_een_kleine_telefoon` | Vijf tabbladen passen op 320 pixels |
+| `test_meldingen_aanzetten` | Aanzetten, de code, uitzetten en een kwijtgeraakt abonnement |
+| `test_melding_komt_binnen` | Een melding verschijnt, ook als het bericht onleesbaar is |
+| `test_tik_op_melding_opent_de_goede_plek` | Tikken opent de taak; vreemde adressen tellen niet |
 | `test_kaart_overlapt_niet` | De kaart: alle takken open zonder overlap |
 | `test_kaart_alles_open` | De knop Alles open: alles zichtbaar zonder overlap, en terug |
 | `test_kaart_opent_met_alles_open` | De instelling Kaart opent met alles open |

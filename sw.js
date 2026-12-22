@@ -75,3 +75,29 @@ self.addEventListener('fetch', (e) => {
     });
   }));
 });
+
+/* Meldingen. Het bericht heeft de vorm van Declarative Web Push (web_push 8030), zodat nieuwere iPhones het ook zonder dit bestand tonen.
+   Er moet altijd een melding verschijnen: anders trekt de iPhone het abonnement in. */
+self.addEventListener('push', (e) => {
+  let n = {};
+  try { n = e.data.json().notification || {}; } catch (err) { /* onleesbaar: toon een algemene melding */ }
+  const teller = +n.app_badge || 0;
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(n.title || 'Brein', { body: n.body || 'Er is iets aan de beurt.', lang: 'nl', icon: 'icoon-192.png?v=3', data: { url: n.navigate || '' } }),
+    caches.open(CACHE).then((c) => c.put('laatste-melding', new Response(String(Date.now())))).catch(() => { /* alleen voor de instellingen */ }),
+    teller && self.navigator.setAppBadge ? self.navigator.setAppBadge(teller).catch(() => { /* geen teller op het icoon */ }) : null
+  ]));
+});
+
+/* Tik op een melding: open Brein op de juiste plek. Alleen adressen van de app zelf tellen. */
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = String((e.notification.data && e.notification.data.url) || '');
+  const plek = url.indexOf(PAGINA + '#') === 0 ? url.slice(PAGINA.length) : '#nu';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ks) => {
+    const k = ks.find((x) => x.url.indexOf(PAGINA) === 0);
+    if (!k) return self.clients.openWindow(PAGINA + plek);
+    k.postMessage({ ga: plek });
+    return k.focus();
+  }));
+});

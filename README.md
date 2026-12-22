@@ -8,6 +8,7 @@ Zonder sleutel toont de app een voorbeeldbrein (`voorbeeld.json`).
 
 - **Projecten** is het startscherm: per project een kaart met waar je staat, de volgende stap en het aantal notities. Filter op Loopt, Stil, Klaar of Alles. Kies Bord om alles in kolommen te zien: Idee, Loopt, Stil en Klaar.
 - **Ideeën** toont kaartjes in twee kolommen. Vastgezette ideeën staan bovenaan.
+- **Aan de beurt** (op een telefoon: Nu) toont wat nu aandacht vraagt: taken, herinneringen en gedachten om weer even te bekijken. Zie hieronder.
 - **Stroom** toont gedachten, notities en nieuwe items op datum, met de nieuwste eerst.
 - **Kaart** is de mindmap, met je brein in het midden.
 
@@ -25,15 +26,44 @@ Zonder internet opent de app gewoon, met je laatst geladen brein. Lukt verversen
 
 Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van zaken, volgende stappen, omschrijvingen en notities. Met meer woorden vind je alles waarin elk woord voorkomt, ook als de woorden in verschillende velden staan. Zo vindt `scriptie bronnen` de notitie over bronnen bij je scriptie. Op de kaart schuif je met één vinger en zoom je met twee. Op een computer sleep je met de muis en zoom je met Ctrl en het scrollwiel.
 
+## Aan de beurt
+
+Taken en beslissingen staan in de tak `te-doen`. Dit tabblad toont niet alles tegelijk, maar wat er nu toe doet:
+
+- **Dringt**: taken met de plek Nu doen, een uiterste datum binnen een week, of een herinnering van de afgelopen week. Die staan er altijd. Het getal bij het tabblad telt alleen deze.
+- **Aanvulling**: daarna komen andere taken erbij, tot 4 punten samen. Een kleine taak kost 1 punt, een middelgrote 2 en een grote 4. Bij zware taken zie je er dus minder.
+- **Weer even bekijken**: gedachten, ideeën en notities uit `overzicht`, een week lang.
+
+Bij **Alle taken** staat de hele lijst, op volgorde van urgentie en belang. Afgeronde taken staan bij **Klaar**.
+
+## Meldingen
+
+De app kan een melding sturen bij een uiterste datum, een herinnering of een nieuw overzicht, ook als hij dicht is. Een webpagina kan zichzelf niet wakker maken, dus een dagelijks script in je privé-opslagplaats verstuurt de meldingen.
+
+1. Zet de app op iPhone of iPad op je beginscherm en open hem daar. Dat kan vanaf iOS 16.4.
+2. Zet in de instellingen Meldingen op dit apparaat aan en geef toestemming.
+3. Kopieer de code en zet hem als geheim in je privé-opslagplaats, met de naam die de app noemt. Doe dit op elk apparaat dat meldingen moet krijgen.
+
+De code bestaat uit base64url van `{ e, p, a, k, u }` achter `brein1.`: het adres en de sleutels van het abonnement, de privésleutel waarmee je script zich meldt (VAPID) en het adres van de app. Wie de code heeft, kan dat ene apparaat meldingen sturen en verder niets. De app bewaart hem niet.
+
+Het script stuurt een versleuteld bericht in de vorm van [Declarative Web Push](https://webkit.org/?p=16535), bijvoorbeeld:
+
+```json
+{ "web_push": 8030, "notification": { "title": "Aan de beurt", "body": "Tandarts bellen: nog 3 dagen", "navigate": "https://<gebruiker>.github.io/Brein-app/#nu/tandarts" } }
+```
+
+Raakt een apparaat zijn abonnement kwijt, dan staat dat bovenaan bij Aan de beurt.
+
 ## Instellingen
 
 Het instellingenicoon opent deze opties. Ze gelden per apparaat.
 
 - **Startscherm**: het tabblad waarmee Brein opent, of het tabblad dat je het laatst gebruikte.
 - **Tekstgrootte**: klein, normaal of groot, voor de lijsten en de pagina's van projecten, ideeën en gedachten.
-- **Stil en klaar verbergen**: stille en afgeronde projecten verdwijnen overal.
+- **Stil en klaar verbergen**: stille projecten en alles wat klaar is, verdwijnen overal.
 - **Kaart opent met alles open**: alle takken, projecten en notities op de kaart staan meteen open.
 - **Scherm aan laten**: je scherm gaat niet op slot zolang Brein openstaat. Niet elk apparaat staat dit toe.
+- **Meldingen op dit apparaat**: meldingen aan- of uitzetten, en wanneer de laatste binnenkwam.
 - **Bijgewerkt**: wanneer de app je brein voor het laatst ophaalde, de datum `bijgewerkt` uit je `brein.json`, en sinds wanneer dit apparaat deze versie van de app heeft. Met **Zoek nu** kijkt de app meteen of er een nieuwe versie is, en laadt hij die.
 
 Op de kaart klapt **Alles open** in één keer alle takken, projecten en notities open. Tik nog eens om de kaart terug te zetten zoals hij was. **Verras me** springt naar een willekeurig idee, een gedachte of een notitie.
@@ -56,7 +86,8 @@ Op de kaart klapt **Alles open** in één keer alle takken, projecten en notitie
   "takken": [
     { "id": "projecten", "naam": "Projecten", "kleur": "#FF8A4C" },
     { "id": "ideeen", "naam": "Ideeën", "kleur": "#FFD447" },
-    { "id": "gedachten", "naam": "Gedachten", "kleur": "#5EE6F5" }
+    { "id": "gedachten", "naam": "Gedachten", "kleur": "#5EE6F5" },
+    { "id": "te-doen", "naam": "Nog te doen", "kleur": "#7CF29A" }
   ],
   "items": [
     {
@@ -76,14 +107,30 @@ Op de kaart klapt **Alles open** in één keer alle takken, projecten en notitie
       "vast": true,
       "sinds": "2026-12-16",
       "tekst": "Een widget op het beginscherm met de lopende projecten."
+    },
+    {
+      "id": "tandarts",
+      "tak": "te-doen",
+      "titel": "Tandarts bellen",
+      "sinds": "2026-12-13",
+      "matrix": "inplannen",
+      "moeite": "klein",
+      "deadline": "2026-12-31"
     }
-  ]
+  ],
+  "overzicht": {
+    "datum": "2026-12-20",
+    "terug": [{ "id": "widget" }, { "id": "scriptie", "notitie": "Twee extra bronnen gevonden." }]
+  }
 }
 ```
 
-- De tabbladen gebruiken de tak-ids `projecten`, `ideeen` en `gedachten`. Items in een andere tak staan in de Stroom, bij Zoeken en op de Kaart. Met een `status` tellen ze ook als project.
+- De tabbladen gebruiken de tak-ids `projecten`, `ideeen`, `gedachten` en `te-doen`. Items in een andere tak staan in de Stroom, bij Zoeken en op de Kaart. Met een `status` tellen ze ook als project.
 - `status` is `loopt`, `stil` of `klaar`. Een project zonder status telt als lopend.
 - `sinds` is de datum waarop het item erbij kwam. De Stroom en de volgorde gebruiken die datum, dus vul hem altijd in.
+- `matrix` geeft een taak een plek: `nu-doen`, `inplannen`, `afhandelen` of `later`. `moeite` is `klein`, `middel` of `groot`.
+- `deadline` is de laatste dag waarop een taak nog kan. `herinner` is de dag waarop je iets terug wilt zien; dat mag bij elk item.
+- `overzicht` is niet verplicht: de gedachten en notities voor Weer even bekijken. `notitie` is de letterlijke tekst van een notitie bij dat item.
 - `vast: true` zet een idee bovenaan bij Ideeën.
 - `waar`, `volgende`, `tekst` en `notities` zijn niet verplicht.
 - Zet notities met de oudste eerst. De projectpagina toont ze allemaal, de kaart de nieuwste acht.
@@ -92,6 +139,7 @@ Op de kaart klapt **Alles open** in één keer alle takken, projecten en notitie
 
 - De sleutel blijft in de browser van je apparaat en gaat alleen naar `api.github.com`.
 - De sleutel kan je bestand alleen lezen.
+- Een melding loopt via de maker van je browser, zoals Apple of Google. De inhoud is versleuteld; alleen je apparaat kan hem lezen. Hij kan wel op je vergrendelscherm staan.
 - De app laadt geen scripts, lettertypes of gegevens van andere sites. Een beveiligingsregel in de pagina (Content Security Policy) dwingt dat af: de browser laat de app alleen verbinding maken met de eigen site en met `api.github.com`.
 
 ## Zelf publiceren
