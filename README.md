@@ -6,11 +6,11 @@ Zonder sleutel toont de app een voorbeeldbrein (`voorbeeld.json`).
 
 ## Indeling
 
-- **Projecten** is het startscherm: per project een kaart met waar je staat, de volgende stap en het aantal notities. Filter op Loopt, Stil, Klaar of Alles. Kies Bord om alles in kolommen te zien: Idee, Loopt, Stil en Klaar.
+- **Projecten** is het startscherm: per project een kaart met waar je staat, sinds wanneer, en de volgende stap. Een project met een datum in de toekomst staat onderaan bij Wacht nog. Filter op Loopt, Stil, Klaar of Alles. Kies Bord om alles in kolommen te zien: Idee, Loopt, Stil en Klaar.
 - **Ideeën** toont kaartjes in twee kolommen. Vastgezette ideeën staan bovenaan.
 - **Aan de beurt** (op een telefoon: Nu) toont wat nu aandacht vraagt: taken, herinneringen en gedachten om weer even te bekijken. Zie hieronder.
-- **Stroom** toont wat er per dag bij kwam, met de nieuwste dag eerst. Elk item heeft per dag één blok, met de notities in de volgorde waarin je ze typte. Bovenaan staat het postvak: wat je in de app typte en Claude nog niet heeft ingedeeld.
-- **Kaart** is de mindmap, met je brein in het midden. Op een klein scherm begint hij met alleen de takken; een tik opent een tak. Tik je op een project, idee of gedachte, dan brengt Open je naar de pagina ervan.
+- **Stroom** toont wat er per dag bij kwam, met de nieuwste dag eerst. Elk item heeft per dag één blok, met de notities in de volgorde waarin je ze typte. Bovenaan staat het postvak: wat je in de app typte en Claude nog niet heeft ingedeeld. Bij wat van vandaag of gisteren is, staat de plek als knop, zoals nieuwe taak. Daarmee verplaats je iets nieuws naar een andere soort, of een notitie naar een ander item.
+- **Kaart** is de mindmap, met je brein in het midden. Op een klein scherm begint hij met alleen de takken; een tik opent een tak. Tik je op een project, idee of gedachte, dan brengt Open je naar de pagina ervan. Een stippellijn verbindt wat bij elkaar hoort, zodra beide openstaan.
 
 Tik op een kaartje, taak of blok voor alle details en notities. Een webadres in een tekst is daar aan te tikken. Op een telefoon staan de tabbladen onderin. Op een scherm van minstens 900 pixels breed, zoals een pc of een liggende iPad, toont de app drie kolommen: menu, lijst en details.
 
@@ -24,7 +24,7 @@ Zolang de app openstaat, haalt hij elke minuut je nieuwste brein op. Een nieuwe 
 
 Zonder internet opent de app gewoon, met je laatst geladen brein. Lukt verversen niet, bijvoorbeeld omdat je sleutel is verlopen, dan staat onder de titel een rode melding: Niet ververst sinds, met het tijdstip. Tik erop om de koppeling te controleren. Bij een korte storing wacht de app vijf minuten met die melding; bij een verlopen of verkeerde sleutel verschijnt hij meteen.
 
-Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van zaken, volgende stappen, omschrijvingen en notities. Met meer woorden vind je alles waarin elk woord voorkomt, ook als de woorden in verschillende velden staan. Zo vindt `scriptie bronnen` de notitie over bronnen bij je scriptie. Enter opent het eerste resultaat. Op een smal scherm gebeurt dat alleen als er maar één is; anders verdwijnt het toetsenbord en zie je de hele lijst. Op de kaart schuif je met één vinger en zoom je met twee. Op een computer sleep je met de muis en zoom je met Ctrl en het scrollwiel.
+Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van zaken, stappen, omschrijvingen en notities. Met meer woorden vind je alles waarin elk woord voorkomt, ook als de woorden in verschillende velden staan. Zo vindt `scriptie bronnen` de notitie over bronnen bij je scriptie. Enter opent het eerste resultaat. Op een smal scherm gebeurt dat alleen als er maar één is; anders verdwijnt het toetsenbord en zie je de hele lijst. Op de kaart schuif je met één vinger en zoom je met twee. Op een computer sleep je met de muis en zoom je met Ctrl en het scrollwiel.
 
 ## Voltooien en invoeren
 
@@ -32,7 +32,31 @@ Dit werkt met je eigen brein en een sleutel die mag schrijven. In het voorbeeld 
 
 - **Klaar**: tik op het rondje bij een taak, of op Klaar op de pagina van een project, idee of gedachte. De app zet dat meteen in je `brein.json`. Een vergissing draai je terug met Ongedaan maken, of door nog eens op het rondje te tikken: een afgevinkte taak blijft tot de volgende dag op zijn plek staan. Daarna vind je hem bij Klaar. Op de pagina van een item heet de knop Toch niet klaar.
 - **Nieuwe gedachte**: tik op de plus, of op een toetsenbord op `n`. De tekst komt in het veld `postvak` van je `brein.json`. Claude, of jijzelf, deelt hem daarna in. Met Weghalen trek je hem terug.
-- **Aanvullen**: op de pagina van een item zet je er tekst bij, ook via het postvak.
+- **Aanvullen**: op de pagina van een item zet je er tekst bij. Die staat meteen bij de notities. Moet Claude er iets mee doen, zet dan de schakelaar eronder aan; de tekst gaat dan via het postvak. Begint een zin met Herinner me of Claude, dan gaat die schakelaar vanzelf aan.
+
+Elke wijziging bij een item kun je ongedaan maken met de knop onderin.
+
+### Keuzes op de pagina
+
+Onder de titel staan knoppen met wat er nu gekozen is. Een tik opent de andere keuzes. Je ziet alleen wat bij de soort past.
+
+| Soort | Knoppen |
+| :- | :- |
+| Project | Loopt, Stil of Klaar |
+| Taak | Plek op urgentie en belang, moeite, uiterste datum |
+| Idee | Vastzetten |
+| Alle soorten | Soort, Later terugzien, Hoort bij |
+
+- Een **voorstel van Claude** voor de plek is groen en gestreept, met een vraagteken. Eén tik bevestigt het. Het pijltje ernaast geeft de andere plekken. In de lijst met taken en in Stroom kun je het ook bevestigen.
+- Geef je iets een andere **soort**, dan vervalt wat alleen bij de oude soort past, zoals de moeite van een taak.
+- **Hoort bij** verbindt twee items. Het verband staat bij allebei, en een tik brengt je naar de ander.
+
+### Stappen en stand van een project
+
+- **Stappen** hebben elk een rondje. De eerste open stap staat als Volgende stap op de kaart. Wat je afvinkt, blijft tot de volgende dag op zijn plek en staat daarna bij Gedaan. Tik op de tekst om een stap als eerste te doen, te wijzigen of weg te halen. Bij Stap erbij wordt elke regel een eigen stap.
+- **Bijwerken** bij Waar sta ik vervangt de tekst. De oude tekst gaat naar de notities, met de datum waarop hij inging.
+
+### Bewaren en versturen
 
 Je ziet een wijziging meteen. Lukt versturen niet, dan bewaart de app hem op je apparaat, staat onder de titel hoeveel er wachten, en probeert hij het vanzelf opnieuw.
 
@@ -122,7 +146,12 @@ Op de kaart klapt **Alles open** in één keer alle takken, projecten en notitie
       "status": "loopt",
       "sinds": "2026-11-02",
       "waar": "De methode staat in concept.",
-      "volgende": "Feedback verwerken.",
+      "waarsinds": "2026-12-08",
+      "stappen": [
+        { "tekst": "Onderzoeksvraag aanscherpen", "klaar": "2026-12-04" },
+        { "tekst": "Feedback verwerken" }
+      ],
+      "hoortbij": ["widget"],
       "notities": [{ "datum": "2026-12-15", "tekst": "Twee extra bronnen gevonden." }]
     },
     {
@@ -138,7 +167,7 @@ Op de kaart klapt **Alles open** in één keer alle takken, projecten en notitie
       "tak": "te-doen",
       "titel": "Tandarts bellen",
       "sinds": "2026-12-13",
-      "matrix": "inplannen",
+      "voorstel": "inplannen",
       "moeite": "klein",
       "deadline": "2026-12-31"
     }
@@ -156,13 +185,16 @@ Op de kaart klapt **Alles open** in één keer alle takken, projecten en notitie
 - De tabbladen gebruiken de tak-ids `projecten`, `ideeen`, `gedachten` en `te-doen`. Items in een andere tak staan in de Stroom, bij Zoeken en op de Kaart. Met een `status` tellen ze ook als project.
 - `status` is `loopt`, `stil` of `klaar`. Een project zonder status telt als lopend. Ook een taak, idee of gedachte kan `klaar` zijn. `klaarop` is de dag waarop dat gebeurde.
 - `sinds` is de datum waarop het item erbij kwam. De Stroom en de volgorde gebruiken die datum, dus vul hem altijd in.
-- `matrix` geeft een taak een plek: `nu-doen`, `inplannen`, `afhandelen` of `later`. `moeite` is `klein`, `middel` of `groot`.
-- `deadline` is de laatste dag waarop een taak nog kan. `herinner` is de dag waarop je iets terug wilt zien; dat mag bij elk item.
+- `matrix` geeft een taak een plek: `nu-doen`, `inplannen`, `afhandelen` of `later`. `voorstel` is een plek die nog bevestigd moet worden; de app zet hem na een tik in `matrix`. `moeite` is `klein`, `middel` of `groot`.
+- `deadline` is de laatste dag waarop een taak nog kan. `herinner` is de dag waarop je iets terug wilt zien; dat mag bij elk item. Een project met een `herinner` in de toekomst staat bij Wacht nog.
+- `waar` is waar je staat, en `waarsinds` de dag waarop die tekst inging.
+- `stappen` zijn de stappen in volgorde, elk met een eigen `tekst`. `klaar` is de dag waarop een stap klaar was. De eerste zonder `klaar` is de volgende stap. Een los veld `volgende` telt als eerste stap.
+- `hoortbij` is een lijst met het `id` van andere items. Eén kant noteren is genoeg.
 - `gezien` en `rust` horen bij Weer even bekijken: de dag van je laatste antwoord, en het aantal dagen dat het daarna rust. De app vult ze zelf in, net als `klaarop`.
 - `overzicht` is niet verplicht: de gedachten en notities voor Weer even bekijken. `notitie` is de letterlijke tekst van een notitie bij dat item.
 - `postvak` is niet verplicht: tekst uit de app die nog een plek moet krijgen. `bij` is het `id` van het item waar hij bij hoort.
 - `vast: true` zet een idee bovenaan bij Ideeën.
-- `waar`, `volgende`, `tekst` en `notities` zijn niet verplicht.
+- `waar`, `stappen`, `tekst` en `notities` zijn niet verplicht.
 - Zet notities met de oudste eerst. De pagina van een item toont ze allemaal, met de nieuwste dag bovenaan; de kaart toont de laatste acht.
 
 ## Privacy

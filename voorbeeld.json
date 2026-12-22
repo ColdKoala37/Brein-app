@@ -16,7 +16,14 @@
       "status": "loopt",
       "sinds": "2026-11-02",
       "waar": "De methode staat in concept.",
-      "volgende": "Feedback verwerken.",
+      "waarsinds": "2026-12-08",
+      "stappen": [
+        { "tekst": "Onderzoeksvraag aanscherpen", "klaar": "2026-12-04" },
+        { "tekst": "Feedback verwerken" },
+        { "tekst": "Resultaten beschrijven" },
+        { "tekst": "Discussie schrijven" }
+      ],
+      "hoortbij": ["wandelen"],
       "notities": [
         { "datum": "2026-12-10", "tekst": "Begeleider wil een korter theoretisch kader." },
         { "datum": "2026-12-15", "tekst": "Twee extra bronnen over aandacht gevonden." }
@@ -29,7 +36,12 @@
       "status": "loopt",
       "sinds": "2026-10-20",
       "waar": "Tot en met augustus gekozen.",
-      "volgende": "Het najaar uitkiezen.",
+      "waarsinds": "2026-12-12",
+      "stappen": [
+        { "tekst": "Het najaar uitkiezen" },
+        { "tekst": "Een omslag kiezen" }
+      ],
+      "hoortbij": ["cadeau"],
       "notities": [
         { "datum": "2026-12-12", "tekst": "De foto's van de zomer staan in een aparte map." }
       ]
@@ -41,7 +53,10 @@
       "status": "stil",
       "sinds": "2026-09-14",
       "waar": "Geschuurd, nog niet gelakt.",
-      "volgende": "Lak kopen."
+      "stappen": [
+        { "tekst": "Lak kopen" },
+        { "tekst": "Twee lagen lakken" }
+      ]
     },
     {
       "id": "zolder",

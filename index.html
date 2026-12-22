@@ -113,6 +113,9 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .kaarten{display:flex;flex-direction:column;gap:12px}
 .pk{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #2A2A2E;border-radius:18px;background:#0D0D0F;text-decoration:none;color:#F5F6F7}
 .pk.rust{border-style:dashed;background:#000}
+.pk.wacht{flex-direction:row;align-items:baseline;gap:10px;padding:13px 16px}
+.pk.wacht .titel{flex:0 1 auto;color:#C9CDD2}
+.kaarten .zgroep{margin:10px 4px 0}
 .pk.sel,.ik.sel,.bk.sel,.zr.sel,.bekijk.sel{box-shadow:0 0 0 2px #fff}
 .kop{display:flex;align-items:center;gap:8px}
 .titel{flex:1;min-width:0;font-size:17px;line-height:22px;font-weight:700}
@@ -126,8 +129,9 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .stap .tekst{color:#F5F6F7}
 .stap.rust{border-color:#2A2A2E;background:#0A0A0A}
 .stap.rust .kopje{color:#B8BCC2}
-.taak{position:relative;border-bottom:1px solid #1C1C1E}
-.taak a{display:flex;flex-direction:column;justify-content:center;min-height:66px;padding:9px 4px;text-decoration:none;color:#F5F6F7}
+.taak{position:relative;display:flex;align-items:center;border-bottom:1px solid #1C1C1E}
+.taak a{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:66px;padding:9px 4px;text-decoration:none;color:#F5F6F7}
+.taak .kpil{flex:none;margin:0 4px 0 6px}
 .taak.metvink a{padding-left:48px}
 .taak .titel{flex:none}
 .taak.sel{border-radius:12px;background:#141416}
@@ -148,7 +152,6 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .keuzes button{flex:1 1 auto;height:44px;padding:0 8px;border:1px solid #2A2A2E;border-radius:22px;background:#000;color:#F5F6F7;font-size:14px;font-weight:600}
 @media (max-width:359px){.keuzes button{flex-basis:40%}}
 .link{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.meta{display:block;font-size:12px;line-height:16px;color:#8E939A}
 .dot{flex:none;width:8px;height:8px;border-radius:50%}
 .raster{column-count:2;column-gap:10px}
 .ik{display:inline-block;width:100%;margin:0 0 10px;padding:14px;border:1px solid;border-radius:16px;text-decoration:none;color:#F5F6F7;break-inside:avoid;-webkit-column-break-inside:avoid}
@@ -159,20 +162,26 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .wr{display:grid;grid-template-columns:12px minmax(0,1fr) auto;column-gap:12px;align-items:start;padding:12px 4px;border-bottom:1px solid #1C1C1E}
 .wr .sdot{border:2px dashed #FFD447;background:transparent}
 .wr .slbl{color:#FFD447}
-.wr .stxt{white-space:pre-wrap;overflow-wrap:anywhere}
+.wr .stxt{overflow-wrap:anywhere}
+.stxt,.tijd p,.blok p{white-space:pre-line}
 .weghaal{height:36px;margin:-4px 0;padding:0 8px;border:0;background:transparent;color:#C9CDD2;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .dag{margin:0;padding:14px 4px 2px;font-size:13px;line-height:18px;font-weight:600;color:#8E939A}
 .stroom{list-style:none;margin:0;padding:0}
 .sr.sel{background:#0D0D0F;border-radius:12px}
-.sr{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:12px 4px;border-bottom:1px solid #1C1C1E;text-decoration:none;color:#F5F6F7}
+.sr{position:relative;display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:12px 4px;border-bottom:1px solid #1C1C1E;color:#F5F6F7}
 .sdot{width:10px;height:10px;margin-top:4px;border-radius:50%}
 .slbl{display:block;font-size:12px;line-height:16px;font-weight:600}
 .stxt{display:block;margin-top:3px;font-size:16px;line-height:22px}
 .sr .sdot{margin-top:6px}
 .sr .stxt{margin-top:5px;font-size:15px;line-height:21px;color:#E6E8EB;overflow-wrap:anywhere}
 .skop{display:flex;align-items:baseline;gap:10px}
-.stit{flex:1;font-size:16px;line-height:22px;font-weight:700}
+.stit{flex:1;font-size:16px;line-height:22px;font-weight:700;text-decoration:none}
+/* De titel is de link, en het hele blok is aan te tikken */
+.stit::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0}
 .swat{flex:none;font-size:12px;line-height:16px;font-weight:600;color:#8E939A}
+button.swat{position:relative;z-index:1;display:inline-flex;align-items:center;gap:3px;margin:-1px 0;padding:3px 7px 3px 10px;border:1px solid #2A2A2E;border-radius:12px;background:#0D0D0F;color:#C9CDD2;white-space:nowrap}
+button.swat::after{content:"";position:absolute;top:-11px;right:-5px;bottom:-11px;left:-8px}
+.sr .kpil{z-index:1;margin-top:10px}
 .bord{display:flex;align-items:flex-start;gap:12px;width:max-content;padding-bottom:6px}
 .kolom{flex:none;width:260px;display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #1C1C1E;border-radius:18px;background:#08080A}
 .kolom h2{margin:0;display:flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:700;color:#fff}
@@ -210,16 +219,55 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .pil{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;font-size:13px;font-weight:600}
 .dm{font-size:13px;color:#8E939A}
 .ddata{margin:8px 0 0}
+.dmeta.keuze{margin-top:14px}
+.kpil{position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #3A3A3E;border-radius:17px;background:#0D0D0F;color:#F5F6F7;font-size:14px;font-weight:600;white-space:nowrap}
+.kpil::after{content:"";position:absolute;top:-6px;right:-3px;bottom:-6px;left:-3px}
+.kpil svg{flex:none;color:#8E939A}
+.kpil .dot{margin-right:1px}
+.kpil.nog{border-color:#2A2A2E;color:#8E939A}
+.kpil.aan svg{color:inherit}
+.kpil.voorstel{border-style:dashed;border-color:#7CF29A;color:#7CF29A}
+.kpil.voorstel svg{color:#7CF29A}
+.kduo{display:inline-flex}
+.kduo .kpil:first-child{padding-right:9px;border-right:0;border-radius:17px 0 0 17px}
+.kduo .kpil:last-child{padding:0 11px 0 9px;border-radius:0 17px 17px 0}
+.hkop{margin:16px 0 0;font-size:13px;line-height:18px;font-weight:600;color:#8E939A}
+.hoort{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.hpil{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:38px;padding:8px 14px;border:1px solid;border-radius:19px;background:#0D0D0F;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.hoort .kpil{height:38px;border-radius:19px}
 .acties{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .aknop{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:1px solid #2A2A2E;border-radius:22px;background:#0A0A0A;color:#F5F6F7;font-size:15px;font-weight:600;white-space:nowrap}
 .aknop.klaar{border-color:#7CF29A;background:#7CF29A;color:#000}
 .blok{margin-top:14px;padding:14px 16px;border:1px solid;border-radius:16px;background:#0D0D0F}
 .blok h3{margin:0;font-size:13px;line-height:18px;font-weight:600}
 .blok p{margin:4px 0 0;font-size:16px;line-height:23px;color:#F5F6F7}
-.blok.stapblok{border-color:rgba(124,242,154,.3);background:rgba(124,242,154,.08)}
-.blok.stapblok h3{color:#7CF29A}
 .blok.rust{border-color:#3A3A3E;background:#0A0A0A}
 .blok.rust p{color:#C9CDD2}
+.bkop{display:flex;align-items:baseline;gap:5px}
+.bkop h3{flex:none}
+.sinds{font-size:13px;line-height:18px;font-weight:400;color:#8E939A}
+.kopje .sinds{font-size:12px;line-height:16px}
+.bknop{position:relative;flex:none;margin:0 0 0 auto;padding:0;border:0;background:transparent;color:#F5F6F7;font-size:13px;line-height:18px;font-weight:600}
+.bknop::after{content:"";position:absolute;top:-14px;right:-14px;bottom:-12px;left:-14px}
+.stappen{margin-top:14px;border:1px solid rgba(124,242,154,.3);border-radius:16px;background:rgba(124,242,154,.08);overflow:hidden}
+.stappen h3{margin:0;padding:12px 16px 2px;font-size:13px;line-height:18px;font-weight:600;color:#7CF29A}
+.stappen ol{list-style:none;margin:0;padding:0}
+.stp{display:flex;border-top:1px solid rgba(124,242,154,.12)}
+ol:first-of-type > .stp:first-child{border-top:0}
+.rond{flex:none;display:flex;justify-content:center;width:54px;padding:11px 0;border:0;background:transparent;color:transparent}
+.rond span{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:2px solid #6E737A;border-radius:50%}
+.eerst .rond span{border-color:#7CF29A}
+.af .rond span{border-color:#8B9CFF;background:#8B9CFF;color:#000}
+@media (hover:hover){button.rond:hover{color:#7CF29A}}
+.stpt{flex:1;padding:11px 16px 11px 0;border:0;background:transparent;color:#C9CDD2;font-size:16px;line-height:22px;text-align:left;overflow-wrap:anywhere}
+.eerst .stpt{color:#fff;font-weight:600}
+.af .stpt{color:#8E939A}
+.stperbij{width:100%;color:#8E939A;font-size:15px;line-height:22px;font-weight:600;text-align:left;background:transparent;border-right:0;border-bottom:0;border-left:0;padding:11px 16px 11px 0}
+.stperbij svg{flex:none;width:54px}
+.gedaan summary{display:flex;align-items:center;min-height:44px;padding:0 16px 0 54px;border-top:1px solid rgba(124,242,154,.12);color:#8E939A;font-size:14px;font-weight:600;cursor:pointer;list-style:none}
+.gedaan summary::-webkit-details-marker{display:none}
+.stappen.rust{border-color:#3A3A3E;background:#0A0A0A}
+.stappen.rust h3{color:#B8BCC2}
 .dkop{margin:24px 0 4px;font:700 20px/1.2 "Space Grotesk",Inter,sans-serif;color:#fff}
 .tijd{list-style:none;margin:0;padding:0 4px}
 .tijd li{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:12px}
@@ -244,6 +292,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 #canvas{position:relative}
 #origin{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
 #links{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.band{fill:none;stroke:rgba(255,255,255,.62);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 7}
 .n{position:absolute;left:0;top:0;margin:0;white-space:nowrap;text-align:left}
 .n[disabled]{pointer-events:none}
 .kroot{width:104px;height:104px;padding:0;border-radius:50%;border:0;background:#fff;color:#000;text-align:center;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 44px rgba(255,255,255,.22);font:700 18px/1.05 "Space Grotesk",Inter,sans-serif}
@@ -257,7 +306,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .ktoggle{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:11px;background:#000;font-size:13px;font-weight:600}
 .kdetail{width:180px;white-space:normal;padding:9px 12px 10px;border-radius:12px;background:#0A0A0A}
 .kdetail b{display:block;font-size:12px;line-height:16px}
-.kdetail span{display:block;margin-top:2px;font-size:13px;line-height:18px}
+.kdetail span{display:block;margin-top:2px;font-size:13px;line-height:18px;white-space:pre-line}
 .knote{width:180px;white-space:normal;padding:8px 10px;border-radius:10px;border:0;background:#121214}
 .knote small{display:block;font-size:12px;line-height:16px;color:#8E939A}
 .knote small:empty{display:none}
@@ -373,6 +422,25 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .iknop:disabled{opacity:.6;cursor:default}
 .optie{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:0;border:0;border-bottom:1px solid #1C1C1E;background:transparent;color:#F5F6F7;font-size:17px;font-weight:600;text-align:left}
 .optie span{font-size:15px;font-weight:400;color:#8E939A}
+.optie .onaam{display:flex;align-items:center;gap:10px;color:#F5F6F7;font-size:17px;line-height:22px;font-weight:600}
+.optie .ouit{display:block;margin-top:1px;font-size:14px;line-height:19px}
+.optie .olinks{padding:9px 0}
+.optie svg{flex:none;color:#7CF29A}
+.optie.weg .onaam{color:#C9CDD2;font-weight:400}
+.optie.lang .onaam{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;font-weight:400}
+.oplek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.oplek .optie{position:relative;align-items:flex-start;min-height:88px;padding:4px 14px;border:1px solid #2A2A2E;border-radius:16px;background:#000}
+.oplek .optie.voorstel{border:1px dashed #7CF29A}
+.oplek .optie[aria-pressed=true]{border-color:#7CF29A}
+.oplek .optie svg{position:absolute;top:12px;right:12px}
+.optie .ovan{display:block;margin-top:3px;color:#7CF29A;font-size:13px;line-height:17px;font-weight:600}
+.oplek .optie.weg{grid-column:1 / 3;min-height:48px;align-items:center;justify-content:center;border:0;background:transparent}
+.panel .zveld{display:flex;margin:0 0 6px;font-size:16px;font-weight:400;color:#8E939A;background:#1C1C1E}
+.panel .zveld input{width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent}
+#o-lijst.zoekt{height:46vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.nrij{margin:-2px 0 12px;border-bottom:0}
+.noud{margin:14px 0 0;padding:12px 14px;border:1px solid #232327;border-radius:12px}
+.noud p{margin:4px 0 0;font-size:14px;line-height:20px;color:#C9CDD2;white-space:pre-line}
 .datumrij{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:16px}
 .datumrij label{flex:1 1 100%;margin:0;font-size:17px;color:#F5F6F7}
 .datumrij input{flex:1 1 0;width:auto;margin:0;-webkit-appearance:none;appearance:none}
@@ -415,18 +483,30 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <form id="n-form" class="panel" role="dialog" aria-modal="true" aria-labelledby="nsheet-t" autocomplete="off">
 <h2 id="nsheet-t">Nieuwe gedachte</h2>
 <textarea id="n-tekst" aria-labelledby="nsheet-t" aria-describedby="n-uitleg" autocapitalize="sentences" placeholder="Wat wil je onthouden?"></textarea>
+<div id="r-claude" class="irij nrij" hidden><span class="itxt"><span class="ititel" id="l-claude">Claude moet hier iets mee doen</span><span class="isub">Bijvoorbeeld een datum zetten of een stap toevoegen</span></span><button id="n-claude" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-claude"></button></div>
 <button id="n-bewaar" type="submit" class="primary" disabled>Bewaar</button>
 <p id="n-uitleg" class="veilig"></p>
+<div id="n-oud" class="noud" hidden><div class="bkop"><span class="sinds" id="n-oudkop"></span><button id="n-over" type="button" class="bknop">Overnemen</button></div><p id="n-oudtekst"></p></div>
 <button id="n-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </form>
 </div>
 <div id="tsheet" class="sheet" hidden>
 <div id="tpanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="tsheet-t" tabindex="-1">
-<h2 id="tsheet-t">Later terugzien</h2>
+<h2 id="tsheet-t"></h2>
 <p id="t-wat" class="lead"></p>
 <div id="t-opties"></div>
 <form id="t-form" class="datumrij" autocomplete="off"><label for="t-datum">Kies een datum</label><input id="t-datum" type="date" required><button class="iknop" type="submit">Kies</button></form>
+<div class="knoppen"><button id="t-leeg" type="button" hidden>Datum weghalen</button></div>
 <button id="t-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</div>
+<div id="osheet" class="sheet" hidden>
+<div id="opanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="osheet-t" tabindex="-1">
+<h2 id="osheet-t"></h2>
+<p id="o-wat" class="lead"></p>
+<label id="o-zoekrij" class="zveld" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="o-zoek" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Zoek een titel" aria-label="Zoek een titel"></label>
+<div id="o-lijst"></div>
+<button id="o-sluit" class="round close" type="button" aria-label="Sluiten" title="Sluiten"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </div>
 <div id="sheet" class="sheet" hidden>
@@ -463,7 +543,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 
 <script>
 {
-const VERSIE = '2026.12.23.1';
+const VERSIE = '2026.12.23.2';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -525,6 +605,8 @@ const dagLabel = (s) => {
   if (!m) return 'Zonder datum';
   return +m[1] === new Date().getFullYear() ? (+m[3]) + ' ' + MAANDEN[+m[2] - 1] : datum(s);
 };
+/* Een titel aan het eind van een zin krijgt geen punt achter een vraagteken */
+const punt = (t) => (/[.!?]$/.test(t) ? t : t + '.');
 const make = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; };
 const app = $('app');
 const KEY_VK = 'brein.voorkeuren', TEKST = { klein: 0.9, normaal: 1, groot: 1.15 };
@@ -550,6 +632,15 @@ const BUDGET = 4, WEEK = 7;
 /* Weer even bekijken: zo oud moet iets zijn, zo lang rust het, en zo lang hooguit. Alles in dagen. */
 const MIN_LEEFTIJD = 5, RUST = 28, MAX_RUST = 182;
 const echteDatum = (s) => { const d = geldigeDatum(s); return datum(d) ? d : ''; };
+/* De stappen van een item, elk met de dag waarop hij klaar was. Staat er nog een los vak volgende, dan is dat de eerste stap. */
+function stappenVan(it) {
+  const l = (Array.isArray(it.stappen) ? it.stappen : []).map((s) => (typeof s === 'string' ? { tekst: s } : s)).filter((s) => s && txt(s.tekst))
+    .map((s) => (s.klaar ? { tekst: txt(s.tekst), klaar: echteDatum(s.klaar) || true } : { tekst: txt(s.tekst) }));
+  const los = txt(it.volgende);
+  return los && !l.some((s) => s.tekst === los) ? [{ tekst: los }].concat(l) : l;
+}
+/* Een verband staat bij één van de twee items; de app toont het bij allebei */
+const hoortbijVan = (it) => (Array.isArray(it.hoortbij) ? it.hoortbij : [it.hoortbij]).map(txt).filter(Boolean);
 
 function prep(b) {
   takken = []; takById = {};
@@ -567,10 +658,12 @@ function prep(b) {
     if (!takById[tak]) { const t = { id: tak, naam: tak === 'overig' ? 'Overig' : tak, kleur: STANDAARD[tak] || PALET[takken.length % PALET.length] }; takken.push(t); takById[tak] = t; }
     const notities = (Array.isArray(it.notities) ? it.notities : []).filter((n) => n && txt(n.tekst)).map((n, i) => ({ datum: geldigeDatum(n.datum), tekst: txt(n.tekst), i: i }));
     const status = it.status === 'loopt' || it.status === 'stil' || it.status === 'klaar' ? it.status : null;
-    const x = { id: id, tak: tak, titel: titel, status: status, sinds: geldigeDatum(it.sinds), waar: txt(it.waar), volgende: txt(it.volgende), tekst: txt(it.tekst), vast: it.vast === true, notities: notities,
-      matrix: MATRIX[it.matrix] ? it.matrix : '', moeite: MOEITE[it.moeite] ? it.moeite : '', deadline: echteDatum(it.deadline), herinner: echteDatum(it.herinner),
-      klaarop: echteDatum(it.klaarop), gezien: echteDatum(it.gezien), rust: it.rust > 0 ? Math.min(+it.rust, MAX_RUST) : 0 };
-    x.laatst = [x.sinds].concat(notities.map((n) => n.datum)).filter(Boolean).sort().pop() || '';
+    const stappen = stappenVan(it), eerste = stappen.find((s) => !s.klaar);
+    const x = { id: id, tak: tak, titel: titel, status: status, sinds: geldigeDatum(it.sinds), waar: txt(it.waar), waarsinds: echteDatum(it.waarsinds), stappen: stappen, volgende: eerste ? eerste.tekst : '', tekst: txt(it.tekst), vast: it.vast === true, notities: notities,
+      matrix: MATRIX[it.matrix] ? it.matrix : '', voorstel: MATRIX[it.voorstel] && it.voorstel !== it.matrix ? it.voorstel : '', moeite: MOEITE[it.moeite] ? it.moeite : '', deadline: echteDatum(it.deadline), herinner: echteDatum(it.herinner),
+      klaarop: echteDatum(it.klaarop), gezien: echteDatum(it.gezien), rust: it.rust > 0 ? Math.min(+it.rust, MAX_RUST) : 0, hoortbij: hoortbijVan(it) };
+    /* Bij een project telt ook een nieuwe stand of een stap die klaar is als laatste keer */
+    x.laatst = [x.sinds].concat(notities.map((n) => n.datum), tak === 'projecten' ? [x.waarsinds].concat(stappen.map((s) => echteDatum(s.klaar))) : []).filter(Boolean).sort().pop() || '';
     items.push(x); byId[id] = x;
   });
   const o = b.overzicht;
@@ -597,7 +690,10 @@ const statusVan = (it) => it.status || 'loopt';
 const isRust = (it) => it.status === 'klaar' || (isProject(it) && it.status === 'stil');
 const klaarLaatst = (a, b) => (a.status === 'klaar' ? 1 : 0) - (b.status === 'klaar' ? 1 : 0);
 const opRecent = (a, b) => (a.laatst < b.laatst ? 1 : (a.laatst > b.laatst ? -1 : a.titel.localeCompare(b.titel, 'nl')));
-const soortNaam = (it) => (isProject(it) ? 'Project' : (isIdee(it) ? 'Idee' : (isGedachte(it) ? 'Gedachte' : (takById[it.tak] ? takById[it.tak].naam : 'Item'))));
+const SOORT = { projecten: 'Project', ideeen: 'Idee', gedachten: 'Gedachte', 'te-doen': 'Taak' };
+const soortNaam = (it) => SOORT[it.tak] || (takById[it.tak] ? takById[it.tak].naam : 'Item');
+/* Wat bij dit item hoort, aan welke kant het verband ook staat */
+const verbandenVan = (it) => items.filter((x) => x !== it && (it.hoortbij.indexOf(x.id) >= 0 || x.hoortbij.indexOf(it.id) >= 0));
 const notitiesTekst = (it) => (it.notities.length === 0 ? 'Geen notities' : (it.notities.length === 1 ? '1 notitie' : it.notities.length + ' notities'));
 const dot = (status) => '<span class="dot" aria-hidden="true" style="background:' + DOT[status || 'loopt'] + '"></span>';
 const leeg = (t) => '<p class="leeg">' + esc(t) + '</p>';
@@ -692,32 +788,37 @@ function segHtml() {
 function projectKaart(it) {
   const k = kleurVan(it), rust = isRust(it), s = statusVan(it);
   return '<a class="pk' + (rust ? ' rust' : '') + (ui.sel === it.id ? ' sel' : '') + '" href="#projecten/' + encodeURIComponent(it.id) + '" style="border-color:' + (rust ? '#4A4A4F' : rgba(k, 0.35)) + '">' +
-    '<span class="kop">' + dot(s) + '<span class="titel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</span>' + (rust ? '<span class="lbl">' + s + '</span>' : '') + '<span class="dat">' + esc(datum(it.laatst, true)) + '</span></span>' +
-    (it.waar ? '<span><span class="kopje" style="color:' + (rust ? '#B8BCC2' : k) + '">Waar sta ik</span><span class="tekst clamp3">' + esc(it.waar) + '</span></span>' : '') +
+    '<span class="kop">' + dot(s) + '<span class="titel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</span>' + (rust ? '<span class="lbl">' + s + '</span>' : '') + '</span>' +
+    (it.waar ? '<span><span class="kopje" style="color:' + (rust ? '#B8BCC2' : k) + '">Waar sta ik' + standSinds(it) + '</span><span class="tekst clamp3">' + esc(it.waar) + '</span></span>' : '') +
     (it.volgende ? '<span class="stap' + (rust ? ' rust' : '') + '"><span class="kopje">Volgende stap</span><span class="tekst">' + esc(it.volgende) + '</span></span>' : '') +
-    (!it.waar && !it.volgende && it.tekst ? '<span class="tekst clamp3">' + esc(it.tekst) + '</span>' : '') +
-    '<span class="meta">' + notitiesTekst(it) + '</span></a>';
+    (!it.waar && !it.volgende && it.tekst ? '<span class="tekst clamp3">' + esc(it.tekst) + '</span>' : '') + '</a>';
 }
+const standSinds = (it) => (it.waarsinds ? ' <span class="sinds">sinds ' + datum(it.waarsinds, true) + '</span>' : '');
+/* Een project met een datum in de toekomst wacht nog en staat onderaan, op één regel */
+const projectWacht = (it) => statusVan(it) === 'loopt' && wachtNog(it);
+const opProject = (a, b) => (projectWacht(a) ? 1 : 0) - (projectWacht(b) ? 1 : 0) || (projectWacht(a) && a.herinner !== b.herinner ? (a.herinner < b.herinner ? -1 : 1) : opRecent(a, b));
+const wachtKaart = (it) => '<a class="pk rust wacht' + (ui.sel === it.id ? ' sel' : '') + '" href="#projecten/' + encodeURIComponent(it.id) + '" style="border-color:#4A4A4F"><span class="titel">' + esc(it.titel) + '</span><span class="lbl">vanaf ' + datum(it.herinner, true) + '</span></a>';
 function zichtbareProjecten() {
-  return items.filter(isProject).filter((it) => vk.verberg || ui.pfilter === 'alles' || statusVan(it) === ui.pfilter).sort(opRecent);
+  return items.filter(isProject).filter((it) => vk.verberg || ui.pfilter === 'alles' || statusVan(it) === ui.pfilter).sort(opProject);
 }
 function projectenHtml() {
   if (!items.some(isProject)) return leeg(verborgen ? 'Er lopen nu geen projecten. Stille en afgeronde projecten zijn verborgen in de instellingen.' : 'Nog geen projecten. Stuur Claude een foto of tekst over een project, dan verschijnt het hier.');
   const lijst = zichtbareProjecten();
   if (!lijst.length) return leeg('Geen projecten met deze status.');
-  return '<div class="kaarten">' + lijst.map(projectKaart).join('') + '</div>';
+  const wacht = lijst.filter(projectWacht);
+  return '<div class="kaarten">' + lijst.filter((it) => !projectWacht(it)).map(projectKaart).join('') + (wacht.length ? '<h2 class="zgroep">Wacht nog</h2>' + wacht.map(wachtKaart).join('') : '') + '</div>';
 }
 function bordHtml() {
   const proj = items.filter(isProject);
   const kolommen = [
     ['Idee', kleurTak('ideeen') || '#FFD447', items.filter(isIdee).sort((a, b) => klaarLaatst(a, b) || opRecent(a, b)), 'Nog geen ideeën.'],
-    ['Loopt', DOT.loopt, proj.filter((it) => statusVan(it) === 'loopt').sort(opRecent), 'Niets dat loopt.'],
+    ['Loopt', DOT.loopt, proj.filter((it) => statusVan(it) === 'loopt').sort(opProject), 'Niets dat loopt.'],
     ['Stil', DOT.stil, proj.filter((it) => it.status === 'stil').sort(opRecent), 'Niets stilgelegd.'],
     ['Klaar', DOT.klaar, proj.filter((it) => it.status === 'klaar').sort(opRecent), 'Nog niets afgerond.']
   ].filter((c) => !vk.verberg || (c[0] !== 'Stil' && c[0] !== 'Klaar'));
   return '<div class="bord">' + kolommen.map((c) => '<section class="kolom"><h2><span class="dot" aria-hidden="true" style="background:' + c[1] + '"></span><span>' + c[0] + '</span><span>' + c[2].length + '</span></h2>' +
     (c[2].length ? c[2].map((it) => {
-      const k = kleurVan(it), rust = isRust(it), sub = it.volgende || it.tekst || it.waar;
+      const k = kleurVan(it), wacht = isProject(it) && projectWacht(it), rust = isRust(it) || wacht, sub = wacht ? 'Vanaf ' + datum(it.herinner, true) : it.volgende || it.tekst || it.waar;
       return '<a class="bk' + (rust ? ' rust' : '') + (ui.sel === it.id ? ' sel' : '') + '" href="#projecten/' + encodeURIComponent(it.id) + '"><span class="titel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</span>' + (sub ? '<span class="tekst clamp3">' + esc(sub) + '</span>' : '') + '</a>';
     }).join('') : '<p class="leeg klein">' + c[3] + '</p>') + '</section>').join('') + '</div>';
 }
@@ -851,6 +952,29 @@ function taakPillen(it) {
   return h;
 }
 const VINK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const PLUSJE = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const PIJLTJE = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+/* Keuzes op de pagina. Een knop zegt wat er nu staat en opent de andere keuzes. De app toont alleen wat bij de soort past;
+   wat nog leeg is, staat er grijs bij met een plus. Een voorstel van Claude is gestreept, en één tik bevestigt het. */
+const WERK = { klein: 'Half uur', middel: 'Paar uur', groot: 'Groot werk' };
+const kiesKnop = (it, wat, binnen, klas, extra) => '<button type="button" class="kpil' + (klas ? ' ' + klas : '') + '" data-kies="' + wat + '" data-id="' + esc(it.id) + '"' + (extra || ' aria-haspopup="dialog"') + '>' + binnen + '</button>';
+const metPijl = (t) => '<span>' + esc(t) + '</span>' + PIJLTJE;
+const voorstelKnop = (it) => kiesKnop(it, 'ja', VINK + '<span>' + MATRIX[it.voorstel].naam + '?</span>', 'voorstel', ' title="Voorstel van Claude. Tik om te bevestigen" aria-label="Voorstel van Claude: ' + MATRIX[it.voorstel].naam + '. Bevestigen"');
+function keuzePillen(it) {
+  const nog = (wat, t) => kiesKnop(it, wat, PLUSJE + '<span>' + t + '</span>', 'nog'), kleur = (k) => ' aria-haspopup="dialog" style="color:' + k + '"';
+  let h = kiesKnop(it, 'soort', metPijl(soortNaam(it)), '', kleur(kleurVan(it)));
+  if (isProject(it)) { const s = STATUS[statusVan(it)]; h += kiesKnop(it, 'status', dot(statusVan(it)) + metPijl(s.naam), '', kleur(s.kleur)); }
+  if (isTaak(it)) {
+    if (it.matrix) h += kiesKnop(it, 'matrix', metPijl(MATRIX[it.matrix].naam)) + (it.voorstel ? voorstelKnop(it) : '');
+    else if (it.voorstel) h += '<span class="kduo">' + voorstelKnop(it) + kiesKnop(it, 'matrix', PIJLTJE, 'voorstel', ' aria-haspopup="dialog" title="Andere plek" aria-label="Andere plek kiezen"') + '</span>';
+    else h += nog('matrix', 'Plek');
+    h += it.moeite ? kiesKnop(it, 'moeite', metPijl(WERK[it.moeite])) : nog('moeite', 'Moeite');
+    h += it.deadline ? kiesKnop(it, 'deadline', metPijl(deadlineTekst(it)), '', kleur(deadlineKleur(it))) : nog('deadline', 'Uiterste datum');
+  }
+  if (isIdee(it)) h += kiesKnop(it, 'vast', icon('pin', 16) + '<span>' + (it.vast ? 'Vastgezet' : 'Vastzetten') + '</span>', it.vast ? 'aan' : 'nog', ' aria-pressed="' + it.vast + '"' + (it.vast ? ' style="color:' + kleurVan(it) + '"' : ''));
+  h += wachtNog(it) ? kiesKnop(it, 'herinner', metPijl('Terug op ' + datum(it.herinner, true))) : nog('herinner', 'Later terugzien');
+  return h + (verbandenVan(it).length ? '' : nog('verband', 'Hoort bij'));
+}
 /* Een taak is één rij: het rondje, de titel en in één regel wanneer, hoe dringend en hoeveel werk */
 const TIJD = { klein: 'Hooguit half uur', middel: 'Tot een paar uur', groot: 'Meer dan een paar uur' };
 function taakRij(it) {
@@ -860,12 +984,12 @@ function taakRij(it) {
   else {
     if (it.deadline) delen.push([deadlineTekst(it), deadlineKleur(it)]);
     if (herinnerd(it) || wachtNog(it)) delen.push([(wachtNog(it) ? 'Komt terug op ' : 'Herinnering van ') + datum(it.herinner, true)]);
-    if (!alle) delen.push([it.matrix ? MATRIX[it.matrix].naam : 'Nog geen plek']);
+    if (!alle && (it.matrix || !it.voorstel || !kan)) delen.push([it.matrix ? MATRIX[it.matrix].naam : 'Nog geen plek']);
     if (it.moeite) delen.push([TIJD[it.moeite]]);
   }
   const sub = delen.filter((d) => d[0]).map((d, i) => { const t = esc(i ? d[0].charAt(0).toLowerCase() + d[0].slice(1) : d[0]); return d[1] ? '<b style="color:' + d[1] + '">' + t + '</b>' : t; }).join(', ');
   return '<div class="taak' + (kan ? ' metvink' : '') + (ui.sel === it.id ? ' sel' : '') + '"><a href="#nu/' + encodeURIComponent(it.id) + '"><span class="titel" style="color:' + (af ? '#8E939A' : tint(kleurVan(it), 0.35)) + '">' + esc(it.titel) + '</span>' + (sub ? '<span class="tsub">' + sub + '</span>' : '') + '</a>' +
-    (kan ? '<button type="button" class="vink' + (af ? ' af' : '') + '" data-klaar="' + esc(it.id) + '" aria-pressed="' + af + '" aria-label="Klaar: ' + esc(it.titel) + '" title="' + (af ? 'Toch niet klaar' : 'Klaar') + '"><span>' + VINK + '</span></button>' : '') + '</div>';
+    (kan ? '<button type="button" class="vink' + (af ? ' af' : '') + '" data-klaar="' + esc(it.id) + '" aria-pressed="' + af + '" aria-label="Klaar: ' + esc(it.titel) + '" title="' + (af ? 'Toch niet klaar' : 'Klaar') + '"><span>' + VINK + '</span></button>' : '') + (kan && !af && it.voorstel ? voorstelKnop(it) : '') + '</div>';
 }
 function terugKaart(it, label, tekst) {
   const k = kleurVan(it);
@@ -899,7 +1023,8 @@ function nuHtml() {
   let h = '';
   if (meldingWeg) h += '<button type="button" id="meldweg" class="koppelrij meldweg">' + WAARSCHUW + '<span class="itxt"><span class="ititel">Meldingen staan niet meer aan</span><span class="isub">Zet ze opnieuw aan bij Instellingen</span></span></button>';
   h += b.anders.map((it) => bekijkKaart(it, soortNaam(it) + ', herinnering van ' + datum(it.herinner, true))).join('') + b.lijst.map(taakRij).join('');
-  const meer = rest > 0 ? 'Nog ' + rest + (rest === 1 ? ' staat' : ' staan') + ' bij Alle taken.' : '';
+  const vraagt = openTaken().filter((it) => it.voorstel && b.taken.indexOf(it) < 0).length;
+  const meer = rest > 0 ? 'Nog ' + rest + (rest === 1 ? ' staat' : ' staan') + ' bij Alle taken' + (vraagt ? ', ' + (vraagt === rest ? '' : 'waarvan ' + vraagt + ' ') + 'met een voorstel van Claude' : '') + '.' : '';
   const week = b.taken.length ? (meer && b.over >= 0 ? 'Dit past in deze week. ' : '') : (gedaan.length ? (meer ? 'Klaar voor deze week. ' : 'Alle taken zijn klaar.') : (meer ? 'Geen taken aan de beurt. ' : ''));
   if (week || meer) h += '<p class="leeg klein nurest">' + week + meer + '</p>';
   if (b.kaarten.length || b.notities.length || b.slot) {
@@ -925,8 +1050,12 @@ function stroomHtml() {
   let h = wacht, huidige = null;
   lijst.forEach((e) => {
     if (e.datum !== huidige) { if (huidige !== null) h += '</ol>'; huidige = e.datum; h += '<h2 class="dag">' + esc(dagLabel(e.datum)) + '</h2><ol class="stroom">'; }
-    const k = kleurVan(e.it), wat = (e.nieuw ? NIEUW[e.it.tak] || 'nieuw' : (e.notities === 1 ? 'notitie' : e.notities + ' notities')) + (e.it.status === 'klaar' ? ', klaar' : '');
-    h += '<li><a class="sr' + (ui.sel === e.it.id ? ' sel' : '') + '" href="#stroom/' + encodeURIComponent(e.it.id) + '"><span class="sdot" aria-hidden="true" style="background:' + k + '"></span><span><span class="skop"><span class="stit" style="color:' + tint(k, 0.35) + '">' + esc(e.it.titel) + '</span><span class="swat">' + wat + '</span></span>' + e.regels.map((t) => '<span class="stxt">' + esc(t) + '</span>').join('') + '</span></a></li>';
+    const it = e.it, k = kleurVan(it), klaar = it.status === 'klaar', wat = (e.nieuw ? NIEUW[it.tak] || 'nieuw' : (e.notities === 1 ? 'notitie' : e.notities + ' notities')) + (klaar ? ', klaar' : '');
+    /* Wat van vandaag of gisteren is, staat er met zijn plek als knop. Zo zie je waar Claude iets neerzette, en kun je het verplaatsen. */
+    const vers = kanSchrijven() && !klaar && e.datum && dagenTot(e.datum) >= -1;
+    h += '<li class="sr' + (ui.sel === it.id ? ' sel' : '') + '"><span class="sdot" aria-hidden="true" style="background:' + k + '"></span><div><div class="skop"><a class="stit" href="#stroom/' + encodeURIComponent(it.id) + '" style="color:' + tint(k, 0.35) + '">' + esc(it.titel) + '</a>' +
+      (vers ? '<button type="button" class="swat" data-kies="verplaats" data-id="' + esc(it.id) + '" data-dag="' + e.datum + '"' + (e.nieuw ? ' data-nieuw' : '') + ' aria-haspopup="dialog" title="Verplaatsen" aria-label="Verplaatsen: ' + esc(it.titel) + ', ' + wat + '">' + wat + PIJLTJE + '</button>' : '<span class="swat">' + wat + '</span>') + '</div>' +
+      e.regels.map((t) => '<span class="stxt">' + esc(t) + '</span>').join('') + (vers && e.nieuw && it.voorstel ? voorstelKnop(it) : '') + '</div></li>';
   });
   return h + '</ol>';
 }
@@ -939,7 +1068,7 @@ function zoekResultaten(q) {
   const een = (t) => w.some((x) => t.indexOf(x) >= 0);
   const telt = (t) => w.filter((x) => t.indexOf(x) >= 0).length;
   items.forEach((it) => {
-    const velden = [it.titel, it.waar, it.volgende, it.tekst], nv = velden.map(norm), titel = nv[0];
+    const velden = [it.titel, it.waar, it.tekst].concat(it.stappen.map((s) => s.tekst)), nv = velden.map(norm), titel = nv[0];
     const notes = it.notities.map((n) => ({ n: n, t: norm(n.tekst) }));
     const raakNotities = notes.filter((x) => een(x.t) && alle(titel + ' ' + x.t));
     const veldTekst = nv.join(' ');
@@ -1007,17 +1136,40 @@ function renderLijst() {
   vulIn($('l-body'), '<div class="inhoud' + (bord ? ' vrij' : '') + '">' + body + '</div>');
 }
 
-/* Tekent een vak opnieuw. Stond het toetsenbord op een knop Klaar, dan blijft het daar. */
+/* Tekent een vak opnieuw. Stond het toetsenbord op een knop, dan blijft het daar. */
 function vulIn(vak, html) {
-  const a = document.activeElement, id = a && vak.contains(a) ? a.getAttribute('data-klaar') : null;
+  const a = document.activeElement, wie = a && vak.contains(a) ? ['data-klaar', 'data-kies', 'data-stap', 'data-meer', 'data-id', 'data-dag'].filter((s) => a.hasAttribute(s)).map((s) => '[' + s + '="' + CSS.escape(a.getAttribute(s)) + '"]').join('') : '';
   vak.innerHTML = html;
-  const n = id && vak.querySelector('[data-klaar="' + CSS.escape(id) + '"]');
+  const n = wie && vak.querySelector(wie);
   if (n) n.focus({ preventScroll: true });
 }
 function pil(tekst, kleur, achter, metDot) {
   return '<span class="pil" style="color:' + kleur + ';background:' + achter + '">' + (metDot ? '<span class="dot" aria-hidden="true" style="background:' + kleur + '"></span>' : '') + esc(tekst) + '</span>';
 }
-const PLUSJE = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+/* De stappen, elk met een rondje. Wat je vandaag afvinkt blijft tot morgen op zijn plek, daarna staat het bij Gedaan. */
+let gedaanOpen = '';
+function stappenBlok(it) {
+  const kan = kanSchrijven() && it.status !== 'klaar', eerste = it.stappen.findIndex((s) => !s.klaar);
+  const rij = (s, k) => {
+    const vink = '<span>' + VINK + '</span>';
+    return '<li class="stp' + (s.klaar ? ' af' : (k === eerste && it.status !== 'klaar' ? ' eerst' : '')) + '">' + (kan ? '<button type="button" class="rond" data-stap="' + k + '" data-id="' + esc(it.id) + '" role="checkbox" aria-checked="' + !!s.klaar + '" aria-label="' + esc(s.tekst) + '">' + vink + '</button><button type="button" class="stpt" data-stap="' + k + '" data-id="' + esc(it.id) + '" data-meer aria-haspopup="dialog">' + esc(s.tekst) + '</button>' :
+      '<span class="rond" aria-hidden="true">' + vink + '</span><span class="stpt">' + metLinks(s.tekst) + '</span>') + '</li>';
+  };
+  const eerder = (s) => !!s.klaar && s.klaar !== vandaag(), nu = [], oud = [];
+  it.stappen.forEach((s, k) => { (eerder(s) ? oud : nu).push(rij(s, k)); });
+  if (!nu.length && !oud.length && !(kan && isProject(it))) return '';
+  return '<section class="stappen' + (isRust(it) ? ' rust' : '') + '"><h3>Stappen</h3>' + (nu.length ? '<ol>' + nu.join('') + '</ol>' : '') +
+    (kan ? '<button type="button" class="stp stperbij" data-kies="staperbij" data-id="' + esc(it.id) + '" aria-haspopup="dialog">' + PLUSJE + 'Stap erbij</button>' : '') +
+    (oud.length ? '<details class="gedaan"' + (gedaanOpen === it.id ? ' open' : '') + '><summary>Gedaan</summary><ol>' + oud.join('') + '</ol></details>' : '') + '</section>';
+}
+$('d-body').addEventListener('toggle', (e) => { gedaanOpen = e.target.open ? ui.sel : ''; }, true);
+/* Waar dit bij hoort. Een verband staat bij allebei, dus je komt er van twee kanten. */
+function hoortBij(it) {
+  const l = verbandenVan(it);
+  if (!l.length) return '';
+  return '<h3 class="hkop">Hoort bij</h3><div class="hoort">' + l.map((x) => { const k = kleurVan(x); return '<a class="hpil" href="#' + ui.view + '/' + encodeURIComponent(x.id) + '" style="border-color:' + rgba(k, 0.45) + ';color:' + tint(k, 0.35) + '"><span class="dot" aria-hidden="true" style="background:' + k + '"></span><span>' + esc(x.titel) + '</span></a>'; }).join('') +
+    (kanSchrijven() ? kiesKnop(it, 'verband', PLUSJE, 'nog', ' aria-haspopup="dialog" title="Verbanden wijzigen" aria-label="Verbanden wijzigen"') : '') + '</div>';
+}
 function renderDetail() {
   const det = $('detail');
   if (det.hidden) return;
@@ -1033,21 +1185,27 @@ function renderDetail() {
     return;
   }
   const k = kleurVan(it), rust = isRust(it);
-  let h = '<div class="inhoud dbreed"><h2 class="dtitel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</h2><div class="dmeta">';
-  if (isProject(it)) { const s = STATUS[statusVan(it)]; h += pil(s.naam, s.kleur, rgba(s.kleur, 0.12), true); }
-  else h += pil(soortNaam(it), k, rgba(k, 0.12), false);
-  if (isTaak(it)) h += taakPillen(it);
-  else if (!isProject(it) && it.status === 'klaar') h += pil('Klaar', STATUS.klaar.kleur, rgba(STATUS.klaar.kleur, 0.12), true);
-  if (it.vast) h += pil('Vastgezet', k, rgba(k, 0.12), false);
-  h += '<span class="dm">' + esc(it.sinds ? 'Sinds ' + datum(it.sinds) + ', ' + notitiesTekst(it).toLowerCase() : notitiesTekst(it)) + '</span></div>';
+  const kies = kanSchrijven() && it.status !== 'klaar';
+  let h = '<div class="inhoud dbreed"><h2 class="dtitel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</h2><div class="dmeta' + (kies ? ' keuze' : '') + '">';
+  if (kies) h += keuzePillen(it);
+  else {
+    if (isProject(it)) { const s = STATUS[statusVan(it)]; h += pil(s.naam, s.kleur, rgba(s.kleur, 0.12), true); }
+    else h += pil(soortNaam(it), k, rgba(k, 0.12), false);
+    if (isTaak(it)) h += taakPillen(it);
+    else if (!isProject(it) && it.status === 'klaar') h += pil('Klaar', STATUS.klaar.kleur, rgba(STATUS.klaar.kleur, 0.12), true);
+    if (it.vast) h += pil('Vastgezet', k, rgba(k, 0.12), false);
+  }
+  const sinds = it.sinds ? 'Sinds ' + datum(it.sinds) + ', ' + notitiesTekst(it).toLowerCase() : notitiesTekst(it);
   const data = (it.status === 'klaar' ? [it.klaarop ? 'Klaar op ' + datum(it.klaarop) : ''] : [it.deadline ? 'Uiterlijk ' + datum(it.deadline) : '', it.herinner ? (wachtNog(it) ? 'Komt terug op ' : 'Herinnering van ') + datum(it.herinner) : '']).filter(Boolean);
-  if (data.length) h += '<p class="dm ddata">' + esc(data.join('. ')) + '</p>';
+  h += '</div><p class="dm ddata">' + esc([sinds].concat(data).join('. ')) + '</p>';
+  h += hoortBij(it);
   if (kanSchrijven()) {
     h += '<div class="acties"><button type="button" class="aknop' + (it.status === 'klaar' ? '' : ' klaar') + '" data-klaar="' + esc(it.id) + '">' + (it.status === 'klaar' ? 'Toch niet klaar' : VINK + 'Klaar') + '</button>' +
       '<button type="button" class="aknop" data-aanvul="' + esc(it.id) + '" aria-haspopup="dialog">' + PLUSJE + 'Aanvullen</button></div>';
   }
-  if (it.waar) h += '<section class="blok' + (rust ? ' rust' : '') + '" style="' + (rust ? '' : 'border-color:' + rgba(k, 0.35)) + '"><h3 style="color:' + (rust ? '#B8BCC2' : k) + '">Waar sta ik</h3><p>' + metLinks(it.waar) + '</p></section>';
-  if (it.volgende) h += '<section class="blok stapblok' + (rust ? ' rust' : '') + '"><h3' + (rust ? ' style="color:#B8BCC2"' : '') + '>Volgende stap</h3><p>' + metLinks(it.volgende) + '</p></section>';
+  if (it.waar || (kies && isProject(it))) h += '<section class="blok' + (rust ? ' rust' : '') + '" style="' + (rust ? '' : 'border-color:' + rgba(k, 0.35)) + '"><div class="bkop"><h3 style="color:' + (rust ? '#B8BCC2' : k) + '">Waar sta ik</h3>' + standSinds(it) +
+    (kies ? '<button type="button" class="bknop" data-kies="waar" data-id="' + esc(it.id) + '" aria-haspopup="dialog">' + (it.waar ? 'Bijwerken' : 'Invullen') + '</button>' : '') + '</div>' + (it.waar ? '<p>' + metLinks(it.waar) + '</p>' : '') + '</section>';
+  h += stappenBlok(it);
   if (it.tekst) h += '<section class="blok" style="border-color:' + rgba(k, 0.35) + '"><h3 style="color:' + k + '">Omschrijving</h3><p>' + metLinks(it.tekst) + '</p></section>';
   h += '<h3 class="dkop">Notities</h3>';
   const wacht = post.filter((p) => p.bij === it.id).reverse();
@@ -1173,7 +1331,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
 const f1 = (v) => Math.round(v * 10) / 10;
 const kaartPane = $('kaart'), vp = $('vp'), canvas = $('canvas'), origin = $('origin'), svg = $('links');
 const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-let DATA = [], by = {}, els = {}, paths = {}, kaartVuil = true, alles = null, vorigeVerrassing = '', verrasT = 0;
+let DATA = [], by = {}, els = {}, paths = {}, banden = [], kaartVuil = true, alles = null, vorigeVerrassing = '', verrasT = 0;
 const st = { open: {}, focus: 'root', scale: null };
 let VW = 0, VH = 0, P = NARROW, geo = null, shown = null, anim = 0, target = null, touched = false, BOX = {};
 
@@ -1189,7 +1347,9 @@ function boom(b) {
     const vol = it.waar || it.volgende || it.tekst || it.notities.length;
     T.push({ id: id, p: tak.id, kind: vol ? 'project' : 'item', label: it.titel, c: c, status: it.status });
     if (it.waar) T.push({ id: id + ':waar', p: id, kind: 'detail', c: c, head: 'Waar sta ik', text: it.waar, dim: rust });
-    if (it.volgende) T.push({ id: id + ':stap', p: id, kind: 'detail', c: c, head: 'Volgende stap', text: it.volgende, step: true, dim: rust });
+    const open = it.stappen.filter((s) => !s.klaar).map((s) => s.tekst);
+    if (open.length) T.push({ id: id + ':stap', p: id, kind: 'detail', c: c, head: 'Volgende stap', text: open[0], step: true, dim: rust });
+    if (open.length > 1) T.push({ id: id + ':daarna', p: id, kind: 'detail', c: c, head: 'Daarna', text: open.slice(1).join('\n'), dim: rust });
     if (it.tekst) T.push({ id: id + ':tekst', p: id, kind: 'detail', c: c, head: 'Omschrijving', text: it.tekst, dim: rust });
     const notes = it.notities;
     if (notes.length) {
@@ -1206,7 +1366,8 @@ function mount(T) {
   finish();
   Object.keys(els).forEach((k) => { els[k].remove(); });
   Object.keys(paths).forEach((k) => { paths[k].remove(); });
-  DATA = T; by = {}; els = {}; paths = {};
+  banden.forEach((x) => { x.pad.remove(); });
+  DATA = T; by = {}; els = {}; paths = {}; banden = [];
   T.forEach((n) => { by[n.id] = n; n.kids = []; });
   T.forEach((n) => { if (n.p && by[n.p]) by[n.p].kids.push(n); });
   T.forEach((n) => { let d = 0, a = n; while (a.p && by[a.p]) { d += 1; a = by[a.p]; } n.d = Math.min(d, 4); });
@@ -1257,6 +1418,16 @@ function mount(T) {
       svg.append(p);
       paths[n.id] = p;
     }
+  });
+  /* Een verband is een stippellijn tussen twee items, te zien zodra ze allebei openstaan */
+  items.forEach((it, i) => {
+    verbandenVan(it).forEach((x) => {
+      if (items.indexOf(x) < i || !by['i:' + it.id] || !by['i:' + x.id]) return;
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('class', 'band');
+      svg.append(p);
+      banden.push({ van: 'i:' + it.id, naar: 'i:' + x.id, pad: p });
+    });
   });
   const grootte = (n) => 1 + n.kids.reduce((a, k) => a + grootte(k), 0);
   let rechts = 0, links = 0;
@@ -1364,6 +1535,14 @@ function drawLinks(pos) {
     if (o < 0.01 || (bx - ax) * k < 2) { p.setAttribute('d', 'M0 0'); return; }
     const h = (bx - ax) * 0.5;
     p.setAttribute('d', 'M' + f1(ax) + ' ' + f1(a.y) + 'C' + f1(ax + h) + ' ' + f1(a.y) + ' ' + f1(bx - h) + ' ' + f1(b.y) + ' ' + f1(bx) + ' ' + f1(b.y));
+  });
+  /* Aan dezelfde kant loopt een verband met een boog langs de buitenkant, anders door het midden */
+  banden.forEach((x) => {
+    const a = pos[x.van], b = pos[x.naar], ka = by[x.van].kant, kb = by[x.naar].kant, zelfde = ka === kb, o = Math.min(a.o, b.o);
+    const ax = a.x + (zelfde ? ka : -ka) * BOX[x.van][0] / 2, bx = b.x + (zelfde ? kb : -kb) * BOX[x.naar][0] / 2;
+    const uit = Math.min(P.GX * 0.7 + Math.abs(b.y - a.y) * 0.1, 70), ver = ka * (Math.max(ax * ka, bx * ka) + uit), h = (bx - ax) / 2;
+    x.pad.style.opacity = o.toFixed(3);
+    x.pad.setAttribute('d', o < 0.01 ? 'M0 0' : 'M' + f1(ax) + ' ' + f1(a.y) + 'C' + f1(zelfde ? ver : ax + h) + ' ' + f1(a.y) + ' ' + f1(zelfde ? ver : bx - h) + ' ' + f1(b.y) + ' ' + f1(bx) + ' ' + f1(b.y));
   });
 }
 
@@ -1605,12 +1784,12 @@ vp.addEventListener('pointerup', stopDrag);
 vp.addEventListener('pointercancel', stopDrag);
 
 const sheet = $('sheet');
-const bladOpen = () => ['sheet', 'isheet', 'nsheet', 'tsheet'].some((id) => !$(id).hidden);
+const bladOpen = () => ['sheet', 'isheet', 'nsheet', 'tsheet', 'osheet'].some((id) => !$(id).hidden);
 /* In een blad: Escape sluit het, en Tab blijft erbinnen */
 function binnenBlad(e, paneel, sluit) {
   if (e.key === 'Escape') { e.preventDefault(); sluit(); return; }
   if (e.key !== 'Tab') return;
-  const f = Array.prototype.filter.call(paneel.querySelectorAll('button, input, select, summary, a[href]'), (x) => !x.disabled && x.offsetParent !== null);
+  const f = Array.prototype.filter.call(paneel.querySelectorAll('button, input, textarea, select, summary, a[href]'), (x) => !x.disabled && x.offsetParent !== null);
   if (!f.length) return;
   const eerste = f[0], laatste = f[f.length - 1];
   if (e.shiftKey && (document.activeElement === eerste || document.activeElement === paneel)) { e.preventDefault(); laatste.focus(); }
@@ -1703,41 +1882,77 @@ const zetRij = (r) => { if (r.length) return store.set(KEY_RIJ, r); store.del(KE
 const mijnRij = () => (inst ? rij().filter((o) => o.van === adres(inst)) : []);
 const nummer = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
 
-/* Zet velden van een item. Een lege waarde haalt het veld weg. Een nieuwe status komt na de titel, andere nieuwe velden voor de notities. */
+/* Zet velden van een item. Een lege waarde haalt het veld weg. Nieuwe velden komen voor de notities, of naast het veld waar ze bij horen. */
+const NAAST = { status: 'titel', waarsinds: 'waar', stappen: 'volgende' };
 function metVelden(it, velden) {
   const uit = {}, erbij = Object.keys(velden).filter((s) => velden[s] && it[s] === undefined);
+  const naast = (s) => (it[NAAST[s]] === undefined ? '' : NAAST[s]);
   const zet = (namen) => { namen.forEach((s) => { uit[s] = velden[s]; }); };
   Object.keys(it).forEach((s) => {
-    if (s === 'notities') zet(erbij);
+    if (s === 'notities') zet(erbij.filter((x) => !naast(x)));
     if (velden[s] === undefined) uit[s] = it[s]; else if (velden[s]) uit[s] = velden[s];
-    if (s === 'titel') zet(erbij.filter((x) => x === 'status'));
+    zet(erbij.filter((x) => naast(x) === s));
   });
   zet(erbij);
   return uit;
 }
-/* Past wijzigingen toe op de inhoud van brein.json en zegt of er iets veranderde */
+const lijstVan = (v) => (Array.isArray(v) ? v : []);
+const zelfdeNotitie = (a) => (n) => !!n && txt(n.tekst) === a.tekst && geldigeDatum(n.datum) === a.datum;
+/* Een lege lijst wordt een lege waarde, zodat het veld verdwijnt */
+const zonder = (lijst, k) => { const l = lijst.slice(); l.splice(k, 1); return l.length ? l : ''; };
+/* Een notitie erbij: op zijn plek van eerder, of achter de laatste notitie van dezelfde dag of ouder */
+function metNotitie(lijst, n, plek) {
+  const l = lijstVan(lijst).slice();
+  let k = l.length;
+  if (plek >= 0) k = Math.min(plek, k); else while (k > 0 && geldigeDatum((l[k - 1] || {}).datum) > n.datum) k -= 1;
+  l.splice(k, 0, n);
+  return l;
+}
+/* Past wijzigingen toe op de inhoud van brein.json en zegt of er iets veranderde. Elke soort is zo gemaakt dat hij niets
+   doet als hij al is toegepast. Verdween het item waar je iets bij typte, dan komt je tekst in het postvak. */
 function pasToe(b, wijzigingen) {
-  let anders = false;
+  const voor = JSON.stringify(b);
+  const zoek = (id) => (id ? b.items.findIndex((it) => it && txt(it.id) === id) : -1);
+  const zet = (id, velden) => { const k = zoek(id); b.items[k] = metVelden(b.items[k], velden); };
+  const posten = (p) => { if (!lijstVan(b.postvak).some((x) => x && txt(x.id) === p.id)) b.postvak = lijstVan(b.postvak).concat(p); };
   wijzigingen.forEach((o) => {
-    if (o.op === 'zet') {
-      const k = b.items.findIndex((it) => it && txt(it.id) === o.id), it = b.items[k];
-      if (!it || Object.keys(o.velden).every((s) => (it[s] || '') === o.velden[s])) return;
-      b.items[k] = metVelden(it, o.velden);
-      anders = true;
-    } else if (o.op === 'post') {
-      const lijst = Array.isArray(b.postvak) ? b.postvak : [];
-      if (lijst.some((p) => p && txt(p.id) === o.post.id)) return;
-      b.postvak = lijst.concat(o.post);
-      anders = true;
-    } else if (o.op === 'postweg' && Array.isArray(b.postvak)) {
-      const over = b.postvak.filter((p) => !p || txt(p.id) !== o.id);
-      if (over.length === b.postvak.length) return;
+    const it = b.items[zoek(o.id)];
+    if (o.op === 'post') posten(o.post);
+    else if (o.op === 'postweg') {
+      const over = lijstVan(b.postvak).filter((p) => !p || txt(p.id) !== o.id);
       if (over.length) b.postvak = over; else delete b.postvak;
-      anders = true;
+    } else if (o.op === 'notitie') {
+      const bron = b.items[zoek(o.uit)], k = bron ? lijstVan(bron.notities).findIndex(zelfdeNotitie(o.notitie)) : -1;
+      if (o.uit ? k < 0 || (o.id && !it) : !it) { if (!o.uit) posten({ id: 'p-' + o.nr, datum: o.notitie.datum, tekst: o.notitie.tekst }); return; }
+      if (o.uit) zet(o.uit, { notities: zonder(bron.notities, k) });
+      if (it && !lijstVan(it.notities).some(zelfdeNotitie(o.notitie))) zet(o.id, { notities: metNotitie(it.notities, o.notitie, o.plek) });
+    } else if (o.op === 'verband') {
+      const ander = b.items[zoek(o.naar)], heen = it ? hoortbijVan(it).indexOf(o.naar) : -1, terug = ander ? hoortbijVan(ander).indexOf(o.id) : -1;
+      if (!o.weg) { if (it && ander && heen < 0 && terug < 0) zet(o.id, { hoortbij: hoortbijVan(it).concat(o.naar) }); return; }
+      if (heen >= 0) zet(o.id, { hoortbij: zonder(hoortbijVan(it), heen) });
+      if (terug >= 0) zet(o.naar, { hoortbij: zonder(hoortbijVan(ander), terug) });
+    } else if (!it) {
+      const t = o.op === 'waar' && !o.terug ? o.tekst : (o.op === 'stap' && o.nieuw && o.nieuw.tekst !== o.tekst ? o.nieuw.tekst : '');
+      if (t) posten({ id: 'p-' + o.nr, datum: o.dag || vandaag(), tekst: t });
+    } else if (o.op === 'zet') zet(o.id, o.velden);
+    else if (o.op === 'waar' && txt(it.waar) !== o.tekst) {
+      const velden = { waar: o.tekst, waarsinds: o.dag }, oud = { datum: echteDatum(it.waarsinds) || o.dag, tekst: txt(it.waar) };
+      const k = o.terug ? lijstVan(it.notities).findIndex(zelfdeNotitie(o.terug)) : -1;
+      if (k >= 0) velden.notities = zonder(it.notities, k);
+      else if (!o.terug && oud.tekst && !lijstVan(it.notities).some(zelfdeNotitie(oud))) velden.notities = metNotitie(it.notities, oud);
+      zet(o.id, velden);
+    } else if (o.op === 'stap') {
+      /* Vervangt de stap met deze tekst door een nieuwe, op dezelfde of een andere plek. Zonder tekst komt er een bij, zonder nieuwe gaat hij weg. */
+      const oud = stappenVan(it), nieuw = oud.slice(), k = oud.findIndex((s) => s.tekst === (o.tekst || o.nieuw.tekst));
+      if (o.tekst ? k < 0 : k >= 0 && !oud[k].klaar) return;
+      if (k >= 0) nieuw.splice(k, 1);
+      if (o.nieuw) nieuw.splice(o.plek >= 0 ? o.plek : (o.tekst ? k : nieuw.length), 0, o.nieuw);
+      if (JSON.stringify(nieuw) !== JSON.stringify(oud)) zet(o.id, { stappen: nieuw.length ? nieuw : '', volgende: '' });
     }
   });
-  if (anders) b.bijgewerkt = vandaag();
-  return anders;
+  if (JSON.stringify(b) === voor) return false;
+  b.bijgewerkt = vandaag();
+  return true;
 }
 /* Dezelfde opmaak als Claude gebruikt: elk item uitgeschreven, notities en takken op één regel. Zo blijft de geschiedenis leesbaar. */
 function alsTekst(b) {
@@ -1745,7 +1960,8 @@ function alsTekst(b) {
   const vorm = (v, rand, naam) => {
     if (enkel(v)) return JSON.stringify(v);
     const dieper = rand + '  ', lijst = Array.isArray(v), delen = Object.keys(v);
-    if (!delen.length) return lijst ? '[]' : '{}';
+    if (lijst && v.every(enkel)) return '[' + v.map((x) => JSON.stringify(x)).join(', ') + ']';
+    if (!delen.length) return '{}';
     const regels = delen.map((k) => {
       const x = v[k];
       if (!lijst) return JSON.stringify(k) + ': ' + vorm(x, dieper, k);
@@ -1757,8 +1973,9 @@ function alsTekst(b) {
   return vorm(b, '', '') + '\n';
 }
 function omschrijf(wijzigingen) {
-  const t = wijzigingen.map((o) => (o.op === 'zet' ? o.wat + ': ' + o.titel : (o.op === 'post' ? 'Postvak: nieuwe gedachte' : 'Postvak: gedachte weggehaald')));
-  return (t.length > 3 ? t.length + ' wijzigingen' : t.join(', ')) + ' (vanuit de app)';
+  const t = wijzigingen.map((o) => (o.wat ? o.wat + ': ' + o.titel : (o.op === 'post' ? 'Postvak: nieuwe gedachte' : 'Postvak: gedachte weggehaald')));
+  const uniek = t.filter((x, i) => t.indexOf(x) === i);
+  return (uniek.length > 3 ? t.length + ' wijzigingen' : uniek.join(', ')) + ' (vanuit de app)';
 }
 function schrijf(i, wijzigingen, poging) {
   return haal(i, true).then((v) => {
@@ -1804,22 +2021,28 @@ function verstuur() {
     if (!schrijfFout) verstuur();
   });
 }
-function wijzig(o) {
-  o.nr = nummer();
-  o.van = adres(inst);
+function wijzig(wat) {
+  const nieuw = [].concat(wat);
+  nieuw.forEach((o) => { o.nr = nummer(); o.van = adres(inst); });
   /* Een nieuwe keuze voor dezelfde velden vervangt de vorige die nog wacht */
-  const oud = (x) => x.van === o.van && ((o.op === 'zet' && x.op === 'zet' && x.id === o.id && Object.keys(x.velden).every((s) => o.velden[s] !== undefined)) || (o.op === 'postweg' && x.op === 'post' && x.post.id === o.id));
-  const bewaard = zetRij(rij().filter((x) => !oud(x)).concat(o));
+  const oud = (x) => nieuw.some((o) => x.van === o.van && ((o.op === 'zet' && x.op === 'zet' && x.id === o.id && Object.keys(x.velden).every((s) => o.velden[s] !== undefined)) || (o.op === 'postweg' && x.op === 'post' && x.post.id === o.id)));
+  const bewaard = zetRij(rij().filter((x) => !oud(x)).concat(nieuw));
   if (!bewaard) { toast('Dit apparaat kan niets bewaren, dus er is niets gewijzigd. Is de opslag vol?'); return false; }
   toon(basis, 'eigen');
   verstuur();
   return true;
 }
-/* Zet velden van een item, met een knop om het terug te draaien */
+/* Wijzigt iets bij een item, met een knop om het terug te draaien. Heen en terug zijn een wijziging, of een lijst. */
+function doe(it, wat, heen, terug, melding) {
+  const bij = (w, l) => [].concat(l).map((o) => Object.assign({ id: it.id, wat: w, titel: it.titel }, o));
+  const gelukt = wijzig(bij(wat, heen));
+  if (gelukt) toast(melding, 'Ongedaan maken', () => { if (kanSchrijven()) wijzig(bij('Ongedaan gemaakt', terug)); });
+  return gelukt;
+}
 function zetVelden(it, velden, wat, melding) {
-  const oud = {}, zet = (v, w) => wijzig({ op: 'zet', id: it.id, velden: v, wat: w, titel: it.titel });
-  Object.keys(velden).forEach((s) => { oud[s] = it[s] || ''; });
-  if (zet(velden, wat)) toast(melding, 'Ongedaan maken', () => { if (kanSchrijven()) zet(oud, 'Ongedaan gemaakt'); });
+  const oud = {}, nu = byId[it.id] || it;
+  Object.keys(velden).forEach((s) => { oud[s] = nu[s] || ''; });
+  return doe(it, wat, { op: 'zet', velden: velden }, { op: 'zet', velden: oud }, melding);
 }
 function zetStatus(it, status) {
   const klaar = status === 'klaar';
@@ -1844,34 +2067,58 @@ function antwoord(it, keus, dag) {
   }
 }
 document.addEventListener('click', (e) => {
-  const b = e.target.closest ? e.target.closest('[data-klaar], [data-aanvul], [data-weg], [data-antwoord]') : null;
+  const b = e.target.closest ? e.target.closest('[data-klaar], [data-aanvul], [data-weg], [data-antwoord], [data-kies], [data-stap]') : null;
   if (!b || !kanSchrijven()) return;
-  const id = b.getAttribute('data-klaar') || b.getAttribute('data-aanvul') || b.getAttribute('data-id'), keus = b.getAttribute('data-antwoord');
-  if (keus) { if (byId[id]) { if (keus === 'later') openLater(byId[id]); else antwoord(byId[id], keus); } }
-  else if (b.hasAttribute('data-weg')) { if (wijzig({ op: 'postweg', id: b.getAttribute('data-weg') })) toast('Weggehaald.'); }
-  else if (b.hasAttribute('data-aanvul')) openInvoer(id);
-  else if (byId[id]) zetStatus(byId[id], byId[id].status !== 'klaar' ? 'klaar' : (byId[id].tak === 'projecten' ? 'loopt' : ''));
+  if (b.hasAttribute('data-weg')) { if (wijzig({ op: 'postweg', id: b.getAttribute('data-weg') })) toast('Weggehaald.'); return; }
+  const it = byId[b.getAttribute('data-klaar') || b.getAttribute('data-aanvul') || b.getAttribute('data-id')], keus = b.getAttribute('data-antwoord');
+  if (!it) return;
+  /* Op de pc staat het eerste item vanzelf open. Wie daar iets wijzigt, houdt dat item voor zich, ook als de lijst verandert. */
+  if ($('d-body').contains(b) && !/\//.test(location.hash)) history.replaceState(null, '', '#' + ui.view + '/' + encodeURIComponent(it.id));
+  if (keus === 'later') openLater(it, (dag) => antwoord(it, 'later', dag));
+  else if (keus) antwoord(it, keus);
+  else if (b.hasAttribute('data-kies')) KIES[b.getAttribute('data-kies')](it, b);
+  else if (b.hasAttribute('data-stap')) tikStap(it, +b.getAttribute('data-stap'), b.hasAttribute('data-meer'));
+  else if (b.hasAttribute('data-aanvul')) openInvoer('notitie', it);
+  else zetStatus(it, it.status !== 'klaar' ? 'klaar' : (it.tak === 'projecten' ? 'loopt' : ''));
 });
 
-/* Een gedachte typen. Wat je typt blijft bewaard, ook als je de app sluit voordat je op Bewaar tikt. */
+/* Iets typen: een nieuwe gedachte, een notitie, waar je nu staat of een stap. Wat je typt blijft bewaard, ook als je de app sluit voordat
+   je op Bewaar tikt. Een nieuwe gedachte gaat naar het postvak, de rest staat meteen op zijn plek. */
 const nsheet = $('nsheet');
-let invoerBij = '', nterug = null;
+const INVOER = {
+  nieuw: ['Nieuwe gedachte', 'Wat wil je onthouden?', 'Claude deelt dit in bij projecten, ideeën, gedachten of taken. Tot die tijd staat het bovenaan in Stroom.'],
+  notitie: ['Aanvullen: ', 'Wat wil je erbij zetten?', 'Staat meteen bij de notities.'],
+  waar: ['Waar sta ik: ', 'Waar sta je nu?', 'De tekst van nu gaat naar de notities.'],
+  stap: ['Stap erbij: ', 'Wat moet er gebeuren?', 'Elke regel wordt een eigen stap.'],
+  staptekst: ['Stap wijzigen: ', 'Wat moet er gebeuren?', '']
+};
+let invoer = { soort: 'nieuw', id: '', sleutel: '-', stap: null }, nterug = null;
 const concepten = () => { const c = store.get(KEY_CONCEPT); return c && typeof c === 'object' && !Array.isArray(c) ? c : {}; };
 function zetConcept(t) {
-  const c = concepten(), k = invoerBij || '-';
-  if (t.trim()) c[k] = t; else delete c[k];
+  const c = concepten(), k = invoer.sleutel;
+  if (t.trim() && !invoer.stap) c[k] = t; else delete c[k];
   if (Object.keys(c).length) store.set(KEY_CONCEPT, c); else store.del(KEY_CONCEPT);
   $('n-bewaar').disabled = !t.trim();
 }
-function openInvoer(bij) {
-  const it = bij ? byId[bij] : null;
-  invoerBij = it ? it.id : '';
+const zetClaude = (aan) => {
+  $('n-claude').setAttribute('aria-checked', String(aan));
+  $('n-uitleg').textContent = aan ? 'Claude verwerkt dit. Tot die tijd staat het bovenaan bij de notities.' : INVOER[invoer.soort][2];
+};
+function openInvoer(soort, it, stap) {
+  const s = it ? soort : 'nieuw', t = INVOER[s];
+  invoer = { soort: s, id: it ? it.id : '', sleutel: !it ? '-' : (s === 'notitie' ? it.id : s + ':' + it.id), stap: stap || null };
   nterug = document.activeElement;
-  $('nsheet-t').textContent = it ? 'Aanvullen: ' + it.titel : 'Nieuwe gedachte';
-  $('n-tekst').placeholder = it ? 'Wat wil je erbij zetten?' : 'Wat wil je onthouden?';
-  $('n-uitleg').textContent = it ? 'Claude verwerkt dit bij ' + it.titel + '. Je kunt ook een datum noemen, zoals: herinner me donderdag.' : 'Claude deelt dit in bij projecten, ideeën, gedachten of taken. Tot die tijd staat het bovenaan in Stroom.';
-  $('n-tekst').value = concepten()[invoerBij || '-'] || '';
+  $('nsheet-t').textContent = t[0] + (it ? it.titel : '');
+  $('n-tekst').placeholder = t[1];
+  $('n-tekst').value = stap ? stap.tekst : concepten()[invoer.sleutel] || '';
   $('n-bewaar').disabled = !$('n-tekst').value.trim();
+  $('r-claude').hidden = s !== 'notitie';
+  zetClaude(false);
+  const oud = s === 'waar' ? it.waar : '';
+  $('n-uitleg').hidden = !t[2] || (s === 'waar' && !oud);
+  $('n-oud').hidden = !oud;
+  $('n-oudkop').textContent = 'Nu' + (oud && it.waarsinds ? ', sinds ' + datum(it.waarsinds, true) : '');
+  $('n-oudtekst').textContent = oud;
   nsheet.hidden = false;
   /* Meteen, niet later: anders opent de iPhone het toetsenbord niet */
   $('n-tekst').focus();
@@ -1882,32 +2129,64 @@ function sluitInvoer() {
 }
 $('plus').addEventListener('click', () => openInvoer());
 $('s-nieuw').addEventListener('click', () => openInvoer());
+$('n-claude').addEventListener('click', () => { invoer.gekozen = true; zetClaude($('n-claude').getAttribute('aria-checked') !== 'true'); });
+$('n-over').addEventListener('click', () => { $('n-tekst').value = $('n-oudtekst').textContent; zetConcept($('n-tekst').value); $('n-tekst').focus(); });
 $('n-sluit').addEventListener('click', sluitInvoer);
-$('n-tekst').addEventListener('input', () => zetConcept($('n-tekst').value));
+$('n-tekst').addEventListener('input', () => {
+  const t = $('n-tekst').value;
+  zetConcept(t);
+  /* Begint een zin met Herinner me of Claude, dan is het voor Claude. De schakelaar gaat zichtbaar om, en je kunt hem terugzetten. */
+  if (invoer.soort === 'notitie' && !invoer.gekozen && /(^|[.,;:!?\n]\s*)(herinner (me|mij)|claude)\b/i.test(t)) zetClaude(true);
+});
 $('n-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const t = $('n-tekst').value.trim();
-  if (!t || !kanSchrijven()) return;
-  const p = { id: 'p-' + nummer(), datum: vandaag(), tekst: t };
-  if (invoerBij) p.bij = invoerBij;
-  if (!wijzig({ op: 'post', post: p })) return;
+  if (!t || !kanSchrijven() || !bewaarInvoer(t, byId[invoer.id])) return;
   zetConcept('');
   sluitInvoer();
-  toast(p.bij ? 'Bewaard. Claude verwerkt het.' : 'Bewaard. Claude deelt het in.');
 });
+/* Zegt of het bewaard is. Zo niet, dan blijft het blad open met je tekst erin. Verdween het item intussen, dan is het een losse gedachte. */
+function bewaarInvoer(t, it) {
+  const s = invoer.soort, dag = vandaag(), naarClaude = !it || $('n-claude').getAttribute('aria-checked') === 'true';
+  if (naarClaude) {
+    const p = { id: 'p-' + nummer(), datum: dag, tekst: t };
+    if (it) p.bij = it.id;
+    if (!wijzig({ op: 'post', post: p })) return false;
+    toast(it ? 'Bewaard. Claude verwerkt het.' : 'Bewaard. Claude deelt het in.');
+    return true;
+  }
+  /* Staat iets er al, dan verandert er niets. Ongedaan maken zou anders weghalen wat er al stond. */
+  const alEr = () => { toast('Dat staat er al.'); return true; }, staatEr = (n) => it.notities.some(zelfdeNotitie(n));
+  if (s === 'notitie') {
+    const n = { datum: dag, tekst: t };
+    return staatEr(n) ? alEr() : doe(it, 'Notitie', { op: 'notitie', notitie: n }, { op: 'notitie', id: '', uit: it.id, notitie: n }, 'Staat bij de notities.');
+  }
+  if (s === 'waar') {
+    if (t === it.waar) return true;
+    const n = { datum: it.waarsinds || dag, tekst: it.waar };
+    return doe(it, 'Waar sta ik', { op: 'waar', tekst: t, dag: dag }, { op: 'waar', tekst: it.waar, dag: it.waarsinds, terug: staatEr(n) ? {} : n }, it.waar ? 'Bijgewerkt. De vorige tekst staat bij de notities.' : 'Bijgewerkt.');
+  }
+  const plekVanStap = (r) => it.stappen.findIndex((x) => x.tekst === r);
+  if (invoer.stap) {
+    const oud = invoer.stap, nieuw = Object.assign({}, oud, { tekst: t.split('\n').map(txt).filter(Boolean).join(' ') });
+    if (nieuw.tekst === oud.tekst) return true;
+    return plekVanStap(nieuw.tekst) >= 0 ? alEr() : doe(it, 'Stap gewijzigd', { op: 'stap', tekst: oud.tekst, nieuw: nieuw }, { op: 'stap', tekst: nieuw.tekst, nieuw: oud }, 'Stap gewijzigd.');
+  }
+  /* Een stap die al klaar was, gaat weer open */
+  const regels = t.split('\n').map(txt).filter((r, k, l) => { const s = it.stappen[plekVanStap(r)]; return r && l.indexOf(r) === k && !(s && !s.klaar); });
+  if (!regels.length) return alEr();
+  return doe(it, 'Stap erbij', regels.map((r) => ({ op: 'stap', tekst: '', nieuw: { tekst: r } })), regels.map((r) => { const k = plekVanStap(r); return { op: 'stap', tekst: r, nieuw: k < 0 ? null : it.stappen[k], plek: k }; }).sort((a, b) => a.plek - b.plek),
+    regels.length > 1 ? regels.length + ' stappen erbij.' : 'Stap erbij.');
+}
 nsheet.addEventListener('click', (e) => { if (e.target === nsheet) sluitInvoer(); });
 nsheet.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { e.preventDefault(); sluitInvoer(); return; }
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('n-form').requestSubmit(); return; }
-  if (e.key !== 'Tab') return;
-  const eerste = $('n-tekst'), laatste = $('n-sluit');
-  if (e.shiftKey && document.activeElement === eerste) { e.preventDefault(); laatste.focus(); }
-  else if (!e.shiftKey && document.activeElement === laatste) { e.preventDefault(); eerste.focus(); }
+  binnenBlad(e, $('n-form'), sluitInvoer);
 });
 
-/* Later terugzien: kies een dag. Op die dag staat het bovenaan bij Aan de beurt. */
+/* Een dag kiezen: later terugzien of een uiterste datum */
 const tsheet = $('tsheet'), DAGEN = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
-let laterBij = '', tterug = null;
+let tkies = null, tmin = '', tterug = null;
 function laterOpties() {
   const d = new Date(), dag = d.getDay(), j = d.getFullYear(), m = d.getMonth();
   /* Hoeveel dagen tot de eerste zaterdag of maandag, maar nooit morgen: die staat er al */
@@ -1915,32 +2194,164 @@ function laterOpties() {
   const maand = new Date(j, m + 1, Math.min(d.getDate(), new Date(j, m + 2, 0).getDate()));
   return [['Morgen', overDagen(1)], [dag > 0 && dag < 5 ? 'Dit weekend' : 'Volgend weekend', overDagen(tot(6))], ['Volgende week', overDagen(tot(1))], ['Volgende maand', dagTekst(maand)]].sort((a, b) => (a[1] < b[1] ? -1 : 1));
 }
+function deadlineOpties() {
+  const d = new Date(), zo = (7 - d.getDay()) % 7, dagen = {};
+  return [['Vandaag', vandaag()], ['Deze week', overDagen(zo)], ['Volgende week', overDagen(zo + 7)], ['Deze maand', dagTekst(new Date(d.getFullYear(), d.getMonth() + 1, 0))]]
+    .filter((o) => !dagen[o[1]] && (dagen[o[1]] = true)).sort((a, b) => (a[1] < b[1] ? -1 : 1));
+}
 const kortWeekdag = (s) => DAGEN[new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)).getDay()] + ' ' + datum(s, true);
-function openLater(it) {
-  laterBij = it.id;
+function openDag(o) {
+  tkies = o.kies; tmin = o.min;
   tterug = document.activeElement;
-  $('t-wat').textContent = it.titel;
-  $('t-opties').innerHTML = laterOpties().map((o) => '<button type="button" class="optie" data-dag="' + o[1] + '">' + o[0] + '<span>' + kortWeekdag(o[1]) + '</span></button>').join('');
-  $('t-datum').min = overDagen(1);
-  $('t-datum').value = overDagen(14);
+  $('tsheet-t').textContent = o.titel;
+  $('t-wat').textContent = o.wat;
+  $('t-opties').innerHTML = o.opties.map((x) => '<button type="button" class="optie" data-dag="' + x[1] + '">' + x[0] + '<span>' + kortWeekdag(x[1]) + '</span></button>').join('');
+  $('t-datum').min = o.min;
+  $('t-datum').value = o.nu || overDagen(14);
+  $('t-leeg').hidden = !o.nu;
   tsheet.hidden = false;
   setTimeout(() => { $('tpanel').focus({ preventScroll: true }); }, 30);
 }
+/* Op die dag staat het bovenaan bij Aan de beurt */
+const openLater = (it, kies) => openDag({ titel: 'Later terugzien', wat: isProject(it) ? punt(it.titel) + ' Tot die dag staat het bij Wacht nog.' : it.titel, opties: laterOpties(), min: overDagen(1), nu: kies ? '' : (wachtNog(it) ? it.herinner : ''),
+  kies: kies || ((dag) => zetVelden(it, { herinner: dag }, 'Later terugzien', dag ? 'Komt terug op ' + dagLabel(dag) + '.' : 'Komt niet meer op een dag terug.')) });
+const openDeadline = (it) => openDag({ titel: 'Uiterste datum', wat: it.titel, opties: deadlineOpties(), min: vandaag(), nu: it.deadline,
+  kies: (dag) => zetVelden(it, { deadline: dag }, 'Uiterste datum', dag ? 'Uiterlijk ' + dagLabel(dag) + '.' : 'Heeft geen uiterste datum meer.') });
 function sluitLater() {
   tsheet.hidden = true;
   if (tterug && tterug.focus && document.contains(tterug)) tterug.focus({ preventScroll: true });
 }
 function kiesDag(dag) {
-  const it = byId[laterBij];
-  if (!it || !kanSchrijven() || !echteDatum(dag) || dagenTot(dag) < 1) return;
+  if (!kanSchrijven() || (dag && (!echteDatum(dag) || dag < tmin))) return;
   sluitLater();
-  antwoord(it, 'later', dag);
+  tkies(dag);
 }
 $('t-opties').addEventListener('click', (e) => { const b = e.target.closest ? e.target.closest('[data-dag]') : null; if (b) kiesDag(b.getAttribute('data-dag')); });
-$('t-form').addEventListener('submit', (e) => { e.preventDefault(); kiesDag($('t-datum').value); });
+$('t-form').addEventListener('submit', (e) => { e.preventDefault(); if ($('t-datum').value) kiesDag($('t-datum').value); });
+$('t-leeg').addEventListener('click', () => kiesDag(''));
 $('t-sluit').addEventListener('click', sluitLater);
 tsheet.addEventListener('click', (e) => { if (e.target === tsheet) sluitLater(); });
 tsheet.addEventListener('keydown', (e) => binnenBlad(e, $('tpanel'), sluitLater));
+
+/* Een keuze maken: een blad met opties, met zoeken erbij als het er veel kunnen zijn */
+const osheet = $('osheet');
+let okeuze = null, oterug = null;
+function toonOpties() {
+  const w = woorden($('o-zoek').value), lijst = okeuze.opties.filter((x) => { const t = norm(x.naam); return w.every((y) => t.indexOf(y) >= 0); });
+  $('o-lijst').innerHTML = lijst.map((x) => '<button type="button" class="optie' + (x.klas ? ' ' + x.klas : '') + '" data-w="' + esc(x.w) + '"' + (x.aan === undefined ? '' : ' aria-pressed="' + x.aan + '"') + '><span class="olinks"><span class="onaam">' +
+    (x.kleur ? '<span class="dot" aria-hidden="true" style="background:' + x.kleur + '"></span>' : '') + esc(x.naam) + '</span>' + (x.uitleg ? '<span class="ouit">' + esc(x.uitleg) + '</span>' : '') + (x.klas === 'voorstel' ? '<span class="ovan">Voorstel van Claude</span>' : '') + '</span>' + (x.aan ? VINK : '') + '</button>').join('') || leeg('Niets gevonden.');
+}
+function openKeuze(o) {
+  okeuze = o;
+  oterug = document.activeElement;
+  $('osheet-t').textContent = o.titel;
+  $('o-wat').innerHTML = metLinks(o.wat);
+  $('o-zoekrij').hidden = !o.zoek;
+  $('o-zoek').value = '';
+  $('o-lijst').className = o.zoek ? 'zoekt' : o.vorm || '';
+  /* Met een zoekveld staat het blad bovenaan, zodat het toetsenbord van een telefoon het veld niet bedekt */
+  osheet.classList.toggle('boven', !!o.zoek);
+  toonOpties();
+  osheet.hidden = false;
+  $('opanel').scrollTop = $('o-lijst').scrollTop = 0;
+  setTimeout(() => { $(o.zoek && metMuis() ? 'o-zoek' : 'opanel').focus({ preventScroll: true }); }, 30);
+}
+/* Met een muis kun je meteen typen. Op een telefoon zou het toetsenbord de lijst bedekken. */
+const metMuis = () => !!window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+function sluitKeuze() {
+  osheet.hidden = true;
+  if (oterug && oterug.focus && document.contains(oterug)) oterug.focus({ preventScroll: true });
+}
+$('o-lijst').addEventListener('click', (e) => {
+  const b = e.target.closest ? e.target.closest('[data-w]') : null, o = okeuze;
+  if (!b || !kanSchrijven()) return;
+  sluitKeuze();
+  o.kies(b.getAttribute('data-w'));
+});
+$('o-zoek').addEventListener('input', toonOpties);
+$('o-zoek').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const l = $('o-lijst').querySelectorAll('[data-w]');
+  if (l.length && $('o-zoek').value.trim() && (l.length === 1 || metMuis())) l[0].click(); else $('o-zoek').blur();
+});
+$('o-sluit').addEventListener('click', sluitKeuze);
+osheet.addEventListener('click', (e) => { if (e.target === osheet) sluitKeuze(); });
+osheet.addEventListener('keydown', (e) => binnenBlad(e, $('opanel'), sluitKeuze));
+
+/* Wat de knoppen op een pagina doen */
+const SOORT_UITLEG = { projecten: 'Hier werk je aan, voor de lol', ideeen: 'Wil je misschien doen of maken', gedachten: 'Een overpeinzing of inzicht', 'te-doen': 'Moet je nog doen of beslissen' };
+const PLEK_UITLEG = { 'nu-doen': 'Urgent en belangrijk', inplannen: 'Belangrijk, niet urgent', afhandelen: 'Urgent, niet belangrijk', later: 'Geen van beide' };
+const MOEITE_UITLEG = { klein: 'Makkelijk, hooguit een half uur', middel: 'Wat lastiger, een half uur tot een paar uur', groot: 'Lastig, meer dan een paar uur of meerdere keren' };
+const STATUS_UITLEG = { loopt: 'Hier ben je mee bezig', stil: 'Ligt even; staat bij Stil', klaar: 'Afgerond; staat bij Klaar' };
+/* Een andere soort. Wat alleen bij de oude soort past, gaat weg; Ongedaan maken zet het terug. */
+function verhuis(it, tak) {
+  const velden = { tak: tak };
+  if (isTaak(it)) ['matrix', 'voorstel', 'moeite', 'deadline'].forEach((s) => { velden[s] = ''; });
+  if (isIdee(it)) velden.vast = '';
+  if (it.status !== 'klaar') velden.status = tak === 'projecten' ? it.status || 'loopt' : '';
+  if (tak !== it.tak) zetVelden(it, velden, 'Soort', SOORT[tak] ? 'Is nu een ' + SOORT[tak].toLowerCase() + '.' : 'Staat nu bij ' + takById[tak].naam + '.');
+}
+const kiesSoort = (it, titel) => openKeuze({ titel: titel, wat: it.titel, kies: (w) => verhuis(it, w),
+  opties: takken.map((t) => ({ w: t.id, naam: SOORT[t.id] || t.naam, uitleg: SOORT_UITLEG[t.id], kleur: t.kleur, aan: t.id === it.tak })) });
+/* Een item kiezen. Bovenaan staat wat woorden deelt met dit item, dan wat het laatst veranderde. */
+const GEWOON = 'voor naar over door niet maar deze waar meer moet'.split(' ');
+function kiesItem(it, titel, wat, tekst, gekozen, kies) {
+  const lang = (s) => norm(s).split(/[^a-z0-9]+/).filter((x) => x.length > 3 && GEWOON.indexOf(x) < 0), mijn = lang(tekst), score = {};
+  const lijst = items.filter((x) => x !== it);
+  lijst.forEach((x) => { score[x.id] = lang(x.titel).filter((w) => mijn.some((y) => y.indexOf(w) >= 0 || w.indexOf(y) >= 0)).length; });
+  const voor = (x) => (gekozen.indexOf(x) >= 0 ? 1000 : 0) - (x.status === 'klaar' ? 100 : 0) + score[x.id];
+  openKeuze({ titel: titel, wat: wat, zoek: true, kies: (w) => { if (byId[w]) kies(byId[w]); },
+    opties: lijst.sort((a, b) => voor(b) - voor(a) || opRecent(a, b)).map((x) => ({ w: x.id, naam: x.titel, uitleg: soortNaam(x) + (x.status === 'klaar' ? ', klaar' : ''), kleur: kleurVan(x), aan: gekozen.length ? gekozen.indexOf(x) >= 0 : undefined })) });
+}
+function verplaatsNotitie(it, n) {
+  const op = { op: 'notitie', notitie: { datum: n.datum, tekst: n.tekst } };
+  kiesItem(it, 'Verplaatsen', n.tekst, n.tekst, [], (x) => {
+    /* Stond hij daar al, dan blijft die staan als je dit terugdraait */
+    const alEr = x.notities.some(zelfdeNotitie(op.notitie));
+    doe(it, 'Notitie verplaatst', Object.assign({ id: x.id, uit: it.id }, op), Object.assign({ id: it.id, uit: alEr ? '' : x.id, plek: n.i }, op), punt('Staat nu bij ' + x.titel));
+  });
+}
+const KIES = {
+  soort: (it) => kiesSoort(it, 'Soort'),
+  ja: (it) => zetVelden(it, { matrix: it.voorstel, voorstel: '' }, 'Plek', 'Plek: ' + MATRIX[it.voorstel].naam + '.'),
+  matrix: (it) => openKeuze({ titel: 'Plek in de matrix', wat: it.titel, vorm: 'oplek', kies: (w) => zetVelden(it, { matrix: w, voorstel: '' }, 'Plek', w ? 'Plek: ' + MATRIX[w].naam + '.' : 'Heeft geen plek meer.'),
+    opties: Object.keys(MATRIX).map((w) => ({ w: w, naam: MATRIX[w].naam, uitleg: PLEK_UITLEG[w], klas: it.voorstel === w ? 'voorstel' : '', aan: it.matrix === w })).concat(it.matrix ? { w: '', naam: 'Geen plek', klas: 'weg' } : []) }),
+  moeite: (it) => openKeuze({ titel: 'Moeite', wat: it.titel, kies: (w) => zetVelden(it, { moeite: w }, 'Moeite', 'Moeite: ' + WERK[w].toLowerCase() + '.'),
+    opties: Object.keys(MOEITE).map((w) => ({ w: w, naam: WERK[w], uitleg: MOEITE_UITLEG[w], aan: it.moeite === w })) }),
+  status: (it) => openKeuze({ titel: 'Hoe staat het ervoor?', wat: it.titel, opties: Object.keys(STATUS).map((w) => ({ w: w, naam: STATUS[w].naam, uitleg: STATUS_UITLEG[w], kleur: DOT[w], aan: statusVan(it) === w })),
+    kies: (w) => { if (w === 'klaar') zetStatus(it, w); else if (w !== statusVan(it)) zetVelden(it, { status: w }, STATUS[w].naam, w === 'stil' ? 'Ligt nu stil' + (vk.verberg ? ' en is verborgen.' : '. Staat bij Stil.') : 'Loopt weer.'); } }),
+  vast: (it) => zetVelden(it, { vast: it.vast ? '' : true }, it.vast ? 'Losgemaakt' : 'Vastgezet', it.vast ? 'Staat niet meer vast.' : 'Staat nu bovenaan bij Ideeën.'),
+  deadline: (it) => openDeadline(it),
+  herinner: (it) => openLater(it),
+  waar: (it) => openInvoer('waar', it),
+  staperbij: (it) => openInvoer('stap', it),
+  verband: (it) => kiesItem(it, 'Hoort bij', verbandenVan(it).length ? punt(it.titel) + ' Tik op iets met een vinkje om het los te maken.' : it.titel, [it.titel, it.tekst].concat(it.notities.map((n) => n.tekst)).join(' '), verbandenVan(it), (x) => {
+    const weg = verbandenVan(it).indexOf(x) >= 0;
+    doe(it, weg ? 'Verband weg' : 'Verband', { op: 'verband', naar: x.id, weg: weg }, { op: 'verband', naar: x.id, weg: !weg }, punt((weg ? 'Hoort niet meer bij ' : 'Hoort nu bij ') + x.titel));
+  }),
+  /* In Stroom: iets nieuws krijgt een andere soort, een notitie gaat naar een ander item */
+  verplaats: (it, b) => {
+    const dag = b.getAttribute('data-dag'), l = it.notities.filter((n) => n.datum === dag);
+    if (b.hasAttribute('data-nieuw')) kiesSoort(it, 'Verplaatsen');
+    else if (l.length === 1) verplaatsNotitie(it, l[0]);
+    else openKeuze({ titel: 'Welke notitie?', wat: it.titel, opties: l.map((n, i) => ({ w: String(i), naam: n.tekst, klas: 'lang' })), kies: (w) => verplaatsNotitie(it, l[+w]) });
+  }
+};
+/* Een tik op het rondje zet een stap op klaar of weer open. Een tik op de tekst geeft de andere mogelijkheden. */
+function tikStap(it, k, meer) {
+  const s = it.stappen[k], open = it.stappen.findIndex((x) => !x.klaar);
+  if (!s) return;
+  if (!meer) {
+    doe(it, s.klaar ? 'Stap weer open' : 'Stap klaar', { op: 'stap', tekst: s.tekst, nieuw: s.klaar ? { tekst: s.tekst } : { tekst: s.tekst, klaar: vandaag() } }, { op: 'stap', tekst: s.tekst, nieuw: s }, s.klaar ? 'Stap staat weer open.' : 'Stap klaar.');
+    return;
+  }
+  openKeuze({ titel: 'Stap', wat: s.tekst, opties: (s.klaar || k === open ? [] : [{ w: 'eerst', naam: 'Als eerste doen', uitleg: 'Wordt je volgende stap' }]).concat({ w: 'tekst', naam: 'Tekst wijzigen' }, { w: 'weg', naam: 'Weghalen' }), kies: (w) => {
+    if (w === 'tekst') openInvoer('staptekst', it, s);
+    else if (w === 'weg') doe(it, 'Stap weggehaald', { op: 'stap', tekst: s.tekst, nieuw: null }, { op: 'stap', tekst: '', nieuw: s, plek: k }, 'Stap weggehaald.');
+    else doe(it, 'Stap eerst', { op: 'stap', tekst: s.tekst, nieuw: s, plek: open }, { op: 'stap', tekst: s.tekst, nieuw: s, plek: k }, 'Dit is nu je volgende stap.');
+  } });
+}
 
 let terug = null;
 const bericht = (m, ok) => { const e = $('f-msg'); e.textContent = m || ''; e.className = ok ? 'msg ok' : 'msg'; };

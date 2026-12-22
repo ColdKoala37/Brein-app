@@ -51,14 +51,33 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_ongedaan_blijft_als_versturen_mislukt` | Ongedaan maken blijft in beeld als versturen mislukt |
 | `test_klaar_bij_project_en_gedachte` | Klaar bij een project, idee of gedachte, en terug naar de vorige status |
 | `test_gedachte_invoeren_en_weghalen` | Een gedachte komt in het postvak en is weg te halen; vreemde tekens blijven tekst |
-| `test_aanvullen_bij_een_item` | Aanvullen bij een item, tot Claude het verwerkt |
+| `test_keuzes_per_soort` | De knoppen onder de titel: alleen wat bij de soort past, groot genoeg voor een vinger |
+| `test_keuzes_bij_een_taak` | Plek, moeite, uiterste datum en later terugzien: kiezen en weghalen |
+| `test_voorstel_van_claude` | Een voorstel bevestigen in de lijst, op de pagina en in Stroom, of iets anders kiezen |
+| `test_andere_soort` | Een andere soort: wat vervalt, wat blijft, en terug |
+| `test_project_stil_en_klaar` | Een project op Stil, Loopt of Klaar |
+| `test_aanvullen_wordt_een_notitie` | Aanvullen staat meteen bij de notities, ook als je twee keer hetzelfde typt |
+| `test_aanvullen_voor_claude` | De schakelaar voor Claude, en wanneer hij vanzelf omgaat |
+| `test_notitie_bij_een_item_dat_verdween` | Verdween het item intussen, dan wacht je tekst in het postvak |
+| `test_verplaatsen_in_stroom` | Iets nieuws naar een andere soort, een notitie naar een ander item |
+| `test_verband_aan_twee_kanten` | Hoort bij: toevoegen, volgen en losmaken vanaf beide kanten |
+| `test_verband_op_de_kaart` | De stippellijn op de kaart, en alle open stappen |
+| `test_stappen` | Stappen afvinken, toevoegen, eerst doen, wijzigen, weghalen en terug |
+| `test_oud_vak_volgende_wordt_een_stap` | Een los veld `volgende` telt als eerste stap en gaat niet verloren |
+| `test_waar_sta_ik_bijwerken` | Een nieuwe stand; de oude gaat met zijn eigen datum naar de notities |
+| `test_project_wacht_nog` | Een project met een datum in de toekomst staat onderaan |
+| `test_nieuwe_wijzigingen_niet_dubbel` | Opnieuw versturen zet geen notitie, stap of verband dubbel neer |
+| `test_stappen_van_twee_kanten_tegelijk` | Wijzigt iemand anders tegelijk de stappen, dan geldt je tik voor de stap die je zag |
+| `test_opmaak_van_stappen_en_verbanden` | Stappen per regel en verbanden op één regel in `brein.json` |
+| `test_zoeken_in_alle_stappen` | Zoeken vindt ook latere stappen |
+| `test_pc_houdt_het_item_voor_je` | Op de pc blijft open wat je wijzigt, en kies je met het toetsenbord |
 | `test_schrijven_overschrijft_niets_van_een_ander` | Schrijft iemand tussendoor, dan blijven beide wijzigingen staan |
 | `test_zonder_internet_blijft_alles_bewaard` | Wijzigingen wachten op het apparaat en gaan later alsnog |
 | `test_antwoord_kwijt_geeft_niets_dubbel` | Opnieuw versturen zet niets dubbel neer |
 | `test_sleutel_die_alleen_mag_lezen` | Een sleutel zonder schrijfrecht: uitleg, en niets raakt kwijt |
 | `test_getypte_tekst_raakt_niet_kwijt` | Half getypte tekst overleeft opnieuw laden |
 | `test_opmaak_van_het_bestand_blijft` | De app houdt de opmaak van `brein.json` aan |
-| `test_voorbeeld_kun_je_niet_wijzigen` | In het voorbeeld zijn er geen knoppen om te wijzigen |
+| `test_voorbeeld_kun_je_niet_wijzigen` | In het voorbeeld zijn er geen knoppen om te wijzigen; stappen en verbanden zie je wel |
 | `test_volle_opslag_laat_je_tekst_staan` | Kan het apparaat niets bewaren, dan blijft je tekst staan |
 | `test_klaar_met_getal_als_id_en_eigen_tak` | Klaar bij een item in een eigen tak, met een getal als id |
 | `test_invoeren_op_de_pc` | Invoeren met de sneltoets op de pc |

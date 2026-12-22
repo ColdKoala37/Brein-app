@@ -173,6 +173,7 @@ def maak(browser):
         if github:
             ctx.route('https://api.github.com/**', github)
         pg = ctx.new_page()
+        pg.set_default_timeout(10000)
         fouten = []
         pg.on('pageerror', lambda e: fouten.append('Paginafout: ' + str(e)))
 
