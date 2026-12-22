@@ -285,7 +285,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <style>
 #toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:20;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1C1C1E;color:#F5F6F7;font-size:14px;line-height:20px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
-#toast.on.metknop{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 14px;pointer-events:auto}
+#toast.on.metknop{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 14px;text-align:left;pointer-events:auto}
 #toast button{flex:none;height:40px;padding:0 10px;border:0;background:transparent;color:#7CF29A;font-size:14px;font-weight:700;white-space:nowrap}
 .metplus #toast{bottom:calc(env(safe-area-inset-bottom) + 149px)}
 .breed #toast{bottom:24px}
@@ -361,7 +361,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 <p class="igroep">Weergave</p>
 <div class="irij"><span class="itxt"><span class="ititel" id="l-start">Startscherm</span><span class="isub">Welk tabblad opent als je Brein start</span></span><select id="v-start" class="iselect" aria-labelledby="l-start"><option value="laatst">Laatst geopend</option><option value="projecten">Projecten</option><option value="ideeen">Ideeën</option><option value="nu">Aan de beurt</option><option value="stroom">Stroom</option><option value="kaart">Kaart</option></select></div>
 <div class="irij stapel"><span class="itxt"><span class="ititel" id="l-tekst">Tekstgrootte</span><span class="isub">Voor de lijsten en de pagina's van projecten, ideeën en gedachten</span></span><div id="v-tekst" class="seg" role="group" aria-labelledby="l-tekst"><button type="button" data-w="klein" aria-pressed="false">Klein</button><button type="button" data-w="normaal" aria-pressed="true">Normaal</button><button type="button" data-w="groot" aria-pressed="false">Groot</button></div></div>
-<div class="irij"><span class="itxt"><span class="ititel" id="l-verberg">Stil en klaar verbergen</span><span class="isub">Stille projecten en alles wat klaar is, verdwijnen overal</span></span><button id="v-verberg" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-verberg"></button></div>
+<div class="irij"><span class="itxt"><span class="ititel" id="l-verberg">Stil en klaar verbergen</span><span class="isub">Stille projecten en alles wat klaar is, verdwijnen overal. Wat je vandaag afrondt, blijft tot morgen staan</span></span><button id="v-verberg" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-verberg"></button></div>
 <div class="irij"><span class="itxt"><span class="ititel" id="l-kalles">Kaart opent met alles open</span><span class="isub">Alle takken, projecten en notities staan meteen open</span></span><button id="v-kalles" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-kalles"></button></div>
 <div class="irij"><span class="itxt"><span class="ititel" id="l-wakker">Scherm aan laten</span><span class="isub" id="s-wakker">Je scherm gaat niet op slot zolang Brein openstaat</span></span><button id="v-wakker" class="schak" type="button" role="switch" aria-checked="false" aria-labelledby="l-wakker" aria-describedby="s-wakker"></button></div>
 <p class="igroep">Koppeling</p>
@@ -427,7 +427,7 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 
 <script>
 {
-const VERSIE = '2026.12.22.4';
+const VERSIE = '2026.12.22.5';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -487,7 +487,7 @@ const bewaarVk = () => store.set(KEY_VK, vk);
 const pasTekstToe = () => { app.classList.toggle('tklein', vk.tekst === 'klein'); app.classList.toggle('tgroot', vk.tekst === 'groot'); };
 pasTekstToe();
 
-let B = null, bron = '', sig = '', takken = [], items = [], byId = {}, takById = {}, verborgen = 0, terugblik = null, post = [];
+let B = null, bron = '', sig = '', takken = [], items = [], byId = {}, takById = {}, verborgen = 0, terugblik = null, post = [], afgerond = {};
 
 /* Taken en beslissingen uit de tak te-doen: plek in de matrix, moeite, uiterste datum en dag van terugzien */
 const TAAK = 'te-doen';
@@ -521,10 +521,11 @@ function prep(b) {
   const o = b.overzicht;
   terugblik = o && echteDatum(o.datum) && Array.isArray(o.terug) ? { datum: echteDatum(o.datum), terug: o.terug.filter(Boolean).map((t) => ({ id: txt(t.id), notitie: txt(t.notitie) })) } : null;
   post = (Array.isArray(b.postvak) ? b.postvak : []).filter((p) => p && txt(p.id) && txt(p.tekst)).map((p) => ({ id: txt(p.id), datum: geldigeDatum(p.datum), tekst: txt(p.tekst), bij: txt(p.bij) }));
+  afgerond = bron === 'eigen' ? pasAfgerond() : {};
   verborgen = 0;
   if (vk.verberg) {
     const voor = items.length;
-    items = items.filter((it) => !isRust(it));
+    items = items.filter((it) => !isRust(it) || afgerond[it.id]);
     verborgen = voor - items.length;
     byId = {};
     items.forEach((it) => { byId[it.id] = it; });
@@ -707,14 +708,28 @@ const herinnerd = (it) => { const n = it.herinner ? dagenTot(it.herinner) : 1; r
 const plekVan = (it) => (it.matrix ? MATRIX[it.matrix].plek : GEEN_PLEK);
 const opDeadline = (a, b) => { const x = a.deadline || '9999', y = b.deadline || '9999', p = a.sinds || '', q = b.sinds || ''; return x !== y ? (x < y ? -1 : 1) : (p !== q ? (p < q ? -1 : 1) : a.titel.localeCompare(b.titel, 'nl')); };
 const openTaken = () => items.filter((it) => isTaak(it) && it.status !== 'klaar');
+const haastig = (it) => (!!it.deadline && dagenTot(it.deadline) <= WEEK) || herinnerd(it);
+const plekNu = (it) => (haastig(it) ? Math.min(plekVan(it), 1) : plekVan(it));
+const opPlek = (a, b) => plekNu(a) - plekNu(b) || opDeadline(a, b);
+/* Wat je vandaag op dit apparaat op Klaar zette, of wat nog niet verstuurd is. Dat blijft tot morgen op zijn plek staan,
+   ook als je Stil en klaar verbergen aan hebt, zodat je een vergissing daar kunt terugdraaien. */
+const KEY_AFGEROND = 'brein.afgerond';
+const vandaagAfgerond = () => { const a = store.get(KEY_AFGEROND); return a && a.dag === vandaag() && Array.isArray(a.ids) ? a.ids : []; };
+function onthoudAfgerond(id, klaar) {
+  const ids = vandaagAfgerond().filter((x) => x !== id);
+  if (klaar) ids.push(id);
+  if (ids.length) store.set(KEY_AFGEROND, { dag: vandaag(), ids: ids }); else store.del(KEY_AFGEROND);
+}
+function pasAfgerond() {
+  const o = {};
+  vandaagAfgerond().concat(mijnRij().filter((x) => x.op === 'status' && x.status === 'klaar').map((x) => x.id)).forEach((id) => { o[id] = true; });
+  return o;
+}
+const pasKlaar = () => items.filter((it) => isTaak(it) && it.status === 'klaar' && afgerond[it.id]);
 function aanDeBeurt() {
-  const rij = [];
-  openTaken().forEach((it) => {
-    const haast = (!!it.deadline && dagenTot(it.deadline) <= WEEK) || herinnerd(it);
-    if (!haast && wachtNog(it)) return;
-    rij.push({ it: it, plek: haast ? Math.min(plekVan(it), 1) : plekVan(it) });
-  });
-  rij.sort((a, b) => a.plek - b.plek || opDeadline(a.it, b.it));
+  /* Wat je vandaag afvinkte telt mee alsof het nog open is. Zo verspringt de lijst niet onder je vinger. */
+  const klaar = pasKlaar();
+  const rij = openTaken().concat(klaar).filter((it) => haastig(it) || !wachtNog(it)).sort(opPlek).map((it) => ({ it: it, plek: plekNu(it) }));
   let over = BUDGET;
   const taken = rij.filter((x) => {
     const p = MOEITE[x.it.moeite || 'middel'].punten;
@@ -729,7 +744,8 @@ function aanDeBeurt() {
   const n = terugblik ? dagenTot(terugblik.datum) : 1;
   const terug = n > 0 || n < -WEEK ? [] : terugblik.terug.map((t) => ({ it: byId[t.id], notitie: t.notitie }))
     .filter((t) => t.it && t.it.status !== 'klaar' && (t.notitie ? t.it.notities.some((x) => x.tekst === t.notitie) : !al[t.it.id]));
-  return { taken: taken.map((x) => x.it), anders: anders, terug: terug, dringt: taken.filter((x) => x.plek <= 1).map((x) => x.it).concat(anders) };
+  const open = taken.filter((x) => x.it.status !== 'klaar');
+  return { taken: open.map((x) => x.it), lijst: taken.map((x) => x.it).concat(klaar.filter((it) => !al[it.id])).sort(opPlek), anders: anders, terug: terug, dringt: open.filter((x) => x.plek <= 1).map((x) => x.it).concat(anders) };
 }
 /* Het getal bij het tabblad telt alleen wat dringt en wat je nog niet zag. Wie het tabblad opent, heeft het gezien.
    Het komt terug als er iets nieuws dringt, een datum verandert, of de laatste dag eraan komt. */
@@ -763,7 +779,7 @@ function taakPillen(it) {
 const VINK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function taakKaart(it) {
   const k = kleurVan(it), rust = isRust(it);
-  const wanneerTerug = it.status === 'klaar' ? '' : (herinnerd(it) ? 'Herinnering van ' + datum(it.herinner, true) : (wachtNog(it) ? 'Komt terug op ' + datum(it.herinner, true) : ''));
+  const wanneerTerug = it.status === 'klaar' ? (afgerond[it.id] && ui.nfilter !== 'klaar' && kanSchrijven() ? 'Tik op het rondje om terug te zetten' : '') : (herinnerd(it) ? 'Herinnering van ' + datum(it.herinner, true) : (wachtNog(it) ? 'Komt terug op ' + datum(it.herinner, true) : ''));
   const pillen = taakPillen(it);
   const kaart = '<a class="pk' + (rust ? ' rust' : '') + (ui.sel === it.id ? ' sel' : '') + '" href="#nu/' + encodeURIComponent(it.id) + '" style="border-color:' + (rust ? '#4A4A4F' : rgba(k, 0.35)) + '">' +
     '<span class="titel" style="flex:none;color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</span>' +
@@ -780,7 +796,7 @@ function terugKaart(it, label, tekst) {
 }
 function nuHtml() {
   if (ui.nfilter === 'alles') {
-    const open = openTaken().sort(opDeadline);
+    const open = openTaken().concat(pasKlaar()).sort(opDeadline);
     if (!open.length) return leeg('Geen open taken.');
     return Object.keys(MATRIX).concat('').map((m) => {
       const r = open.filter((it) => it.matrix === m);
@@ -789,14 +805,14 @@ function nuHtml() {
   }
   if (ui.nfilter === 'klaar') {
     const af = items.filter((it) => isTaak(it) && it.status === 'klaar').sort(opRecent);
-    return af.length ? '<div class="kaarten">' + af.map(taakKaart).join('') + '</div>' : leeg('Nog niets afgerond.');
+    return af.length ? '<div class="kaarten">' + af.map(taakKaart).join('') + '</div>' + (kanSchrijven() ? '<p class="leeg klein nurest">Tik op het rondje om een taak terug te zetten.</p>' : '') : leeg('Nog niets afgerond.');
   }
   const b = aanDeBeurt(), rest = openTaken().length - b.taken.length;
   let h = '';
   if (meldingWeg) h += '<button type="button" id="meldweg" class="koppelrij meldweg">' + WAARSCHUW + '<span class="itxt"><span class="ititel">Meldingen staan niet meer aan</span><span class="isub">Zet ze opnieuw aan bij Instellingen</span></span></button>';
-  if (b.taken.length || b.anders.length) h += '<div class="kaarten">' + b.anders.map((it) => terugKaart(it, soortNaam(it) + ', herinnering van ' + datum(it.herinner, true))).join('') + b.taken.map(taakKaart).join('') + '</div>';
+  if (b.lijst.length || b.anders.length) h += '<div class="kaarten">' + b.anders.map((it) => terugKaart(it, soortNaam(it) + ', herinnering van ' + datum(it.herinner, true))).join('') + b.lijst.map(taakKaart).join('') + '</div>';
   if (b.terug.length) h += '<h2 class="zgroep">Weer even bekijken</h2>' + b.terug.map((t) => terugKaart(t.it, t.notitie ? t.it.titel + ', notitie' : soortNaam(t.it) + (t.it.sinds ? ', ' + datum(t.it.sinds, true) : ''), t.notitie)).join('');
-  if (!b.taken.length && !b.anders.length && !b.terug.length) h += leeg('Niets aan de beurt.');
+  if (!b.taken.length && !b.anders.length && !b.terug.length) h += leeg(b.lijst.length ? 'Verder niets aan de beurt.' : 'Niets aan de beurt.');
   if (rest > 0) h += '<p class="leeg klein nurest">' + (rest === 1 ? 'Nog 1 taak kan wachten' : 'Nog ' + rest + ' taken kunnen wachten') + '. Je vindt ' + (rest === 1 ? 'hem' : 'ze') + ' bij Alle taken.</p>';
   if (b.taken.length || b.anders.length || b.terug.length) h += '<p class="leeg klein nurest">' + (kanSchrijven() ? 'Later terugzien? Open het en tik op Aanvullen, dan regelt Claude het.' : 'Klaar, of later terugzien? Zeg het tegen Claude.') + '</p>';
   return h;
@@ -896,9 +912,16 @@ function renderLijst() {
   const schuif = $('l-rij').querySelector('.schuif'), actiefChip = schuif && schuif.querySelector('[aria-pressed="true"]');
   if (actiefChip) { const r1 = schuif.getBoundingClientRect(), r2 = actiefChip.getBoundingClientRect(); if (r2.right > r1.right) schuif.scrollLeft += r2.right - r1.right + 16; }
   $('l-rij').hidden = !rij;
-  $('l-body').innerHTML = '<div class="inhoud' + (bord ? ' vrij' : '') + '">' + body + '</div>';
+  vulIn($('l-body'), '<div class="inhoud' + (bord ? ' vrij' : '') + '">' + body + '</div>');
 }
 
+/* Tekent een vak opnieuw. Stond het toetsenbord op een knop Klaar, dan blijft het daar. */
+function vulIn(vak, html) {
+  const a = document.activeElement, id = a && vak.contains(a) ? a.getAttribute('data-klaar') : null;
+  vak.innerHTML = html;
+  const n = id && vak.querySelector('[data-klaar="' + CSS.escape(id) + '"]');
+  if (n) n.focus({ preventScroll: true });
+}
 function pil(tekst, kleur, achter, metDot) {
   return '<span class="pil" style="color:' + kleur + ';background:' + achter + '">' + (metDot ? '<span class="dot" aria-hidden="true" style="background:' + kleur + '"></span>' : '') + esc(tekst) + '</span>';
 }
@@ -948,7 +971,7 @@ function renderDetail() {
     });
     h += '</ol>';
   }
-  $('d-body').innerHTML = h + '</div>';
+  vulIn($('d-body'), h + '</div>');
 }
 
 const TABS = ['projecten', 'ideeen', 'nu', 'stroom', 'kaart'];
@@ -1027,13 +1050,14 @@ $('q').addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') { e.preventDefault(); location.hash = '#' + (ui.basis || 'projecten'); }
 });
 
-let tt = 0;
+let tt = 0, toastKnop = null;
 const toast = (msg, knop, doe) => {
   /* Een knop die niet meer te zien is, mag ook met het toetsenbord niet meer werken */
-  const t = $('toast'), weg = () => { t.classList.remove('on'); const b = t.querySelector('button'); if (b) b.disabled = true; };
+  const t = $('toast'), weg = () => { toastKnop = null; t.classList.remove('on'); const b = t.querySelector('button'); if (b) b.disabled = true; };
   t.textContent = msg;
   t.classList.toggle('metknop', !!knop);
   if (knop) { const b = make('button', '', knop); b.type = 'button'; b.addEventListener('click', () => { weg(); doe(); }); t.append(b); }
+  toastKnop = knop ? [knop, doe] : null;
   t.classList.add('on');
   clearTimeout(tt);
   tt = setTimeout(weg, knop ? 7000 : 3200);
@@ -1632,7 +1656,8 @@ function verstuur() {
   }, (err) => {
     const nieuw = err.message !== schrijfFout;
     schrijfFout = err.message; alleenLezen = err.alleenLezen === true;
-    if (nieuw && sheet.hidden) toast('Nog niet verstuurd. ' + err.message + ' Je wijziging blijft bewaard.');
+    /* Staat Ongedaan maken nog in beeld, dan gaat die knop mee naar deze melding */
+    if (nieuw && sheet.hidden) toast('Nog niet verstuurd. ' + err.message + ' Je wijziging blijft bewaard.', ...(toastKnop || []));
   }).then(() => {
     stuurt = false;
     zetSub();
@@ -1645,6 +1670,7 @@ function wijzig(o) {
   /* Een nieuwe keuze voor hetzelfde item vervangt de vorige die nog wacht */
   const bewaard = zetRij(rij().filter((x) => !(x.van === o.van && ((o.op === 'status' && x.op === 'status' && x.id === o.id) || (o.op === 'postweg' && x.op === 'post' && x.post.id === o.id)))).concat(o));
   if (!bewaard) { toast('Dit apparaat kan niets bewaren, dus er is niets gewijzigd. Is de opslag vol?'); return false; }
+  if (o.op === 'status') onthoudAfgerond(o.id, o.status === 'klaar');
   toon(basis, 'eigen');
   verstuur();
   return true;
@@ -1965,6 +1991,7 @@ $('b-wis').addEventListener('click', () => {
   store.del(KEY_CACHE);
   store.del(KEY_RIJ);
   store.del(KEY_CONCEPT);
+  store.del(KEY_AFGEROND);
   schrijfFout = ''; alleenLezen = false;
   inst = null;
   voorbeeld().then((b) => { toon(b, 'voorbeeld'); }, () => { /* het voorbeeld is niet nodig */ });
@@ -2039,7 +2066,7 @@ function herlaad() {
 }
 /* Een nieuwe dag verandert wat er aan de beurt is, ook als je brein hetzelfde bleef */
 let dagNu = vandaag();
-const nieuweDag = () => { if (dagNu === vandaag()) return; dagNu = vandaag(); if (B) route(); };
+const nieuweDag = () => { if (dagNu === vandaag()) return; dagNu = vandaag(); if (B) { prep(B); kaartVuil = true; route(); } };
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
   if (rustig()) nieuweDag();

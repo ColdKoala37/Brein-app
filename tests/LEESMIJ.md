@@ -33,6 +33,8 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_nieuwe_versie_laadt_vanzelf` | De app laadt een nieuwe versie vanzelf, zonder herlaadlus |
 | `test_knop_zoek_nu` | De knop Zoek nu: nieuwste versie, geen verbinding en een nieuwe versie laden |
 | `test_klaar_op_de_kaart_en_ongedaan` | Klaar, ongedaan maken en weer openzetten; alleen dat item verandert |
+| `test_afgevinkt_blijft_tot_morgen_staan` | Een afgevinkte taak blijft die dag op zijn plek, ook met Stil en klaar verbergen aan |
+| `test_ongedaan_blijft_als_versturen_mislukt` | Ongedaan maken blijft in beeld als versturen mislukt |
 | `test_klaar_bij_project_en_gedachte` | Klaar bij een project, idee of gedachte, en terug naar de vorige status |
 | `test_gedachte_invoeren_en_weghalen` | Een gedachte komt in het postvak en is weg te halen; vreemde tekens blijven tekst |
 | `test_aanvullen_bij_een_item` | Aanvullen bij een item, tot Claude het verwerkt |

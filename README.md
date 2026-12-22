@@ -30,7 +30,7 @@ Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van
 
 Dit werkt met je eigen brein en een sleutel die mag schrijven. In het voorbeeld zie je de knoppen niet.
 
-- **Klaar**: tik op het rondje bij een taak, of op Klaar op de pagina van een project, idee of gedachte. De app zet dat meteen in je `brein.json`. Met Ongedaan maken of Toch niet klaar draai je het terug.
+- **Klaar**: tik op het rondje bij een taak, of op Klaar op de pagina van een project, idee of gedachte. De app zet dat meteen in je `brein.json`. Een vergissing draai je terug met Ongedaan maken, of door nog eens op het rondje te tikken: een afgevinkte taak blijft tot de volgende dag op zijn plek staan. Daarna vind je hem bij Klaar. Op de pagina van een item heet de knop Toch niet klaar.
 - **Nieuwe gedachte**: tik op de plus, of op een toetsenbord op `n`. De tekst komt in het veld `postvak` van je `brein.json`. Claude, of jijzelf, deelt hem daarna in. Met Weghalen trek je hem terug.
 - **Aanvullen**: op de pagina van een item zet je er tekst bij, ook via het postvak.
 

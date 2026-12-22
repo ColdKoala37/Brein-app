@@ -643,6 +643,7 @@ def typ(pg, tekst_):
 def test_klaar_op_de_kaart_en_ongedaan(maak, server):
     gh = NepGitHub(kopie())
     pg = eigen(maak, server, 'nu', gh)
+    voor = tekst(pg, '#l-body .titel')
     pg.click('[data-klaar="haast"]')
     wacht(pg, 400)
     # Alleen dit item en de datum veranderen
@@ -651,16 +652,70 @@ def test_klaar_op_de_kaart_en_ongedaan(maak, server):
     verwacht['bijgewerkt'] = '2026-12-25'
     assert gh.data == verwacht
     assert [m for m, _ in gh.geschreven] == ['Klaar: Haast (vanuit de app)']
-    assert 'Haast' not in tekst(pg, '#l-body .titel') and rij(pg) == []
+    # De taak blijft op zijn plek staan, met een gevuld rondje, en de rest van de lijst verspringt niet
+    assert tekst(pg, '#l-body .titel') == voor and rij(pg) == []
+    assert pg.get_attribute('[data-klaar="haast"]', 'aria-pressed') == 'true'
     pg.click('#toast button')
     wacht(pg, 400)
-    assert 'status' not in item(gh, 'haast') and 'Haast' in tekst(pg, '#l-body .titel')
+    assert 'status' not in item(gh, 'haast') and tekst(pg, '#l-body .titel') == voor
+    assert pg.get_attribute('[data-klaar="haast"]', 'aria-pressed') == 'false'
     # In de lijst Klaar zet het rondje een taak weer open
     pg.click('#l-rij .chip[data-w="klaar"]')
     assert pg.get_attribute('[data-klaar="af"]', 'aria-pressed') == 'true'
     pg.click('[data-klaar="af"]')
     wacht(pg, 400)
     assert 'status' not in item(gh, 'af')
+
+
+def test_afgevinkt_blijft_tot_morgen_staan(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu', gh)
+    # Ook als alles wat klaar is verborgen wordt
+    pg.click('#b-gear')
+    pg.click('#v-verberg')
+    pg.press('#ipanel', 'Escape')
+    wacht(pg, 200)
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 400)
+    assert item(gh, 'haast')['status'] == 'klaar'
+    # Na opnieuw openen, bij Alle taken en zonder de knop onderin zet je hem op dezelfde plek terug
+    pg.reload()
+    wacht(pg)
+    assert 'Tik op het rondje om terug te zetten' in pg.text_content('#l-body') and 'Al gedaan' not in pg.text_content('#l-body')
+    pg.click('#l-rij .chip[data-w="alles"]')
+    assert pg.get_attribute('[data-klaar="haast"]', 'aria-pressed') == 'true'
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 400)
+    assert 'status' not in item(gh, 'haast') and pg.get_attribute('[data-klaar="haast"]', 'aria-pressed') == 'false'
+    # Het toetsenbord blijft op dezelfde knop staan
+    assert pg.evaluate("document.activeElement.getAttribute('data-klaar')") == 'haast'
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 400)
+    # De volgende dag is hij weg
+    pg.clock.set_fixed_time(datetime.fromisoformat('2026-12-26T08:00:00'))
+    pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    wacht(pg, 400)
+    assert item(gh, 'haast')['status'] == 'klaar' and 'Haast' not in tekst(pg, '#l-body .titel')
+
+
+def test_ongedaan_blijft_als_versturen_mislukt(maak, server):
+    gh = NepGitHub(kopie(), alleen_lezen=True)
+    pg = eigen(maak, server, 'nu', gh, netwerkfouten=True)
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 500)
+    # De melding over de sleutel neemt de knop mee
+    assert 'alleen lezen' in pg.text_content('#toast') and pg.is_visible('#toast button')
+    pg.click('#toast button')
+    wacht(pg, 500)
+    assert rij(pg) == [] and not pg.query_selector('#l-sub .oud') and gh.geschreven == []
+    assert pg.get_attribute('[data-klaar="haast"]', 'aria-pressed') == 'false'
+    # Wat niet verstuurd is, blijft ook na vandaag staan
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 500)
+    pg.clock.set_fixed_time(datetime.fromisoformat('2026-12-26T08:00:00'))
+    pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    wacht(pg, 400)
+    assert len(rij(pg)) == 1 and pg.get_attribute('[data-klaar="haast"]', 'aria-pressed') == 'true'
 
 
 def test_klaar_bij_project_en_gedachte(maak, server):
@@ -753,12 +808,12 @@ def test_zonder_internet_blijft_alles_bewaard(maak, server):
     wacht(pg, 300)
     pg.click('#plus')
     typ(pg, 'In de trein bedacht.')
-    assert 'Haast' not in tekst(pg, '#l-body .titel') and len(rij(pg)) == 2
+    assert pg.get_attribute('[data-klaar="haast"]', 'aria-pressed') == 'true' and len(rij(pg)) == 2
     assert pg.text_content('#l-sub .oud') == '2 wijzigingen nog niet verstuurd'
     # Ook na opnieuw openen, en verstuurd zodra het weer kan
     pg.reload()
     wacht(pg)
-    assert 'Haast' not in tekst(pg, '#l-body .titel') and gh.geschreven == []
+    assert pg.get_attribute('[data-klaar="haast"]', 'aria-pressed') == 'true' and gh.geschreven == []
     pg.goto(server.url + '#stroom')
     wacht(pg, 300)
     assert tekst(pg, '.wr .slbl') == ['Nog niet verstuurd']
