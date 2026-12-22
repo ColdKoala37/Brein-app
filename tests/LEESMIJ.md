@@ -9,6 +9,9 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_projecten_op_telefoon` | Projectkaarten, filters, de projectpagina en terug |
 | `test_ideeen_zonder_extra_ruimte` | Ideekaartjes, vastgezet bovenaan, geen extra ruimte boven de titel |
 | `test_stroom_filters` | De stroom en het filter Gedachten |
+| `test_stroom_per_item` | Per dag één blok per item, en wat nieuw was eerst |
+| `test_notities_in_getypte_volgorde` | De nieuwste dag bovenaan, binnen een dag zoals je typte; op de pagina en op de kaart |
+| `test_links_in_tekst` | Webadressen zijn aan te tikken, en vreemde tekens blijven tekst |
 | `test_pc_drie_kolommen_en_bord` | Drie kolommen op de pc en het bord |
 | `test_aan_de_beurt` | Wat dringt, aanvullen tot 4 punten, Weer even bekijken, Alle taken en Klaar |
 | `test_aan_de_beurt_op_andere_dagen` | Te laat, voorbij, en een herinnering op de dag zelf |
@@ -24,7 +27,10 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_kaart_alles_open` | De knop Alles open: alles zichtbaar zonder overlap, en terug |
 | `test_kaart_kapt_titels_niet_af` | Een lange titel loopt door op een volgende regel, zonder puntjes |
 | `test_kaart_opent_met_alles_open` | De instelling Kaart opent met alles open |
+| `test_kaart_begint_leesbaar` | Op een telefoon begint de kaart met alleen de takken, op de pc zoals je hem achterliet |
+| `test_van_kaart_naar_pagina` | De knop Open op de kaart, en terug naar dezelfde plek |
 | `test_zoeken_op_meer_woorden` | Zoeken op één en meer woorden, en het markeren |
+| `test_enter_opent_het_eerste_resultaat` | Enter bij het zoeken, op de pc en op een telefoon |
 | `test_eigen_brein_en_instellingen` | Je eigen brein laden, Bijgewerkt in de instellingen, voorkeuren bewaren |
 | `test_melding_bij_verlopen_sleutel` | De melding Niet ververst sinds, en dat hij weer verdwijnt |
 | `test_korte_storing_eerst_zonder_melding` | Bij een korte storing pas na vijf minuten een melding |
@@ -34,6 +40,14 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_knop_zoek_nu` | De knop Zoek nu: nieuwste versie, geen verbinding en een nieuwe versie laden |
 | `test_klaar_op_de_kaart_en_ongedaan` | Klaar, ongedaan maken en weer openzetten; alleen dat item verandert |
 | `test_afgevinkt_blijft_tot_morgen_staan` | Een afgevinkte taak blijft die dag op zijn plek, ook met Stil en klaar verbergen aan |
+| `test_week_is_af_te_krijgen` | Wat je afvinkt telt tot maandag mee, dus er schuift niets nieuws aan |
+| `test_oude_wachtrij_gaat_mee` | Wat in de vorige versie nog niet verstuurd was, gaat alsnog mee |
+| `test_elke_dag_een_gedachte` | Weer even bekijken: de volgorde, de vier antwoorden en de rust erna |
+| `test_net_opgeschreven_komt_niet_terug` | Een idee of gedachte komt pas na vijf dagen terug |
+| `test_kaartje_en_week_met_verbergen` | Hetzelfde met Stil en klaar verbergen aan |
+| `test_antwoord_ongedaan_maken` | Ongedaan maken zet alles precies terug |
+| `test_later_terugzien` | Zelf een dag kiezen, en terugkomen op die dag |
+| `test_kaartje_en_zondagoverzicht` | Het overzicht gaat een week lang voor |
 | `test_ongedaan_blijft_als_versturen_mislukt` | Ongedaan maken blijft in beeld als versturen mislukt |
 | `test_klaar_bij_project_en_gedachte` | Klaar bij een project, idee of gedachte, en terug naar de vorige status |
 | `test_gedachte_invoeren_en_weghalen` | Een gedachte komt in het postvak en is weg te halen; vreemde tekens blijven tekst |
