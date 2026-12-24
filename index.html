@@ -543,7 +543,7 @@ ol:first-of-type > .stp:first-child{border-top:0}
 
 <script>
 {
-const VERSIE = '2026.12.23.2';
+const VERSIE = '2026.12.25.1';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -685,7 +685,9 @@ const kleurTak = (id) => (takById[id] ? takById[id].kleur : STANDAARD[id]);
 const isIdee = (it) => it.tak === 'ideeen';
 const isGedachte = (it) => it.tak === 'gedachten';
 const isTaak = (it) => it.tak === TAAK;
-const isProject = (it) => it.tak === 'projecten' || (!!it.status && !isIdee(it) && !isGedachte(it) && !isTaak(it));
+/* Iets om te doen: een taak, of iets uit de tak opruimen. Die laatste staat niet bij Aan de beurt, en is ook geen project. */
+const isKlus = (it) => isTaak(it) || it.tak === 'opruimen';
+const isProject = (it) => it.tak === 'projecten' || (!!it.status && !isIdee(it) && !isGedachte(it) && !isKlus(it));
 const statusVan = (it) => it.status || 'loopt';
 const isRust = (it) => it.status === 'klaar' || (isProject(it) && it.status === 'stil');
 const klaarLaatst = (a, b) => (a.status === 'klaar' ? 1 : 0) - (b.status === 'klaar' ? 1 : 0);
@@ -1341,7 +1343,8 @@ function boom(b) {
   takken.forEach((t) => { const n = { id: 't:' + t.id, p: 'root', kind: 'branch', label: t.naam, c: t.kleur, count: 0 }; takNode[t.id] = n; T.push(n); });
   items.forEach((it) => {
     const tak = takNode[it.tak];
-    if (!tak) return;
+    /* Wat gedaan is, hoeft niet meer op de kaart. Het staat bij Aan de beurt onder Klaar. */
+    if (!tak || (isKlus(it) && it.status === 'klaar')) return;
     tak.count += 1;
     const c = tak.c, id = 'i:' + it.id, rust = it.status === 'stil' || it.status === 'klaar';
     const vol = it.waar || it.volgende || it.tekst || it.notities.length;

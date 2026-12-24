@@ -822,6 +822,49 @@ def test_afgevinkt_blijft_tot_morgen_staan(maak, server):
     assert item(gh, 'haast')['status'] == 'klaar' and 'Haast' not in tekst(pg, '#l-body .titel')
 
 
+def test_klare_taak_niet_op_de_kaart(maak, server):
+    data = kopie()
+    data['takken'] = data['takken'] + [{'id': 'opruimen', 'naam': 'Opruimen', 'kleur': '#B18CFF'}]
+    data['items'] += [
+        {'id': 'sokken', 'tak': 'opruimen', 'titel': 'Sokken', 'sinds': '2026-12-20', 'status': 'klaar', 'klaarop': '2026-12-21'},
+        {'id': 'kast', 'tak': 'opruimen', 'titel': 'Kast', 'sinds': '2026-12-20'},
+        {'id': 'idee-af', 'tak': 'ideeen', 'titel': 'Idee af', 'sinds': '2026-11-02', 'status': 'klaar', 'klaarop': '2026-12-20'},
+        {'id': 'project-af', 'tak': 'projecten', 'titel': 'Project af', 'sinds': '2026-11-02', 'status': 'klaar', 'klaarop': '2026-12-20'},
+    ]
+    gh = NepGitHub(data)
+    pg = eigen(maak, server, 'kaart', gh)
+    kaartjes = lambda: set(tekst(pg, '#origin .kl'))
+    aantal = lambda: pg.eval_on_selector_all('.kbranch', "l => Object.fromEntries(l.map(e => [e.firstChild.textContent, +e.querySelector('.cnt').textContent]))")
+    # Alleen wat je moest doen verdwijnt, en het telt niet meer mee in het getal bij de tak
+    assert not kaartjes() & {'Al gedaan', 'Sokken'} and {'Haast', 'Kast', 'Idee af', 'Project af'} <= kaartjes()
+    voor = aantal()
+    # Een taak die je vanaf de kaart afvinkt, is daar meteen weg; Ongedaan maken zet hem terug
+    pg.goto(server.url + '#kaart/haast')
+    wacht(pg, 400)
+    pg.click('#d-body [data-klaar="haast"]')
+    wacht(pg, 400)
+    pg.evaluate("location.hash = '#kaart'")
+    wacht(pg, 700)
+    assert item(gh, 'haast')['status'] == 'klaar' and 'Haast' not in kaartjes()
+    assert {k: voor[k] - n for k, n in aantal().items() if n != voor[k]} == {'Nog te doen': 1}
+    # Alles staat bij Aan de beurt onder Klaar, en is daar terug te zetten. Ook wat je opruimde: dat is geen project.
+    pg.evaluate("location.hash = '#nu'")
+    wacht(pg, 300)
+    pg.click('#l-rij .chip[data-w="klaar"]')
+    assert tekst(pg, '#l-body .titel') == ['Haast', 'Sokken', 'Idee af', 'Al gedaan']
+    assert tekst(pg, '#l-body .tsub')[1] == 'Opruimen, klaar op 21 dec'
+    pg.click('[data-klaar="haast"]')
+    pg.click('[data-klaar="sokken"]')
+    wacht(pg, 400)
+    assert 'status' not in item(gh, 'haast') and 'status' not in item(gh, 'sokken')
+    pg.evaluate("location.hash = '#kaart'")
+    wacht(pg, 700)
+    assert {'Haast', 'Sokken'} <= kaartjes()
+    pg.evaluate("location.hash = '#projecten'")
+    wacht(pg, 300)
+    assert 'Klaar 1' in tekst(pg, '#l-rij .chip')
+
+
 def test_week_is_af_te_krijgen(maak, server):
     data = kopie()
     data['items'] = [i for i in data['items'] if i['tak'] == 'te-doen']

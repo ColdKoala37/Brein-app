@@ -10,7 +10,7 @@ Zonder sleutel toont de app een voorbeeldbrein (`voorbeeld.json`).
 - **Ideeën** toont kaartjes in twee kolommen. Vastgezette ideeën staan bovenaan.
 - **Aan de beurt** (op een telefoon: Nu) toont wat nu aandacht vraagt: taken, herinneringen en gedachten om weer even te bekijken. Zie hieronder.
 - **Stroom** toont wat er per dag bij kwam, met de nieuwste dag eerst. Elk item heeft per dag één blok, met de notities in de volgorde waarin je ze typte. Bovenaan staat het postvak: wat je in de app typte en Claude nog niet heeft ingedeeld. Bij wat van vandaag of gisteren is, staat de plek als knop, zoals nieuwe taak. Daarmee verplaats je iets nieuws naar een andere soort, of een notitie naar een ander item.
-- **Kaart** is de mindmap, met je brein in het midden. Op een klein scherm begint hij met alleen de takken; een tik opent een tak. Tik je op een project, idee of gedachte, dan brengt Open je naar de pagina ervan. Een stippellijn verbindt wat bij elkaar hoort, zodra beide openstaan.
+- **Kaart** is de mindmap, met je brein in het midden. Op een klein scherm begint hij met alleen de takken; een tik opent een tak. Tik je op een project, idee of gedachte, dan brengt Open je naar de pagina ervan. Een stippellijn verbindt wat bij elkaar hoort, zodra beide openstaan. Taken die klaar zijn, staan niet op de kaart; je vindt ze bij Aan de beurt onder Klaar.
 
 Tik op een kaartje, taak of blok voor alle details en notities. Een webadres in een tekst is daar aan te tikken. Op een telefoon staan de tabbladen onderin. Op een scherm van minstens 900 pixels breed, zoals een pc of een liggende iPad, toont de app drie kolommen: menu, lijst en details.
 
@@ -30,7 +30,7 @@ Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van
 
 Dit werkt met je eigen brein en een sleutel die mag schrijven. In het voorbeeld zie je de knoppen niet.
 
-- **Klaar**: tik op het rondje bij een taak, of op Klaar op de pagina van een project, idee of gedachte. De app zet dat meteen in je `brein.json`. Een vergissing draai je terug met Ongedaan maken, of door nog eens op het rondje te tikken: een afgevinkte taak blijft tot de volgende dag op zijn plek staan. Daarna vind je hem bij Klaar. Op de pagina van een item heet de knop Toch niet klaar.
+- **Klaar**: tik op het rondje bij een taak, of op Klaar op de pagina van een project, idee of gedachte. De app zet dat meteen in je `brein.json`. Een vergissing draai je terug met Ongedaan maken, of door nog eens op het rondje te tikken: een afgevinkte taak blijft tot de volgende dag op zijn plek staan. Daarna vind je hem bij Klaar. Van de kaart verdwijnt hij meteen. Op de pagina van een item heet de knop Toch niet klaar.
 - **Nieuwe gedachte**: tik op de plus, of op een toetsenbord op `n`. De tekst komt in het veld `postvak` van je `brein.json`. Claude, of jijzelf, deelt hem daarna in. Met Weghalen trek je hem terug.
 - **Aanvullen**: op de pagina van een item zet je er tekst bij. Die staat meteen bij de notities. Moet Claude er iets mee doen, zet dan de schakelaar eronder aan; de tekst gaat dan via het postvak. Begint een zin met Herinner me of Claude, dan gaat die schakelaar vanzelf aan.
 
