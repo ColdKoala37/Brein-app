@@ -1,6 +1,6 @@
 /* Brein: laat de app ook zonder internet openen.
-   Alles van deze site haalt de app eerst van het net, net als zonder dit bestand.
-   Lukt dat niet, dan neemt hij de kopie die hij de vorige keer bewaarde.
+   Lettertypes en icoontjes veranderen nooit onder dezelfde naam; die komen uit de bewaarde kopie, zonder het net te vragen.
+   De rest haalt de app eerst van het net. Lukt dat niet, dan neemt hij de kopie die hij de vorige keer bewaarde.
    Verzoeken aan api.github.com raakt dit bestand niet aan; je brein zelf staat in de opslag van de app. */
 const CACHE = 'brein-app';
 const BASIS = new URL('./', self.location).pathname;
@@ -28,10 +28,12 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
+/* Alleen bewaren wat veranderde: de pagina komt elke tien minuten langs en is bijna altijd dezelfde */
+const zelfde = (a, b) => !!a && !!a.headers.get('etag') && a.headers.get('etag') === b.headers.get('etag');
 const bewaar = (sleutel, res) => {
   if (res && res.status === 200 && res.type === 'basic') {
     const kopie = res.clone();
-    caches.open(CACHE).then((c) => c.put(sleutel, kopie)).catch(() => { /* niet bewaard; volgende keer opnieuw */ });
+    caches.open(CACHE).then((c) => c.match(sleutel).then((oud) => (zelfde(oud, kopie) ? null : c.put(sleutel, kopie)))).catch(() => { /* niet bewaard; volgende keer opnieuw */ });
   }
   return res;
 };
@@ -44,8 +46,13 @@ self.addEventListener('fetch', (e) => {
   const pagina = url.pathname === BASIS || url.pathname === BASIS + 'index.html';
   const sleutel = pagina ? PAGINA : req;
   const kopie = () => caches.match(sleutel);
-  const net = fetch(req).then((res) => bewaar(sleutel, res));
+  const haal = () => fetch(req).then((res) => bewaar(sleutel, res));
 
+  if (/\.(woff2|png)$/.test(url.pathname)) {
+    e.respondWith(kopie().then((r) => r || haal()));
+    return;
+  }
+  const net = haal();
   if (!pagina) {
     e.respondWith(net.catch(() => kopie().then((r) => r || Promise.reject(new Error('Geen verbinding')))));
     return;

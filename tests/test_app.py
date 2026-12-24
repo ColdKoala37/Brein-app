@@ -31,6 +31,31 @@ def test_projecten_op_telefoon(maak, server):
     assert pg.is_visible('#lijst') and not pg.is_visible('#detail')
 
 
+def test_terug_naar_dezelfde_plek_in_de_lijst(maak, server):
+    data = kopie()
+    data['items'] = [{'id': 'p%d' % n, 'tak': 'projecten', 'titel': 'Project %d' % n, 'status': 'loopt', 'sinds': '2026-12-%02d' % (n + 1), 'waar': 'Hier sta ik.'} for n in range(20)]
+    pg = eigen(maak, server, 'projecten', NepGitHub(data))
+    plek = "document.getElementById('l-body').scrollTop"
+    pg.evaluate(plek + ' = 700')
+    pg.click('.pk >> text=Project 11')
+    wacht(pg, 300)
+    assert tekst(pg, '.dtitel') == ['Project 11'] and not pg.is_visible('#lijst')
+    # Wat je op de pagina wijzigt, staat in de lijst zodra je teruggaat
+    pg.click('#d-body [data-klaar="p11"]')
+    wacht(pg, 300)
+    pg.click('#d-terug')
+    wacht(pg, 300)
+    assert pg.evaluate(plek) == 700 and 'Project 11' not in tekst(pg, '.pk .titel') and len(tekst(pg, '.pk .titel')) == 19
+
+
+def test_adres_dat_niet_bestaat(maak, server):
+    for adres in ['constructor', '__proto__', 'bestaat-niet']:
+        pg = maak('telefoon')
+        pg.goto(server.url + '#projecten/' + adres)
+        wacht(pg, 300)
+        assert pg.is_visible('#lijst') and tekst(pg, '.pk .titel') == ['Scriptie', 'Fotoboek 2026']
+
+
 def test_ideeen_zonder_extra_ruimte(maak, server):
     pg = maak('telefoon')
     pg.goto(server.url + '#ideeen')
@@ -78,6 +103,8 @@ def test_notities_in_getypte_volgorde(maak, server):
     # De nieuwste dag bovenaan, en binnen een dag de volgorde waarin je typte. Op de kaart hetzelfde.
     assert tekst(pg, '.tijd p') == ['Eerst dit.', 'Dan dit.', 'Oud.']
     pg.goto(server.url + '#kaart')
+    wacht(pg)
+    pg.click('#allesopen')
     wacht(pg)
     assert tekst(pg, '.knote span') == ['Eerst dit.', 'Dan dit.', 'Oud.']
 
@@ -204,6 +231,36 @@ def test_kaart_alles_open(maak, server):
         wacht(pg, 800)
         assert pg.get_attribute('#allesopen', 'aria-pressed') == 'false'
         assert pg.evaluate('() => ' + ZICHTBAAR + '.length') == voor, formaat
+
+
+def test_kaart_maakt_alleen_wat_open_is(maak, server):
+    soorten = "[...document.querySelectorAll('#origin .n')].map(e => e.className.replace('n k', ''))"
+    pg = maak('telefoon')
+    pg.goto(server.url + '#kaart')
+    wacht(pg, 800)
+    assert pg.evaluate("document.querySelectorAll('#origin .n:not([hidden])').length") == 5
+    assert not {'note', 'detail', 'toggle'} & set(pg.evaluate(soorten))
+    pg.click('.kbranch >> text=Ideeën')
+    wacht(pg, 700)
+    pg.click('.kbranch >> text=Projecten')
+    wacht(pg, 700)
+    pg.click('.kproject >> text=Scriptie')
+    wacht(pg, 700)
+    # De volgorde in de pagina is die van je brein, ook als je iets later opent. Zo klopt Tab.
+    tekst_ = tekst(pg, '#origin .n:not([hidden])')
+    assert tekst_.index('Projecten4') < tekst_.index('Ideeën4') and [t for t in tekst_ if t.startswith('Waar sta ik')]
+    volgorde = pg.evaluate(soorten)
+    assert volgorde.index('project') < volgorde.index('detail') and overlap(pg) == []
+    # Wat dichtgaat, verdwijnt uit beeld en is niet aan te tikken. Halverwege weer openen kan ook.
+    pg.click('.kbranch >> text=Projecten')
+    wacht(pg, 150)
+    pg.evaluate("[...document.querySelectorAll('.kbranch')].find(e => e.textContent.startsWith('Projecten')).click()")
+    wacht(pg, 700)
+    assert pg.is_visible('.kproject >> text=Scriptie') and pg.is_visible('.kdetail') and overlap(pg) == []
+    pg.click('.kbranch >> text=Projecten')
+    wacht(pg, 700)
+    assert not pg.is_visible('.kproject >> text=Scriptie') and not pg.is_visible('.kdetail')
+    assert pg.evaluate("[...document.querySelectorAll('.lijn')].filter(e => +e.style.opacity > 0).length") == len(tekst(pg, '#origin .n:not([hidden])')) - 1
 
 
 def test_kaart_kapt_titels_niet_af(maak, server):
@@ -354,11 +411,52 @@ def test_korte_storing_eerst_zonder_melding(maak, server):
     wacht(pg)
     assert not pg.query_selector('#l-sub .oud')
     # Na meer dan vijf minuten zonder verversen komt de melding wel
-    pg.evaluate("(() => { const c = JSON.parse(localStorage.getItem('brein.cache')); c.t = Date.now() - 3 * 3600000; localStorage.setItem('brein.cache', JSON.stringify(c)); })()")
+    pg.evaluate("(() => { const c = JSON.parse(localStorage.getItem('brein.cache')); c.t = Date.now() - 3 * 3600000; localStorage.setItem('brein.cache', JSON.stringify(c)); localStorage.setItem('brein.opgehaald', c.t); })()")
     pg.reload()
     wacht(pg)
     assert pg.text_content('#l-sub .oud').startswith('Niet ververst sinds ')
     assert tekst(pg, '.pk .titel') == ['Scriptie', 'Fotoboek 2026']
+
+
+def test_niets_nieuws_haalt_niets_op(maak, server):
+    gh = NepGitHub(kopie())
+    pg = maak('telefoon', sleutel=True, github=gh, netwerkfouten=True)
+    pg.clock.install()
+    pg.goto(server.url)
+    wacht(pg)
+    pg.clock.run_for(20000)
+    tijd = lambda: int(pg.evaluate("localStorage.getItem('brein.opgehaald')"))
+    minuut = lambda: (pg.clock.run_for(70000), wacht(pg, 200))
+    titels = lambda: tekst(pg, '.pk .titel')
+    assert gh.ongewijzigd == 0
+    # Niets veranderd: een antwoord zonder inhoud. Het tijdstip loopt door, het bewaarde brein wordt niet opnieuw geschreven.
+    pg.evaluate("(() => { window.keer = 0; const f = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'brein.cache') window.keer += 1; f.call(this, k, v); }; })()")
+    eerst, lijst = tijd(), pg.query_selector('.pk')
+    minuut()
+    assert gh.ongewijzigd == 1 and tijd() > eerst and pg.evaluate('keer') == 0 and lijst.evaluate('e => e.isConnected')
+    # Iets nieuws van Claude of een ander apparaat: dan wel
+    gh.data['items'].append({'id': 'vers', 'tak': 'projecten', 'titel': 'Vers project', 'status': 'loopt', 'sinds': '2026-12-24'})
+    minuut()
+    assert 'Vers project' in titels() and gh.ongewijzigd == 1 and pg.evaluate('keer') == 1
+    minuut()
+    assert gh.ongewijzigd == 2
+    # Na een storing haalt hij één keer het hele bestand op
+    gh.modus = 'offline'
+    minuut()
+    gh.modus = 'ok'
+    minuut()
+    assert gh.ongewijzigd == 2 and not pg.query_selector('#l-sub .oud')
+    # Opnieuw openen: het bewaarde brein staat er meteen, en GitHub bevestigt dat het klopt
+    pg.reload()
+    wacht(pg)
+    assert 'Vers project' in titels() and gh.ongewijzigd == 3
+    # Bekijk het voorbeeld en dan verversen: nooit een 304 op het verkeerde brein
+    pg.evaluate("document.getElementById('b-voorbeeld').click()")
+    wacht(pg, 300)
+    assert tekst(pg, '#l-sub') == ['Voorbeeldinhoud']
+    pg.evaluate("document.getElementById('b-ververs').click()")
+    wacht(pg, 300)
+    assert 'Vers project' in titels() and gh.ongewijzigd == 3
 
 
 # Offline openen en nieuwe versies
@@ -408,6 +506,30 @@ def test_service_worker_laat_nieuwe_versie_door(maak, tmp_path):
         pg.reload()
         wacht(pg, 800)
         assert pg.evaluate("[...document.scripts].map(s => s.textContent).join('').indexOf(\"const VERSIE = '2099.1.1'\") >= 0")
+    finally:
+        eigen.stop()
+
+
+def test_lettertypes_uit_de_bewaarde_kopie(maak, tmp_path):
+    from conftest import APP
+    kopie = tmp_path / 'app'
+    shutil.copytree(APP, kopie, ignore=shutil.ignore_patterns('.git', 'tests', '.github'))
+    eigen = Server(kopie)
+    try:
+        pg = maak('telefoon', service_worker=True, netwerkfouten=True)
+        pg.goto(eigen.url)
+        wacht(pg, 800)
+        pg.evaluate('navigator.serviceWorker.ready.then(() => true)')
+        wacht(pg, 800)
+        # Staan ze niet meer op de server, dan merkt de app daar niets van: hij vraagt er niet naar
+        shutil.rmtree(kopie / 'fonts')
+        pg.reload()
+        wacht(pg, 800)
+        assert pg.evaluate("document.fonts.ready.then(() => [...document.fonts].filter(f => f.status === 'loaded').length)") >= 3
+        assert pg.evaluate("fetch('fonts/inter-latin-400-normal.woff2').then(r => r.status)") == 200
+        # Andere bestanden vraagt hij wel eerst aan het net
+        (kopie / 'voorbeeld.json').write_text('{"items": []}', encoding='utf-8')
+        assert pg.evaluate("fetch('voorbeeld.json', { cache: 'no-cache' }).then(r => r.json())") == {'items': []}
     finally:
         eigen.stop()
 
@@ -835,6 +957,8 @@ def test_klare_taak_niet_op_de_kaart(maak, server):
     pg = eigen(maak, server, 'kaart', gh)
     kaartjes = lambda: set(tekst(pg, '#origin .kl'))
     aantal = lambda: pg.eval_on_selector_all('.kbranch', "l => Object.fromEntries(l.map(e => [e.firstChild.textContent, +e.querySelector('.cnt').textContent]))")
+    pg.click('#allesopen')
+    wacht(pg, 700)
     # Alleen wat je moest doen verdwijnt, en het telt niet meer mee in het getal bij de tak
     assert not kaartjes() & {'Al gedaan', 'Sokken'} and {'Haast', 'Kast', 'Idee af', 'Project af'} <= kaartjes()
     voor = aantal()

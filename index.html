@@ -30,6 +30,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ff
 .round{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #2A2A2E;background:#000;color:#F5F6F7;display:flex;align-items:center;justify-content:center}
 .nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
+.oud svg{flex:none}
 .oud{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:28px;margin:-2px 0 0;padding:0 11px 0 9px;border:1px solid rgba(255,138,128,.4);border-radius:14px;background:rgba(255,138,128,.1);color:#FF8A80;font-size:13px;font-weight:600;white-space:nowrap}
 .oud span{overflow:hidden;text-overflow:ellipsis}
 .oud.wacht{border-color:rgba(255,212,71,.4);background:rgba(255,212,71,.1);color:#FFD447}
@@ -49,14 +50,14 @@ mark{padding:0 1px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff}
 .acts{flex:none;display:flex;align-items:center;gap:8px}
 .rij{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips.schuif{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:calc(0px - env(safe-area-inset-right) - 16px);padding-right:16px}
+.chips.schuif{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(0px - env(safe-area-inset-right) - 16px);padding-right:16px}
 .chips.schuif::-webkit-scrollbar{display:none}
 .chip{flex:none;height:36px;padding:0 13px;border:1px solid #2A2A2E;border-radius:18px;background:#000;color:#F5F6F7;font-size:14px;font-weight:600;white-space:nowrap}
 .chip span{opacity:.7}
 .seg{flex:none;display:flex;padding:3px;border-radius:12px;background:#141416}
 .seg button{height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#8E939A;font-size:14px;font-weight:600}
 .seg button[aria-pressed=true]{background:#2A2A2E;color:#fff}
-.scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px calc(env(safe-area-inset-right) + 16px) 28px calc(env(safe-area-inset-left) + 16px);scrollbar-width:none}
+.scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px calc(env(safe-area-inset-right) + 16px) 28px calc(env(safe-area-inset-left) + 16px);scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 .inhoud{max-width:720px;margin:0 auto}
 .vrij{max-width:none}
@@ -286,13 +287,14 @@ ol:first-of-type > .stp:first-child{border-top:0}
 
 <style>
 #stage{position:relative;flex:1;min-height:0;display:flex}
-#vp{flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none}
+#vp{flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:none;outline:none}
 #vp::-webkit-scrollbar{display:none}
 @media (pointer:fine){#vp{cursor:grab}#vp.drag{cursor:grabbing}}
 #canvas{position:relative}
 #origin{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
 #links{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
-.band{fill:none;stroke:rgba(255,255,255,.62);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 7}
+.lijn,.band{fill:none;stroke-linecap:round}
+.band{stroke:rgba(255,255,255,.62);stroke-width:2.6;stroke-dasharray:.1 7}
 .n{position:absolute;left:0;top:0;margin:0;white-space:nowrap;text-align:left}
 .n[disabled]{pointer-events:none}
 .kroot{width:104px;height:104px;padding:0;border-radius:50%;border:0;background:#fff;color:#000;text-align:center;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 44px rgba(255,255,255,.22);font:700 18px/1.05 "Space Grotesk",Inter,sans-serif}
@@ -338,7 +340,7 @@ ol:first-of-type > .stp:first-child{border-top:0}
 </header>
 <div id="stage" class="nosel">
 <div id="vp" role="region" aria-label="Mindmap van je brein">
-<div id="canvas"><div id="origin"><svg id="links" aria-hidden="true"></svg></div></div>
+<div id="canvas"><div id="origin"><svg id="links" aria-hidden="true"><g id="lijnen"></g><g id="stippels"></g></svg></div></div>
 </div>
 <a id="k-open" class="kknop kopen" href="#kaart" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span></span></a>
 <div class="kknoppen">
@@ -368,7 +370,7 @@ ol:first-of-type > .stp:first-child{border-top:0}
 
 <style>
 .sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top);background:rgba(0,0,0,.72)}
-.panel{position:relative;width:100%;max-width:520px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);border:1px solid #232327;border-bottom:0;border-radius:20px 20px 0 0;background:#0E0E10;outline:none}
+.panel{position:relative;width:100%;max-width:520px;max-height:100%;overflow:auto;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);border:1px solid #232327;border-bottom:0;border-radius:20px 20px 0 0;background:#0E0E10;outline:none}
 @media (min-width:700px){.sheet{align-items:center}.panel{border-bottom:1px solid #232327;border-radius:20px;padding-bottom:22px}}
 .panel h2{margin:0 52px 6px 0;font:700 24px/1.15 "Space Grotesk",Inter,sans-serif;color:#fff}
 .lead{margin:0 0 16px;font-size:15px;line-height:22px;color:#C9CDD2}
@@ -393,6 +395,7 @@ ol:first-of-type > .stp:first-child{border-top:0}
 .meldcode ol{margin:0;padding-left:20px}
 .meldcode li{margin:5px 0}
 .meldcode b{color:#fff;-webkit-user-select:all;user-select:all}
+.meldweg svg{flex:none}
 .meldweg{margin:0 0 12px;border-color:rgba(255,138,128,.4);color:#FF8A80}
 .hulp{margin-top:14px;font-size:14px;line-height:21px;color:#C9CDD2}
 .hulp summary{display:flex;align-items:center;min-height:44px;font-weight:600;color:#F5F6F7;cursor:pointer}
@@ -437,7 +440,7 @@ ol:first-of-type > .stp:first-child{border-top:0}
 .oplek .optie.weg{grid-column:1 / 3;min-height:48px;align-items:center;justify-content:center;border:0;background:transparent}
 .panel .zveld{display:flex;margin:0 0 6px;font-size:16px;font-weight:400;color:#8E939A;background:#1C1C1E}
 .panel .zveld input{width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent}
-#o-lijst.zoekt{height:46vh;overflow:auto;-webkit-overflow-scrolling:touch}
+#o-lijst.zoekt{height:46vh;overflow:auto}
 .nrij{margin:-2px 0 12px;border-bottom:0}
 .noud{margin:14px 0 0;padding:12px 14px;border:1px solid #232327;border-radius:12px}
 .noud p{margin:4px 0 0;font-size:14px;line-height:20px;color:#C9CDD2;white-space:pre-line}
@@ -543,15 +546,15 @@ ol:first-of-type > .stp:first-child{border-top:0}
 
 <script>
 {
-const VERSIE = '2026.12.25.1';
+const VERSIE = '2026.12.25.2';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
 const STANDAARD = { projecten: '#FF8A4C', ideeen: '#FFD447', gedachten: '#5EE6F5', 'te-doen': '#7CF29A' };
 const STATUS = { loopt: { naam: 'Loopt', kleur: '#7CF29A' }, stil: { naam: 'Stil', kleur: '#8E939A' }, klaar: { naam: 'Klaar', kleur: '#8B9CFF' } };
 const DOT = { loopt: '#7CF29A', stil: '#5F646B', klaar: '#8B9CFF' };
-const KEY_INST = 'brein.instellingen', KEY_CACHE = 'brein.cache', KEY_OPEN = 'brein.open', KEY_WELKOM = 'brein.welkom', KEY_UI = 'brein.weergave';
-const VIEWS = ['projecten', 'ideeen', 'nu', 'stroom', 'kaart', 'zoek'];
+const KEY_INST = 'brein.instellingen', KEY_CACHE = 'brein.cache', KEY_TIJD = 'brein.opgehaald', KEY_OPEN = 'brein.open', KEY_WELKOM = 'brein.welkom', KEY_UI = 'brein.weergave';
+const TABS = ['projecten', 'ideeen', 'nu', 'stroom', 'kaart'], VIEWS = TABS.concat('zoek');
 const NAMEN = { projecten: 'Projecten', ideeen: 'Ideeën', nu: 'Aan de beurt', stroom: 'Stroom', kaart: 'Kaart', zoek: 'Zoeken' };
 const IC = {
   projecten: '<path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
@@ -559,9 +562,14 @@ const IC = {
   nu: '<path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/>',
   stroom: '<path d="M4 6h16M4 12h11M4 18h7"/>',
   kaart: '<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="12" cy="20.5" r="2"/><path d="M6.2 6.8l3.5 3M17.8 6.8l-3.5 3M12 15v3.5"/>',
-  pin: '<path d="M9 4h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 15v6"/>'
+  pin: '<path d="M9 4h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 15v6"/>',
+  vink: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  pijl: '<path d="M6 9l6 6 6-6"/>',
+  letop: '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/>'
 };
-const icon = (k, s) => '<svg aria-hidden="true" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IC[k] + '</svg>';
+const icon = (k, s, dikte) => '<svg aria-hidden="true" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (dikte || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + IC[k] + '</svg>';
+const VINK = icon('vink', 16, 3), PLUSJE = icon('plus', 16, 2.6), PIJLTJE = icon('pijl', 14, 2.4), WAARSCHUW = icon('letop', 14, 2.2);
 
 const store = {
   get: (k) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
@@ -607,12 +615,14 @@ const dagLabel = (s) => {
 };
 /* Een titel aan het eind van een zin krijgt geen punt achter een vraagteken */
 const punt = (t) => (/[.!?]$/.test(t) ? t : t + '.');
+/* Het element waarop je tikte, of de eerste ouder die past */
+const dichtbij = (e, s) => (e.target.closest ? e.target.closest(s) : null);
 const make = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; };
 const app = $('app');
 const KEY_VK = 'brein.voorkeuren', TEKST = { klein: 0.9, normaal: 1, groot: 1.15 };
 const vk = (function () {
   const v = store.get(KEY_VK) || {}, o = { start: 'laatst', tekst: 'normaal', verberg: false, kaartAlles: false, wakker: false };
-  if (['laatst', 'projecten', 'ideeen', 'nu', 'stroom', 'kaart'].indexOf(v.start) >= 0) o.start = v.start;
+  if (v.start === 'laatst' || TABS.indexOf(v.start) >= 0) o.start = v.start;
   if (TEKST[v.tekst]) o.tekst = v.tekst;
   o.verberg = v.verberg === true; o.kaartAlles = v.kaartAlles === true || (v.kaartAlles === undefined && v.kaartWerk === true); o.wakker = v.wakker === true;
   return o;
@@ -621,7 +631,9 @@ const bewaarVk = () => store.set(KEY_VK, vk);
 const pasTekstToe = () => { app.classList.toggle('tklein', vk.tekst === 'klein'); app.classList.toggle('tgroot', vk.tekst === 'groot'); };
 pasTekstToe();
 
-let B = null, bron = '', sig = '', takken = [], items = [], byId = {}, takById = {}, verborgen = 0, terugblik = null, post = [], afgerond = {}, gedaan = [];
+/* Een opzoeklijst zonder prototype: een adres als #projecten/constructor vindt dan niets */
+const leegLijst = () => Object.create(null);
+let B = null, bron = '', sig = '', takken = [], items = [], byId = leegLijst(), takById = leegLijst(), verborgen = 0, terugblik = null, post = [], afgerond = {}, gedaan = [];
 
 /* Taken en beslissingen uit de tak te-doen: plek in de matrix, moeite, uiterste datum en dag van terugzien */
 const TAAK = 'te-doen';
@@ -643,14 +655,14 @@ function stappenVan(it) {
 const hoortbijVan = (it) => (Array.isArray(it.hoortbij) ? it.hoortbij : [it.hoortbij]).map(txt).filter(Boolean);
 
 function prep(b) {
-  takken = []; takById = {};
+  takken = []; takById = leegLijst();
   (Array.isArray(b.takken) ? b.takken : []).forEach((t, k) => {
     const id = t ? txt(t.id) : '';
     if (!id || takById[id]) return;
     const tak = { id: id, naam: txt(t.naam) || id, kleur: kleurOk(t.kleur) ? t.kleur : (STANDAARD[id] || PALET[k % PALET.length]) };
     takken.push(tak); takById[id] = tak;
   });
-  items = []; byId = {};
+  items = []; byId = leegLijst();
   (Array.isArray(b.items) ? b.items : []).forEach((it) => {
     const id = it ? txt(it.id) : '', titel = it ? txt(it.titel) : '';
     if (!id || !titel || byId[id]) return;
@@ -676,7 +688,7 @@ function prep(b) {
     const voor = items.length;
     items = items.filter((it) => !isRust(it) || afgerond[it.id]);
     verborgen = voor - items.length;
-    byId = {};
+    byId = leegLijst();
     items.forEach((it) => { byId[it.id] = it; });
   }
 }
@@ -692,6 +704,11 @@ const statusVan = (it) => it.status || 'loopt';
 const isRust = (it) => it.status === 'klaar' || (isProject(it) && it.status === 'stil');
 const klaarLaatst = (a, b) => (a.status === 'klaar' ? 1 : 0) - (b.status === 'klaar' ? 1 : 0);
 const opRecent = (a, b) => (a.laatst < b.laatst ? 1 : (a.laatst > b.laatst ? -1 : a.titel.localeCompare(b.titel, 'nl')));
+/* De titel in een lichte tint van zijn tak, of grijs als het item rust */
+const licht = (it) => tint(kleurVan(it), 0.35);
+const titelKleur = (it, rust) => (rust ? '#C9CDD2' : licht(it));
+const adresVan = (view, it) => '#' + view + '/' + encodeURIComponent(it.id);
+const selKlas = (it) => (ui.sel === it.id ? ' sel' : '');
 const SOORT = { projecten: 'Project', ideeen: 'Idee', gedachten: 'Gedachte', 'te-doen': 'Taak' };
 const soortNaam = (it) => SOORT[it.tak] || (takById[it.tak] ? takById[it.tak].naam : 'Item');
 /* Wat bij dit item hoort, aan welke kant het verband ook staat */
@@ -724,7 +741,6 @@ const appSinds = (function () {
   store.set(KEY_APPV, { v: VERSIE, t: t });
   return t;
 })();
-const WAARSCHUW = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/></svg>';
 function zetSub() {
   let h = esc(subTekst()), kort = h;
   const wachten = schrijfFout ? mijnRij().length : 0;
@@ -738,7 +754,7 @@ function zetSub() {
     h = knop(eigen ? 'Niet ververst sinds ' + wanneer(opgehaald) : 'Je brein laadt niet');
     kort = knop(eigen ? 'Niet ververst' : 'Laadt niet');
   }
-  if (!$('isheet').hidden) vulBijgewerkt();
+  if (instelBlad.open) vulBijgewerkt();
   if (h + kort === vorigeSub) return;
   vorigeSub = h + kort;
   $('l-sub').innerHTML = h;
@@ -767,15 +783,15 @@ const ui = { view: 'projecten', basis: 'projecten', sel: null, pfilter: 'loopt',
 (function () {
   const u = store.get(KEY_UI);
   if (!u || typeof u !== 'object') return;
-  if (['projecten', 'ideeen', 'nu', 'stroom', 'kaart'].indexOf(u.basis) >= 0) ui.basis = u.basis;
+  if (TABS.indexOf(u.basis) >= 0) ui.basis = u.basis;
   if (['loopt', 'stil', 'klaar', 'alles'].indexOf(u.pfilter) >= 0) ui.pfilter = u.pfilter;
   if (['lijst', 'bord'].indexOf(u.pview) >= 0) ui.pview = u.pview;
   if (['alles', 'vast'].indexOf(u.ifilter) >= 0) ui.ifilter = u.ifilter;
   if (['alles', 'projecten', 'ideeen', 'gedachten', 'notities'].indexOf(u.sfilter) >= 0) ui.sfilter = u.sfilter;
 })();
 const bewaarUi = () => store.set(KEY_UI, { basis: ui.basis, pfilter: ui.pfilter, pview: ui.pview, ifilter: ui.ifilter, sfilter: ui.sfilter });
-const mq = window.matchMedia ? window.matchMedia('(min-width: 900px)') : { matches: false };
-const isBreed = () => !!mq.matches;
+const mq = window.matchMedia('(min-width: 900px)');
+const isBreed = () => mq.matches;
 
 function chipsHtml(soort, opties, actief, kleur, extra) {
   return '<div class="chips' + (extra ? ' ' + extra : '') + '" role="group" aria-label="Filter">' + opties.map((o) => {
@@ -789,8 +805,8 @@ function segHtml() {
 
 function projectKaart(it) {
   const k = kleurVan(it), rust = isRust(it), s = statusVan(it);
-  return '<a class="pk' + (rust ? ' rust' : '') + (ui.sel === it.id ? ' sel' : '') + '" href="#projecten/' + encodeURIComponent(it.id) + '" style="border-color:' + (rust ? '#4A4A4F' : rgba(k, 0.35)) + '">' +
-    '<span class="kop">' + dot(s) + '<span class="titel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</span>' + (rust ? '<span class="lbl">' + s + '</span>' : '') + '</span>' +
+  return '<a class="pk' + (rust ? ' rust' : '') + selKlas(it) + '" href="' + adresVan('projecten', it) + '" style="border-color:' + (rust ? '#4A4A4F' : rgba(k, 0.35)) + '">' +
+    '<span class="kop">' + dot(s) + '<span class="titel" style="color:' + titelKleur(it, rust) + '">' + esc(it.titel) + '</span>' + (rust ? '<span class="lbl">' + s + '</span>' : '') + '</span>' +
     (it.waar ? '<span><span class="kopje" style="color:' + (rust ? '#B8BCC2' : k) + '">Waar sta ik' + standSinds(it) + '</span><span class="tekst clamp3">' + esc(it.waar) + '</span></span>' : '') +
     (it.volgende ? '<span class="stap' + (rust ? ' rust' : '') + '"><span class="kopje">Volgende stap</span><span class="tekst">' + esc(it.volgende) + '</span></span>' : '') +
     (!it.waar && !it.volgende && it.tekst ? '<span class="tekst clamp3">' + esc(it.tekst) + '</span>' : '') + '</a>';
@@ -799,7 +815,7 @@ const standSinds = (it) => (it.waarsinds ? ' <span class="sinds">sinds ' + datum
 /* Een project met een datum in de toekomst wacht nog en staat onderaan, op één regel */
 const projectWacht = (it) => statusVan(it) === 'loopt' && wachtNog(it);
 const opProject = (a, b) => (projectWacht(a) ? 1 : 0) - (projectWacht(b) ? 1 : 0) || (projectWacht(a) && a.herinner !== b.herinner ? (a.herinner < b.herinner ? -1 : 1) : opRecent(a, b));
-const wachtKaart = (it) => '<a class="pk rust wacht' + (ui.sel === it.id ? ' sel' : '') + '" href="#projecten/' + encodeURIComponent(it.id) + '" style="border-color:#4A4A4F"><span class="titel">' + esc(it.titel) + '</span><span class="lbl">vanaf ' + datum(it.herinner, true) + '</span></a>';
+const wachtKaart = (it) => '<a class="pk rust wacht' + selKlas(it) + '" href="' + adresVan('projecten', it) + '" style="border-color:#4A4A4F"><span class="titel">' + esc(it.titel) + '</span><span class="lbl">vanaf ' + datum(it.herinner, true) + '</span></a>';
 function zichtbareProjecten() {
   return items.filter(isProject).filter((it) => vk.verberg || ui.pfilter === 'alles' || statusVan(it) === ui.pfilter).sort(opProject);
 }
@@ -813,21 +829,21 @@ function projectenHtml() {
 function bordHtml() {
   const proj = items.filter(isProject);
   const kolommen = [
-    ['Idee', kleurTak('ideeen') || '#FFD447', items.filter(isIdee).sort((a, b) => klaarLaatst(a, b) || opRecent(a, b)), 'Nog geen ideeën.'],
+    ['Idee', kleurTak('ideeen'), items.filter(isIdee).sort((a, b) => klaarLaatst(a, b) || opRecent(a, b)), 'Nog geen ideeën.'],
     ['Loopt', DOT.loopt, proj.filter((it) => statusVan(it) === 'loopt').sort(opProject), 'Niets dat loopt.'],
     ['Stil', DOT.stil, proj.filter((it) => it.status === 'stil').sort(opRecent), 'Niets stilgelegd.'],
     ['Klaar', DOT.klaar, proj.filter((it) => it.status === 'klaar').sort(opRecent), 'Nog niets afgerond.']
   ].filter((c) => !vk.verberg || (c[0] !== 'Stil' && c[0] !== 'Klaar'));
   return '<div class="bord">' + kolommen.map((c) => '<section class="kolom"><h2><span class="dot" aria-hidden="true" style="background:' + c[1] + '"></span><span>' + c[0] + '</span><span>' + c[2].length + '</span></h2>' +
     (c[2].length ? c[2].map((it) => {
-      const k = kleurVan(it), wacht = isProject(it) && projectWacht(it), rust = isRust(it) || wacht, sub = wacht ? 'Vanaf ' + datum(it.herinner, true) : it.volgende || it.tekst || it.waar;
-      return '<a class="bk' + (rust ? ' rust' : '') + (ui.sel === it.id ? ' sel' : '') + '" href="#projecten/' + encodeURIComponent(it.id) + '"><span class="titel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</span>' + (sub ? '<span class="tekst clamp3">' + esc(sub) + '</span>' : '') + '</a>';
+      const wacht = isProject(it) && projectWacht(it), rust = isRust(it) || wacht, sub = wacht ? 'Vanaf ' + datum(it.herinner, true) : it.volgende || it.tekst || it.waar;
+      return '<a class="bk' + (rust ? ' rust' : '') + selKlas(it) + '" href="' + adresVan('projecten', it) + '"><span class="titel" style="color:' + titelKleur(it, rust) + '">' + esc(it.titel) + '</span>' + (sub ? '<span class="tekst clamp3">' + esc(sub) + '</span>' : '') + '</a>';
     }).join('') : '<p class="leeg klein">' + c[3] + '</p>') + '</section>').join('') + '</div>';
 }
 function ideeKaart(it) {
   const k = kleurVan(it), rust = isRust(it);
-  return '<a class="ik' + (rust ? ' rust' : '') + (ui.sel === it.id ? ' sel' : '') + '" href="#ideeen/' + encodeURIComponent(it.id) + '" style="border-color:' + (rust ? '#4A4A4F' : rgba(k, 0.3)) + ';background:' + (rust ? '#000' : rgba(k, 0.05)) + '">' +
-    '<span class="ikop"><span class="titel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</span>' + (it.vast ? '<span role="img" aria-label="Vastgezet" style="flex:none;color:' + k + '">' + icon('pin', 16) + '</span>' : '') + '</span>' +
+  return '<a class="ik' + (rust ? ' rust' : '') + selKlas(it) + '" href="' + adresVan('ideeen', it) + '" style="border-color:' + (rust ? '#4A4A4F' : rgba(k, 0.3)) + ';background:' + (rust ? '#000' : rgba(k, 0.05)) + '">' +
+    '<span class="ikop"><span class="titel" style="color:' + titelKleur(it, rust) + '">' + esc(it.titel) + '</span>' + (it.vast ? '<span role="img" aria-label="Vastgezet" style="flex:none;color:' + k + '">' + icon('pin', 16) + '</span>' : '') + '</span>' +
     (it.tekst || it.waar ? '<span class="tekst clamp5">' + esc(it.tekst || it.waar) + '</span>' : '') +
     '<span class="dat">' + esc([rust ? 'Klaar' : '', datum(it.laatst, true), it.notities.length ? notitiesTekst(it) : ''].filter(Boolean).join(', ')) + '</span></a>';
 }
@@ -953,9 +969,6 @@ function taakPillen(it) {
   if (it.moeite) h += pil(MOEITE[it.moeite].naam, GRIJS, rgba(GRIJS, 0.1), false);
   return h;
 }
-const VINK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const PLUSJE = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
-const PIJLTJE = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 /* Keuzes op de pagina. Een knop zegt wat er nu staat en opent de andere keuzes. De app toont alleen wat bij de soort past;
    wat nog leeg is, staat er grijs bij met een plus. Een voorstel van Claude is gestreept, en één tik bevestigt het. */
 const WERK = { klein: 'Half uur', middel: 'Paar uur', groot: 'Groot werk' };
@@ -990,12 +1003,12 @@ function taakRij(it) {
     if (it.moeite) delen.push([TIJD[it.moeite]]);
   }
   const sub = delen.filter((d) => d[0]).map((d, i) => { const t = esc(i ? d[0].charAt(0).toLowerCase() + d[0].slice(1) : d[0]); return d[1] ? '<b style="color:' + d[1] + '">' + t + '</b>' : t; }).join(', ');
-  return '<div class="taak' + (kan ? ' metvink' : '') + (ui.sel === it.id ? ' sel' : '') + '"><a href="#nu/' + encodeURIComponent(it.id) + '"><span class="titel" style="color:' + (af ? '#8E939A' : tint(kleurVan(it), 0.35)) + '">' + esc(it.titel) + '</span>' + (sub ? '<span class="tsub">' + sub + '</span>' : '') + '</a>' +
+  return '<div class="taak' + (kan ? ' metvink' : '') + selKlas(it) + '"><a href="' + adresVan('nu', it) + '"><span class="titel" style="color:' + (af ? '#8E939A' : licht(it)) + '">' + esc(it.titel) + '</span>' + (sub ? '<span class="tsub">' + sub + '</span>' : '') + '</a>' +
     (kan ? '<button type="button" class="vink' + (af ? ' af' : '') + '" data-klaar="' + esc(it.id) + '" aria-pressed="' + af + '" aria-label="Klaar: ' + esc(it.titel) + '" title="' + (af ? 'Toch niet klaar' : 'Klaar') + '"><span>' + VINK + '</span></button>' : '') + (kan && !af && it.voorstel ? voorstelKnop(it) : '') + '</div>';
 }
 function terugKaart(it, label, tekst) {
   const k = kleurVan(it);
-  return '<a class="zr' + (ui.sel === it.id ? ' sel' : '') + '" href="#nu/' + encodeURIComponent(it.id) + '"><span class="kopje" style="color:' + k + '">' + esc(label) + '</span><span class="titel" style="margin-top:3px">' + esc(tekst || it.titel) + '</span>' +
+  return '<a class="zr' + selKlas(it) + '" href="' + adresVan('nu', it) + '"><span class="kopje" style="color:' + k + '">' + esc(label) + '</span><span class="titel" style="margin-top:3px">' + esc(tekst || it.titel) + '</span>' +
     (!tekst && it.tekst ? '<span class="tekst clamp5">' + esc(it.tekst) + '</span>' : '') + '</a>';
 }
 /* Het kaartje van de dag: lezen en meteen antwoorden */
@@ -1003,7 +1016,7 @@ const KEUZES = [['houden', 'Houden', 'Komt later terug, elke keer na een langere
 function bekijkKaart(it, label) {
   if (!kanSchrijven() || !kanTerug(it)) return terugKaart(it, label);
   const k = kleurVan(it), n = it.notities[it.notities.length - 1], tekst = it.tekst || it.waar || (n ? n.tekst : '');
-  return '<section class="bekijk' + (ui.sel === it.id ? ' sel' : '') + '" style="border-color:' + rgba(k, 0.35) + '" aria-label="' + esc(it.titel) + '"><a href="#nu/' + encodeURIComponent(it.id) + '"><span class="kopje" style="color:' + k + '">' + esc(label) + '</span><span class="titel">' + esc(it.titel) + '</span>' + (tekst ? '<span class="tekst clamp5">' + esc(tekst) + '</span>' : '') + '</a><div class="keuzes">' +
+  return '<section class="bekijk' + selKlas(it) + '" style="border-color:' + rgba(k, 0.35) + '" aria-label="' + esc(it.titel) + '"><a href="' + adresVan('nu', it) + '"><span class="kopje" style="color:' + k + '">' + esc(label) + '</span><span class="titel">' + esc(it.titel) + '</span>' + (tekst ? '<span class="tekst clamp5">' + esc(tekst) + '</span>' : '') + '</a><div class="keuzes">' +
     KEUZES.map((o, i) => '<button type="button" data-antwoord="' + o[0] + '" data-id="' + esc(it.id) + '" title="' + o[2] + '"' + (o[0] === 'later' ? ' aria-haspopup="dialog"' : '') + (i ? '' : ' style="border-color:' + k + ';color:' + k + '"') + '>' + o[1] + '</button>').join('') + '</div></section>';
 }
 const sindsLabel = (it) => soortNaam(it) + (it.sinds ? ', ' + datum(it.sinds, true) : '');
@@ -1038,11 +1051,12 @@ function nuHtml() {
 /* Het postvak: wat je in de app typte en Claude nog niet heeft ingedeeld */
 const postStaat = (p) => (mijnRij().some((o) => o.op === 'post' && o.post.id === p.id) ? 'Nog niet verstuurd' : 'Wacht op Claude');
 const weghaalKnop = (p) => (kanSchrijven() ? '<button type="button" class="weghaal" data-weg="' + esc(p.id) + '" aria-label="Weghalen: ' + esc(p.tekst.slice(0, 60)) + '">Weghalen</button>' : '');
+const postRij = (p, bij) => '<li class="wr"><span class="sdot" aria-hidden="true"></span><span><span class="slbl">' + esc(postStaat(p) + bij) + '</span><span class="stxt">' + metLinks(p.tekst) + '</span></span>' + weghaalKnop(p) + '</li>';
 function postHtml() {
   if (!post.length) return '';
   return '<h2 class="dag">Postvak</h2><ol class="stroom">' + post.slice().reverse().map((p) => {
     const bij = p.bij && byId[p.bij] ? ', bij ' + byId[p.bij].titel : '';
-    return '<li class="wr"><span class="sdot" aria-hidden="true"></span><span><span class="slbl">' + esc(postStaat(p) + bij) + '</span><span class="stxt">' + metLinks(p.tekst) + '</span></span>' + weghaalKnop(p) + '</li>';
+    return postRij(p, bij);
   }).join('') + '</ol>';
 }
 const LEEG_STROOM = { alles: 'Nog niets in de stroom.', projecten: 'Nog niets over projecten.', ideeen: 'Nog geen ideeën. Stuur Claude een idee, dan komt het hier.', gedachten: 'Nog geen gedachten. Stuur Claude een gedachte, dan komt die hier.', notities: 'Nog geen notities.' };
@@ -1055,7 +1069,7 @@ function stroomHtml() {
     const it = e.it, k = kleurVan(it), klaar = it.status === 'klaar', wat = (e.nieuw ? NIEUW[it.tak] || 'nieuw' : (e.notities === 1 ? 'notitie' : e.notities + ' notities')) + (klaar ? ', klaar' : '');
     /* Wat van vandaag of gisteren is, staat er met zijn plek als knop. Zo zie je waar Claude iets neerzette, en kun je het verplaatsen. */
     const vers = kanSchrijven() && !klaar && e.datum && dagenTot(e.datum) >= -1;
-    h += '<li class="sr' + (ui.sel === it.id ? ' sel' : '') + '"><span class="sdot" aria-hidden="true" style="background:' + k + '"></span><div><div class="skop"><a class="stit" href="#stroom/' + encodeURIComponent(it.id) + '" style="color:' + tint(k, 0.35) + '">' + esc(it.titel) + '</a>' +
+    h += '<li class="sr' + selKlas(it) + '"><span class="sdot" aria-hidden="true" style="background:' + k + '"></span><div><div class="skop"><a class="stit" href="' + adresVan('stroom', it) + '" style="color:' + licht(it) + '">' + esc(it.titel) + '</a>' +
       (vers ? '<button type="button" class="swat" data-kies="verplaats" data-id="' + esc(it.id) + '" data-dag="' + e.datum + '"' + (e.nieuw ? ' data-nieuw' : '') + ' aria-haspopup="dialog" title="Verplaatsen" aria-label="Verplaatsen: ' + esc(it.titel) + ', ' + wat + '">' + wat + PIJLTJE + '</button>' : '<span class="swat">' + wat + '</span>') + '</div>' +
       e.regels.map((t) => '<span class="stxt">' + esc(t) + '</span>').join('') + (vers && e.nieuw && it.voorstel ? voorstelKnop(it) : '') + '</div></li>';
   });
@@ -1098,8 +1112,8 @@ function zoekHtml() {
     if (!r.length) return;
     h += '<h2 class="zgroep">' + g + '</h2>';
     h += r.map((x) => {
-      const k = kleurVan(x.it), kop = x.groep === 'Notities' ? x.it.titel + (x.datum ? ', ' + datum(x.datum, true) : '') : x.it.titel;
-      return '<a class="zr' + (ui.sel === x.it.id ? ' sel' : '') + '" href="#zoek/' + encodeURIComponent(x.it.id) + '"><span class="titel" style="color:' + tint(k, 0.35) + '">' + markeer(kop, x.groep === 'Notities' ? '' : q) + '</span>' + (x.tekst ? '<span class="tekst clamp3">' + markeer(x.tekst, q) + '</span>' : '') + '</a>';
+      const kop = x.groep === 'Notities' ? x.it.titel + (x.datum ? ', ' + datum(x.datum, true) : '') : x.it.titel;
+      return '<a class="zr' + selKlas(x.it) + '" href="' + adresVan('zoek', x.it) + '"><span class="titel" style="color:' + licht(x.it) + '">' + markeer(kop, x.groep === 'Notities' ? '' : q) + '</span>' + (x.tekst ? '<span class="tekst clamp3">' + markeer(x.tekst, q) + '</span>' : '') + '</a>';
     }).join('');
   });
   return h;
@@ -1110,17 +1124,16 @@ function renderLijst() {
   $('l-kop').hidden = zoek;
   $('l-zoekrij').hidden = !zoek;
   $('l-titel').textContent = NAMEN[v] || 'Brein';
-  zetSub();
   let rij = '', body = '';
   if (!B) body = leeg('Laden…');
   else if (v === 'projecten') {
     const p = items.filter(isProject), tel = (s) => p.filter((it) => statusVan(it) === s).length;
-    rij = segHtml() + (vk.verberg ? '' : chipsHtml('pfilter', [['loopt', 'Loopt', tel('loopt')], ['stil', 'Stil', tel('stil')], ['klaar', 'Klaar', tel('klaar')], ['alles', 'Alles', p.length]], ui.pfilter, kleurTak('projecten') || '#FF8A4C'));
+    rij = segHtml() + (vk.verberg ? '' : chipsHtml('pfilter', [['loopt', 'Loopt', tel('loopt')], ['stil', 'Stil', tel('stil')], ['klaar', 'Klaar', tel('klaar')], ['alles', 'Alles', p.length]], ui.pfilter, kleurTak('projecten')));
     if (bord) rij = segHtml();
     body = bord ? bordHtml() : projectenHtml();
   } else if (v === 'ideeen') {
     const i = items.filter(isIdee);
-    rij = chipsHtml('ifilter', [['alles', 'Alles', i.length], ['vast', 'Vastgezet', i.filter((it) => it.vast).length]], ui.ifilter, kleurTak('ideeen') || '#FFD447');
+    rij = chipsHtml('ifilter', [['alles', 'Alles', i.length], ['vast', 'Vastgezet', i.filter((it) => it.vast).length]], ui.ifilter, kleurTak('ideeen'));
     body = ideeenHtml();
   } else if (v === 'nu') {
     const af = afgerondeItems().length;
@@ -1128,18 +1141,21 @@ function renderLijst() {
     rij = chipsHtml('nfilter', [['nu', 'Nu'], ['alles', 'Alle taken', openTaken().length]].concat(vk.verberg ? [] : [['klaar', 'Klaar', af]]), ui.nfilter, kleurTak(TAAK));
     body = nuHtml();
   } else if (v === 'stroom') {
-    rij = chipsHtml('sfilter', [['alles', 'Alles', null, '#FFFFFF'], ['projecten', 'Projecten', null, kleurTak('projecten') || '#FF8A4C'], ['ideeen', 'Ideeën', null, kleurTak('ideeen') || '#FFD447'], ['gedachten', 'Gedachten', null, kleurTak('gedachten') || '#5EE6F5'], ['notities', 'Notities', null, '#C9CDD2']], ui.sfilter, '#FFFFFF', 'schuif');
+    rij = chipsHtml('sfilter', [['alles', 'Alles', null, '#FFFFFF'], ['projecten', 'Projecten', null, kleurTak('projecten')], ['ideeen', 'Ideeën', null, kleurTak('ideeen')], ['gedachten', 'Gedachten', null, kleurTak('gedachten')], ['notities', 'Notities', null, '#C9CDD2']], ui.sfilter, '#FFFFFF', 'schuif');
     body = stroomHtml();
   } else if (zoek) body = zoekHtml();
-  $('l-rij').innerHTML = rij;
+  vulIn($('l-rij'), rij);
   const schuif = $('l-rij').querySelector('.schuif'), actiefChip = schuif && schuif.querySelector('[aria-pressed="true"]');
   if (actiefChip) { const r1 = schuif.getBoundingClientRect(), r2 = actiefChip.getBoundingClientRect(); if (r2.right > r1.right) schuif.scrollLeft += r2.right - r1.right + 16; }
   $('l-rij').hidden = !rij;
   vulIn($('l-body'), '<div class="inhoud' + (bord ? ' vrij' : '') + '">' + body + '</div>');
 }
 
-/* Tekent een vak opnieuw. Stond het toetsenbord op een knop, dan blijft het daar. */
+/* Tekent een vak opnieuw, maar alleen als er iets veranderde. Stond het toetsenbord op een knop, dan blijft het daar. */
+const getekend = new Map();
 function vulIn(vak, html) {
+  if (getekend.get(vak) === html) return;
+  getekend.set(vak, html);
   const a = document.activeElement, wie = a && vak.contains(a) ? ['data-klaar', 'data-kies', 'data-stap', 'data-meer', 'data-id', 'data-dag'].filter((s) => a.hasAttribute(s)).map((s) => '[' + s + '="' + CSS.escape(a.getAttribute(s)) + '"]').join('') : '';
   vak.innerHTML = html;
   const n = wie && vak.querySelector(wie);
@@ -1169,7 +1185,7 @@ $('d-body').addEventListener('toggle', (e) => { gedaanOpen = e.target.open ? ui.
 function hoortBij(it) {
   const l = verbandenVan(it);
   if (!l.length) return '';
-  return '<h3 class="hkop">Hoort bij</h3><div class="hoort">' + l.map((x) => { const k = kleurVan(x); return '<a class="hpil" href="#' + ui.view + '/' + encodeURIComponent(x.id) + '" style="border-color:' + rgba(k, 0.45) + ';color:' + tint(k, 0.35) + '"><span class="dot" aria-hidden="true" style="background:' + k + '"></span><span>' + esc(x.titel) + '</span></a>'; }).join('') +
+  return '<h3 class="hkop">Hoort bij</h3><div class="hoort">' + l.map((x) => { const k = kleurVan(x); return '<a class="hpil" href="' + adresVan(ui.view, x) + '" style="border-color:' + rgba(k, 0.45) + ';color:' + licht(x) + '"><span class="dot" aria-hidden="true" style="background:' + k + '"></span><span>' + esc(x.titel) + '</span></a>'; }).join('') +
     (kanSchrijven() ? kiesKnop(it, 'verband', PLUSJE, 'nog', ' aria-haspopup="dialog" title="Verbanden wijzigen" aria-label="Verbanden wijzigen"') : '') + '</div>';
 }
 function renderDetail() {
@@ -1183,12 +1199,12 @@ function renderDetail() {
   const it = ui.sel ? byId[ui.sel] : null;
   if (!it) {
     const t = !B ? 'Laden…' : (ui.view === 'ideeen' ? 'Kies een idee om het hier te bekijken.' : (ui.view === 'stroom' ? 'Kies iets uit de stroom om het hier te bekijken.' : (ui.view === 'zoek' ? 'Kies een resultaat om het hier te bekijken.' : (ui.view === 'nu' ? 'Kies iets om het hier te bekijken.' : 'Kies een project om te zien waar je staat.'))));
-    $('d-body').innerHTML = '<div class="inhoud dbreed">' + leeg(t) + '</div>';
+    vulIn($('d-body'), '<div class="inhoud dbreed">' + leeg(t) + '</div>');
     return;
   }
   const k = kleurVan(it), rust = isRust(it);
   const kies = kanSchrijven() && it.status !== 'klaar';
-  let h = '<div class="inhoud dbreed"><h2 class="dtitel" style="color:' + (rust ? '#C9CDD2' : tint(k, 0.35)) + '">' + esc(it.titel) + '</h2><div class="dmeta' + (kies ? ' keuze' : '') + '">';
+  let h = '<div class="inhoud dbreed"><h2 class="dtitel" style="color:' + titelKleur(it, rust) + '">' + esc(it.titel) + '</h2><div class="dmeta' + (kies ? ' keuze' : '') + '">';
   if (kies) h += keuzePillen(it);
   else {
     if (isProject(it)) { const s = STATUS[statusVan(it)]; h += pil(s.naam, s.kleur, rgba(s.kleur, 0.12), true); }
@@ -1211,7 +1227,7 @@ function renderDetail() {
   if (it.tekst) h += '<section class="blok" style="border-color:' + rgba(k, 0.35) + '"><h3 style="color:' + k + '">Omschrijving</h3><p>' + metLinks(it.tekst) + '</p></section>';
   h += '<h3 class="dkop">Notities</h3>';
   const wacht = post.filter((p) => p.bij === it.id).reverse();
-  if (wacht.length) h += '<ol class="stroom">' + wacht.map((p) => '<li class="wr"><span class="sdot" aria-hidden="true"></span><span><span class="slbl">' + postStaat(p) + '</span><span class="stxt">' + metLinks(p.tekst) + '</span></span>' + weghaalKnop(p) + '</li>').join('') + '</ol>';
+  if (wacht.length) h += '<ol class="stroom">' + wacht.map((p) => postRij(p, '')).join('') + '</ol>';
   if (!it.notities.length && !wacht.length) h += '<p class="leeg klein">Nog geen notities.</p>';
   else {
     const nieuw = opVolgorde(it.notities);
@@ -1226,14 +1242,14 @@ function renderDetail() {
   vulIn($('d-body'), h + '</div>');
 }
 
-const TABS = ['projecten', 'ideeen', 'nu', 'stroom', 'kaart'];
-const TABNAAM = { nu: 'Nu' };
-const tabKleur = (v) => (v === 'projecten' ? kleurTak('projecten') : (v === 'ideeen' ? kleurTak('ideeen') : (v === 'nu' ? kleurTak(TAAK) : (v === 'stroom' ? kleurTak('gedachten') : '#FFFFFF')))) || '#FFFFFF';
+/* Elk tabblad heeft de kleur van een tak; de kaart en het zoeken zijn wit */
+const TABTAK = { projecten: 'projecten', ideeen: 'ideeen', nu: TAAK, stroom: 'gedachten' };
+const tabKleur = (v) => kleurTak(TABTAK[v]) || '#FFFFFF';
 function renderNav() {
   const actief = ui.view === 'zoek' ? '' : ui.view, nieuw = B ? nieuwAanDeBeurt() : 0;
-  $('tabs').innerHTML = TABS.map((v) => { const on = v === actief; return '<a href="#' + v + '"' + (on ? ' aria-current="page"' : '') + ' style="color:' + (on ? tabKleur(v) : '#8E939A') + '"><span class="tic">' + icon(v, 24) + (v === 'nu' && nieuw ? '<span class="tbadge" aria-hidden="true">' + nieuw + '</span>' : '') + '</span><span>' + (TABNAAM[v] || NAMEN[v]) + '</span></a>'; }).join('');
+  vulIn($('tabs'), TABS.map((v) => { const on = v === actief; return '<a href="#' + v + '"' + (on ? ' aria-current="page"' : '') + ' style="color:' + (on ? tabKleur(v) : '#8E939A') + '"><span class="tic">' + icon(v, 24) + (v === 'nu' && nieuw ? '<span class="tbadge" aria-hidden="true">' + nieuw + '</span>' : '') + '</span><span>' + (v === 'nu' ? 'Nu' : NAMEN[v]) + '</span></a>'; }).join(''));
   const tel = { projecten: items.filter(isProject).length, ideeen: items.filter(isIdee).length, nu: openTaken().length, stroom: '', kaart: '' };
-  $('s-nav').innerHTML = TABS.map((v) => { const on = v === actief; return '<a href="#' + v + '"' + (on ? ' aria-current="page"' : '') + ' style="color:' + (on ? tabKleur(v) : '#C9CDD2') + '">' + icon(v, 20) + '<span>' + NAMEN[v] + '</span>' + (B && tel[v] !== '' ? '<span class="tel">' + tel[v] + '</span>' : '') + '</a>'; }).join('');
+  vulIn($('s-nav'), TABS.map((v) => { const on = v === actief; return '<a href="#' + v + '"' + (on ? ' aria-current="page"' : '') + ' style="color:' + (on ? tabKleur(v) : '#C9CDD2') + '">' + icon(v, 20) + '<span>' + NAMEN[v] + '</span>' + (B && tel[v] !== '' ? '<span class="tel">' + tel[v] + '</span>' : '') + '</a>'; }).join(''));
   zetSub();
 }
 
@@ -1255,15 +1271,14 @@ function renderAll() {
   $('lijst').classList.toggle('span', breed && bord);
   $('detail').classList.toggle('drawer', lade && !!ui.sel);
   renderNav();
-  if (!kaart) renderLijst();
+  /* Op een telefoon staat een pagina in plaats van de lijst. Die lijst komt pas weer aan de beurt als je teruggaat. */
+  if (!$('lijst').hidden) { renderLijst(); $('l-body').scrollTop = scrollStand[ui.view] || 0; }
   renderDetail();
-  if (!$('lijst').hidden) $('l-body').scrollTop = scrollStand[ui.view] || 0;
   if (ui.sel !== vorigeSel) $('d-body').scrollTop = 0;
   vorigeView = ui.view; vorigeSel = ui.sel;
   if (kaart && !$('kaart').hidden) kaartTonen();
 }
 
-let wachtSel = '';
 function route() {
   let h = '';
   try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { h = ''; }
@@ -1274,17 +1289,16 @@ function route() {
   ui.view = v;
   if (v !== 'zoek') ui.basis = v;
   ui.sel = id && byId[id] ? id : null;
-  wachtSel = id && !B ? id : '';
   if (!ui.sel && isBreed() && v === 'projecten' && ui.pview === 'lijst' && B) { const e = zichtbareProjecten()[0]; if (e) ui.sel = e.id; }
   if (!ui.sel && isBreed() && v === 'nu' && ui.nfilter === 'nu' && B) { const b = aanDeBeurt(), e = b.anders[0] || b.taken[0] || b.kaarten[0] || (b.notities[0] && b.notities[0].it); if (e) ui.sel = e.id; }
   bewaarUi();
   renderAll();
-  if (v === 'zoek' && !id) setTimeout(() => { if (nsheet.hidden) $('q').focus(); }, 30);
+  if (v === 'zoek' && !id) setTimeout(() => { if (!invoerBlad.open) $('q').focus(); }, 30);
 }
 window.addEventListener('hashchange', route);
 
 $('l-rij').addEventListener('click', (e) => {
-  const b = e.target.closest ? e.target.closest('button[data-f]') : null;
+  const b = dichtbij(e, 'button[data-f]');
   if (!b) return;
   ui[b.getAttribute('data-f')] = b.getAttribute('data-w');
   scrollStand[ui.view] = 0;
@@ -1326,18 +1340,18 @@ const NARROW = { M: 16, GX: 30, GY: 10, GB: 22, RG: 30, BOOG: 0.16 };
 const WIDE = { M: 32, GX: 46, GY: 14, GB: 30, RG: 48, BOOG: 0.2 };
 const WD = [0, 4, 2.6, 1.8, 1.4], AL = [0, 0.85, 0.6, 0.45, 0.38];
 const NS = 'http://www.w3.org/2000/svg';
-const PLUS = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>';
+const PLUS = icon('plus', 13, 2.7);
 const MAX_NOTES = 8;
 const clampS = (s) => Math.max(0.3, Math.min(1.8, s));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
 const f1 = (v) => Math.round(v * 10) / 10;
-const kaartPane = $('kaart'), vp = $('vp'), canvas = $('canvas'), origin = $('origin'), svg = $('links');
-const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-let DATA = [], by = {}, els = {}, paths = {}, banden = [], kaartVuil = true, alles = null, vorigeVerrassing = '', verrasT = 0;
+const kaartPane = $('kaart'), vp = $('vp'), canvas = $('canvas'), origin = $('origin'), lijnen = $('lijnen'), stippels = $('stippels');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+let DATA = [], by = {}, inBeeld = [], banden = [], kaartVuil = true, alles = null, vorigeVerrassing = '', verrasT = 0;
 const st = { open: {}, focus: 'root', scale: null };
-let VW = 0, VH = 0, P = NARROW, geo = null, shown = null, anim = 0, target = null, touched = false, BOX = {};
+let VW = 0, VH = 0, P = NARROW, geo = null, shown = null, anim = 0, target = null, touched = false;
 
-function boom(b) {
+function boom() {
   const T = [{ id: 'root', p: null, kind: 'root' }];
   const takNode = {};
   takken.forEach((t) => { const n = { id: 't:' + t.id, p: 'root', kind: 'branch', label: t.naam, c: t.kleur, count: 0 }; takNode[t.id] = n; T.push(n); });
@@ -1365,71 +1379,73 @@ function boom(b) {
   return T;
 }
 
+function maakPad(klas) {
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('class', klas);
+  return p;
+}
+/* Het kaartje en zijn lijn. Dat gebeurt pas als het voor het eerst in beeld komt: de meeste kaartjes blijven dicht. */
+function maakKnoop(n) {
+  const c = n.c || '#FFFFFF';
+  const b = make('button', 'n k' + n.kind);
+  b.type = 'button';
+  if (n.kind === 'root') { b.innerHTML = 'Mijn<br>brein'; b.setAttribute('aria-label', 'Mijn brein, toon alles'); }
+  if (n.kind === 'branch') {
+    Object.assign(b.style, { borderColor: c, background: shade(c, 0.17), color: c });
+    const k = make('span', 'cnt', String(n.count));
+    Object.assign(k.style, { background: rgba(c, 0.14), color: tint(c, 0.35) });
+    b.append(make('span', '', n.label), k);
+  }
+  if (n.kind === 'project' || n.kind === 'item') {
+    const rust = n.status === 'stil' || n.status === 'klaar';
+    if (rust) Object.assign(b.style, { border: '1px dashed #4A4A4F', background: '#000000', color: '#9AA0A6' });
+    else Object.assign(b.style, { border: '1px solid ' + rgba(c, 0.45), background: n.kind === 'project' ? '#0D0D0D' : '#0B0B0B', color: tint(c, 0.35) });
+    if (n.status) { const d = make('span', 'dot'); d.style.background = DOT[n.status]; d.setAttribute('aria-hidden', 'true'); b.append(d); }
+    b.append(make('span', 'kl', n.label));
+    if (rust) b.append(make('span', 'stil', n.status));
+  }
+  if (n.kind === 'toggle') {
+    Object.assign(b.style, { border: '1px solid ' + rgba(c, 0.32), color: tint(c, 0.35) });
+    const k = make('span', 'cnt', String(n.count));
+    k.style.background = rgba(c, 0.14);
+    b.append(make('span', '', n.label), k);
+  }
+  if (n.kind === 'detail') {
+    b.style.border = '1px solid ' + (n.dim ? '#3A3A3E' : rgba(c, 0.32));
+    const h = make('b', '', n.head);
+    h.style.color = n.step ? '#7CF29A' : (n.dim ? '#B8BCC2' : c);
+    const t = make('span', '', n.text);
+    t.style.color = n.dim ? '#C9CDD2' : '#E6E8EB';
+    b.append(h, t);
+  }
+  if (n.kind === 'note') b.append(make('small', '', n.date), make('span', '', n.text));
+  if (n.kids.length && (n.kind === 'project' || n.kind === 'toggle')) { n.meer = make('span', 'more'); n.meer.innerHTML = PLUS; b.append(n.meer); }
+  b.addEventListener('click', () => tap(n.id));
+  n.el = b;
+  if (n.p) {
+    n.pad = maakPad('lijn');
+    n.pad.setAttribute('stroke', rgba(c, AL[n.d]));
+    n.pad.setAttribute('stroke-width', String(WD[n.d]));
+    lijnen.append(n.pad);
+  }
+}
 function mount(T) {
   finish();
-  Object.keys(els).forEach((k) => { els[k].remove(); });
-  Object.keys(paths).forEach((k) => { paths[k].remove(); });
-  banden.forEach((x) => { x.pad.remove(); });
-  DATA = T; by = {}; els = {}; paths = {}; banden = [];
+  DATA.forEach((n) => { if (n.el) n.el.remove(); });
+  lijnen.textContent = '';
+  stippels.textContent = '';
+  DATA = T; by = {}; inBeeld = []; banden = [];
   T.forEach((n) => { by[n.id] = n; n.kids = []; });
   T.forEach((n) => { if (n.p && by[n.p]) by[n.p].kids.push(n); });
   T.forEach((n) => { let d = 0, a = n; while (a.p && by[a.p]) { d += 1; a = by[a.p]; } n.d = Math.min(d, 4); });
-  T.forEach((n) => {
-    const c = n.c || '#FFFFFF';
-    const b = make('button', 'n k' + n.kind);
-    b.type = 'button';
-    if (n.kind === 'root') { b.innerHTML = 'Mijn<br>brein'; b.setAttribute('aria-label', 'Mijn brein, toon alles'); }
-    if (n.kind === 'branch') {
-      Object.assign(b.style, { borderColor: c, background: shade(c, 0.17), color: c });
-      const k = make('span', 'cnt', String(n.count));
-      Object.assign(k.style, { background: rgba(c, 0.14), color: tint(c, 0.35) });
-      b.append(make('span', '', n.label), k);
-    }
-    if (n.kind === 'project' || n.kind === 'item') {
-      const rust = n.status === 'stil' || n.status === 'klaar';
-      if (rust) Object.assign(b.style, { border: '1px dashed #4A4A4F', background: '#000000', color: '#9AA0A6' });
-      else Object.assign(b.style, { border: '1px solid ' + rgba(c, 0.45), background: n.kind === 'project' ? '#0D0D0D' : '#0B0B0B', color: tint(c, 0.35) });
-      if (n.status) { const d = make('span', 'dot'); d.style.background = DOT[n.status]; d.setAttribute('aria-hidden', 'true'); b.append(d); }
-      b.append(make('span', 'kl', n.label));
-      if (rust) b.append(make('span', 'stil', n.status));
-    }
-    if (n.kind === 'toggle') {
-      Object.assign(b.style, { border: '1px solid ' + rgba(c, 0.32), color: tint(c, 0.35) });
-      const k = make('span', 'cnt', String(n.count));
-      k.style.background = rgba(c, 0.14);
-      b.append(make('span', '', n.label), k);
-    }
-    if (n.kind === 'detail') {
-      b.style.border = '1px solid ' + (n.dim ? '#3A3A3E' : rgba(c, 0.32));
-      const h = make('b', '', n.head);
-      h.style.color = n.step ? '#7CF29A' : (n.dim ? '#B8BCC2' : c);
-      const t = make('span', '', n.text);
-      t.style.color = n.dim ? '#C9CDD2' : '#E6E8EB';
-      b.append(h, t);
-    }
-    if (n.kind === 'note') b.append(make('small', '', n.date), make('span', '', n.text));
-    if (n.kids.length && (n.kind === 'project' || n.kind === 'toggle')) { const m = make('span', 'more'); m.innerHTML = PLUS; b.append(m); }
-    b.addEventListener('click', () => tap(n.id));
-    origin.append(b);
-    els[n.id] = b;
-    if (n.p) {
-      const p = document.createElementNS(NS, 'path');
-      p.setAttribute('fill', 'none');
-      p.setAttribute('stroke-linecap', 'round');
-      p.setAttribute('stroke', rgba(c, AL[n.d]));
-      p.setAttribute('stroke-width', String(WD[n.d]));
-      svg.append(p);
-      paths[n.id] = p;
-    }
-  });
   /* Een verband is een stippellijn tussen twee items, te zien zodra ze allebei openstaan */
-  items.forEach((it, i) => {
-    verbandenVan(it).forEach((x) => {
-      if (items.indexOf(x) < i || !by['i:' + it.id] || !by['i:' + x.id]) return;
-      const p = document.createElementNS(NS, 'path');
-      p.setAttribute('class', 'band');
-      svg.append(p);
-      banden.push({ van: 'i:' + it.id, naar: 'i:' + x.id, pad: p });
+  items.forEach((it) => {
+    it.hoortbij.forEach((id) => {
+      const van = by['i:' + it.id], naar = by['i:' + id];
+      if (!van || !naar || van === naar || banden.some((x) => (x.van === van && x.naar === naar) || (x.van === naar && x.naar === van))) return;
+      const pad = maakPad('band');
+      stippels.append(pad);
+      banden.push({ van: van, naar: naar, pad: pad });
     });
   });
   const grootte = (n) => 1 + n.kids.reduce((a, k) => a + grootte(k), 0);
@@ -1456,20 +1472,31 @@ function layout() {
   const open = st.open, vis = {};
   const walk = (n, show) => { vis[n.id] = show; n.kids.forEach((k) => walk(k, show && (n.kind === 'root' || !!open[n.id]))); };
   walk(by.root, true);
-  const box = {};
-  DATA.forEach((n) => { const e = els[n.id]; box[n.id] = [e.offsetWidth || 80, e.offsetHeight || 36]; });
   const V = DATA.filter((n) => vis[n.id]);
+  /* Eerst alles klaarzetten en dan pas meten, zodat de browser maar één keer hoeft te rekenen.
+     Van achter naar voren, zodat een nieuw kaartje op zijn plek in de volgorde komt en Tab klopt. */
+  let erna = null;
+  for (let k = DATA.length - 1; k >= 0; k -= 1) {
+    const n = DATA[k];
+    if (vis[n.id]) {
+      if (!n.el) { maakKnoop(n); origin.insertBefore(n.el, erna); }
+      n.el.hidden = false;
+      if (n.meer) n.meer.hidden = !!open[n.id];
+    }
+    erna = n.el || erna;
+  }
+  V.forEach((n) => { n.box = [n.el.offsetWidth || 80, n.el.offsetHeight || 36]; });
   const vk = (n) => n.kids.filter((k) => vis[k.id]);
   const H = {};
   const hoogte = (n) => {
     let som = 0;
     vk(n).forEach((k, i) => { som += hoogte(k) + (i ? P.GY : 0); });
-    H[n.id] = Math.max(box[n.id][1], som);
+    H[n.id] = Math.max(n.box[1], som);
     return H[n.id];
   };
   const pos = { root: [0, 0] };
   const plaats = (n, binnen, yc, kant) => {
-    const w = box[n.id][0], ks = vk(n);
+    const w = n.box[0], ks = vk(n);
     pos[n.id] = [binnen + kant * w / 2, yc];
     if (!ks.length) return;
     let tot = 0;
@@ -1477,7 +1504,7 @@ function layout() {
     let y = yc - tot / 2;
     ks.forEach((k) => { plaats(k, binnen + kant * (w + P.GX), y + H[k.id] / 2, kant); y += H[k.id] + P.GY; });
   };
-  const straal = box.root[0] / 2;
+  const straal = by.root.box[0] / 2;
   [1, -1].forEach((kant) => {
     const rij = by.root.kids.filter((t) => t.kant === kant);
     let tot = 0;
@@ -1493,8 +1520,8 @@ function layout() {
   const out = {};
   DATA.forEach((n) => { const v = !!vis[n.id], q = v ? pos[n.id] : at(n); out[n.id] = { x: q[0], y: q[1], o: v ? 1 : 0 }; });
   let ex = 1, ey = 1;
-  V.forEach((n) => { const q = pos[n.id], z = box[n.id]; ex = Math.max(ex, Math.abs(q[0]) + z[0] / 2); ey = Math.max(ey, Math.abs(q[1]) + z[1] / 2); });
-  return { pos: out, vis: vis, box: box, V: V, ex: ex, ey: ey };
+  V.forEach((n) => { const q = pos[n.id], z = n.box; ex = Math.max(ex, Math.abs(q[0]) + z[0] / 2); ey = Math.max(ey, Math.abs(q[1]) + z[1] / 2); });
+  return { pos: out, vis: vis, V: V, ex: ex, ey: ey };
 }
 
 function aim(L) {
@@ -1509,7 +1536,7 @@ function aim(L) {
     fit = sub;
   }
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  fit.forEach((n) => { const q = L.pos[n.id], z = L.box[n.id]; x0 = Math.min(x0, q.x - z[0] / 2); x1 = Math.max(x1, q.x + z[0] / 2); y0 = Math.min(y0, q.y - z[1] / 2); y1 = Math.max(y1, q.y + z[1] / 2); });
+  fit.forEach((n) => { const q = L.pos[n.id], z = n.box; x0 = Math.min(x0, q.x - z[0] / 2); x1 = Math.max(x1, q.x + z[0] / 2); y0 = Math.min(y0, q.y - z[1] / 2); y1 = Math.max(y1, q.y + z[1] / 2); });
   const onder = P.M + ($('k-open').hidden ? 58 : 110);
   const auto = Math.min(TEKST[vk.tekst] || 1, (VW - 2 * P.M) / Math.max(1, x1 - x0), (VH - P.M - onder) / Math.max(1, y1 - y0));
   const sc = clampS(st.scale || auto);
@@ -1529,35 +1556,46 @@ function center() { return { x: (vp.scrollLeft + VW / 2 - geo.cw / 2) / geo.s, y
 function toMap(mx, my) { return { x: (vp.scrollLeft + mx - geo.cw / 2) / geo.s, y: (vp.scrollTop + my - geo.ch / 2) / geo.s }; }
 function look(c) { vp.scrollLeft = geo.cw / 2 + c.x * geo.s - VW / 2; vp.scrollTop = geo.ch / 2 + c.y * geo.s - VH / 2; }
 
+/* Schrijft alleen wat verandert. Wat stilstaat, kost de browser dan niets. */
+function zetStijl(n, wat, waarde) { if (n[wat] !== waarde) { n[wat] = waarde; n.el.style[wat] = waarde; } }
+function zetPad(x, o, d) {
+  const dek = o.toFixed(3), lijn = o < 0.01 ? 'M0 0' : d;
+  if (x.dek !== dek) { x.dek = dek; x.pad.style.opacity = dek; }
+  if (x.lijn !== lijn) { x.lijn = lijn; x.pad.setAttribute('d', lijn); }
+}
+const boog = (ax, ay, x1, x2, bx, by) => 'M' + f1(ax) + ' ' + f1(ay) + 'C' + f1(x1) + ' ' + f1(ay) + ' ' + f1(x2) + ' ' + f1(by) + ' ' + f1(bx) + ' ' + f1(by);
 function drawLinks(pos) {
-  DATA.forEach((n) => {
+  inBeeld.forEach((n) => {
     if (!n.p) return;
-    const a = pos[n.p], b = pos[n.id], p = paths[n.id], o = Math.min(a.o, b.o), k = n.kant || 1;
-    const ax = a.x + (n.p === 'root' ? 0 : k * BOX[n.p][0] / 2), bx = b.x - k * BOX[n.id][0] / 2;
-    p.style.opacity = o.toFixed(3);
-    if (o < 0.01 || (bx - ax) * k < 2) { p.setAttribute('d', 'M0 0'); return; }
-    const h = (bx - ax) * 0.5;
-    p.setAttribute('d', 'M' + f1(ax) + ' ' + f1(a.y) + 'C' + f1(ax + h) + ' ' + f1(a.y) + ' ' + f1(bx - h) + ' ' + f1(b.y) + ' ' + f1(bx) + ' ' + f1(b.y));
+    const a = pos[n.p], b = pos[n.id], k = n.kant || 1;
+    const ax = a.x + (n.p === 'root' ? 0 : k * by[n.p].box[0] / 2), bx = b.x - k * n.box[0] / 2, h = (bx - ax) * 0.5;
+    zetPad(n, Math.min(a.o, b.o), (bx - ax) * k < 2 ? 'M0 0' : boog(ax, a.y, ax + h, bx - h, bx, b.y));
   });
   /* Aan dezelfde kant loopt een verband met een boog langs de buitenkant, anders door het midden */
   banden.forEach((x) => {
-    const a = pos[x.van], b = pos[x.naar], ka = by[x.van].kant, kb = by[x.naar].kant, zelfde = ka === kb, o = Math.min(a.o, b.o);
-    const ax = a.x + (zelfde ? ka : -ka) * BOX[x.van][0] / 2, bx = b.x + (zelfde ? kb : -kb) * BOX[x.naar][0] / 2;
+    const a = pos[x.van.id], b = pos[x.naar.id], ka = x.van.kant, kb = x.naar.kant, zelfde = ka === kb, o = Math.min(a.o, b.o);
+    if (o < 0.01) { zetPad(x, o, ''); return; }
+    const ax = a.x + (zelfde ? ka : -ka) * x.van.box[0] / 2, bx = b.x + (zelfde ? kb : -kb) * x.naar.box[0] / 2;
     const uit = Math.min(P.GX * 0.7 + Math.abs(b.y - a.y) * 0.1, 70), ver = ka * (Math.max(ax * ka, bx * ka) + uit), h = (bx - ax) / 2;
-    x.pad.style.opacity = o.toFixed(3);
-    x.pad.setAttribute('d', o < 0.01 ? 'M0 0' : 'M' + f1(ax) + ' ' + f1(a.y) + 'C' + f1(zelfde ? ver : ax + h) + ' ' + f1(a.y) + ' ' + f1(zelfde ? ver : bx - h) + ' ' + f1(b.y) + ' ' + f1(bx) + ' ' + f1(b.y));
+    zetPad(x, o, boog(ax, a.y, zelfde ? ver : ax + h, zelfde ? ver : bx - h, bx, b.y));
   });
 }
 
 function frame(pos, s, c, ex, ey) {
   setView(s, ex, ey);
-  DATA.forEach((n) => {
-    const q = pos[n.id], e = els[n.id];
-    e.style.transform = 'translate(' + f1(q.x) + 'px, ' + f1(q.y) + 'px) translate(-50%, -50%)';
-    e.style.opacity = q.o.toFixed(3);
+  inBeeld.forEach((n) => {
+    const q = pos[n.id];
+    zetStijl(n, 'transform', 'translate(' + f1(q.x) + 'px, ' + f1(q.y) + 'px) translate(-50%, -50%)');
+    zetStijl(n, 'opacity', q.o.toFixed(3));
   });
   drawLinks(pos);
   look(c);
+}
+/* De eindstand. Wat dicht is, gaat helemaal uit de pagina; de browser hoeft er dan niets meer voor te rekenen of te tekenen. */
+function eindstand(to, cam) {
+  shown = to;
+  frame(to.pos, cam.s, cam, to.ex, to.ey);
+  inBeeld = inBeeld.filter((n) => { if (!to.pos[n.id].o) n.el.hidden = true; return !n.el.hidden; });
 }
 
 function finish() {
@@ -1568,7 +1606,7 @@ function finish() {
   target = null;
   if (!T) return;
   if (T.zoom) { setView(T.zoom, shown.ex, shown.ey); look(T.c); }
-  else { shown = T.to; frame(T.to.pos, T.cam.s, T.cam, T.to.ex, T.to.ey); }
+  else eindstand(T.to, T.cam);
 }
 
 function render(mode) {
@@ -1576,30 +1614,27 @@ function render(mode) {
   if (target && target.zoom) finish();
   const old = geo && shown ? center() : null;
   measure();
-  DATA.forEach((n) => { const m = els[n.id].querySelector('.more'); if (m) m.hidden = !!st.open[n.id]; });
   zetOpenKnop();
   const L = layout();
-  BOX = L.box;
-  DATA.forEach((n) => {
-    const v = !!L.vis[n.id], e = els[n.id];
-    e.disabled = !v;
-    e.tabIndex = v ? 0 : -1;
-    if (v) e.removeAttribute('aria-hidden'); else e.setAttribute('aria-hidden', 'true');
-    if (n.kids.length && n.kind !== 'root') e.setAttribute('aria-expanded', String(!!st.open[n.id]));
+  /* Ook wat net dichtging: dat schuift nog uit beeld, maar is niet meer aan te tikken */
+  inBeeld = DATA.filter((n) => n.el && !n.el.hidden);
+  inBeeld.forEach((n) => {
+    n.el.disabled = !L.vis[n.id];
+    if (n.kids.length && n.kind !== 'root') n.el.setAttribute('aria-expanded', String(!!st.open[n.id]));
   });
   const cam = mode === 'keep' && old ? { s: geo.s, x: old.x, y: old.y } : aim(L);
   const to = { pos: L.pos, ex: L.ex, ey: L.ey };
   if (anim) { cancelAnimationFrame(anim); anim = 0; }
   target = null;
   store.set(KEY_OPEN, st.open);
-  if (mode !== 'anim' || !shown || !geo || reduce.matches) { shown = to; frame(to.pos, cam.s, cam, to.ex, to.ey); return; }
+  if (mode !== 'anim' || !shown || !geo || reduce.matches) { eindstand(to, cam); return; }
   const from = { pos: shown.pos, s: geo.s, c: center() };
   const EX = Math.max(shown.ex, to.ex), EY = Math.max(shown.ey, to.ey);
   const t0 = performance.now(), D = 480;
   target = { to: to, cam: cam };
   const step = (now) => {
     const t = Math.min(1, (now - t0) / D), e = ease(t);
-    if (t >= 1) { anim = 0; target = null; shown = to; frame(to.pos, cam.s, cam, to.ex, to.ey); return; }
+    if (t >= 1) { anim = 0; target = null; eindstand(to, cam); return; }
     const pos = {};
     DATA.forEach((n) => { const a = from.pos[n.id] || to.pos[n.id], b = to.pos[n.id]; pos[n.id] = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, o: a.o + (b.o - a.o) * e }; });
     const s = from.s * Math.pow(cam.s / from.s, e);
@@ -1631,7 +1666,7 @@ function tap(id) {
   st.scale = null;
   render('anim');
   const a = document.activeElement;
-  if (a && a.disabled && els.root) els.root.focus({ preventScroll: true });
+  if (a && a.disabled && by.root) by.root.el.focus({ preventScroll: true });
 }
 
 function zoomTo(s, p, mx, my) {
@@ -1674,7 +1709,7 @@ function kaartTonen() {
   let modus = 'keep';
   if (kaartVuil) {
     kaartVuil = false;
-    mount(boom(B));
+    mount(boom());
     if (alles) st.open = alleOpen();
     else if (!kaartBegonnen) beginKaart();
     modus = shown ? 'keep' : 'jump';
@@ -1697,7 +1732,7 @@ $('collapse').addEventListener('click', () => {
   st.scale = null;
   render('anim');
   const a = document.activeElement;
-  if (a && a.disabled && els.root) els.root.focus({ preventScroll: true });
+  if (a && a.disabled && by.root) by.root.el.focus({ preventScroll: true });
 });
 /* Alles open: klapt elke tak, elk item en alle notities in één keer open. Nog eens tikken zet de kaart terug zoals hij was. */
 function zetAlles(aan) {
@@ -1729,9 +1764,9 @@ function verras() {
   st.focus = keus.id;
   st.scale = null;
   render('anim');
-  Object.keys(els).forEach((k) => { els[k].classList.remove('verrast'); });
+  origin.querySelectorAll('.verrast').forEach((e) => { e.classList.remove('verrast'); });
   clearTimeout(verrasT);
-  const e = els[keus.id];
+  const e = keus.el;
   verrasT = setTimeout(() => {
     e.classList.add('verrast');
     verrasT = setTimeout(() => { e.classList.remove('verrast'); }, 3400);
@@ -1770,7 +1805,7 @@ vp.addEventListener('wheel', (e) => {
 }, { passive: false });
 let drag = null;
 vp.addEventListener('pointerdown', (e) => {
-  if (e.pointerType !== 'mouse' || e.button !== 0 || (e.target.closest && e.target.closest('button'))) return;
+  if (e.pointerType !== 'mouse' || e.button !== 0 || dichtbij(e, 'button')) return;
   touched = true;
   finish();
   drag = { x: e.clientX, y: e.clientY, l: vp.scrollLeft, t: vp.scrollTop, id: e.pointerId };
@@ -1786,8 +1821,8 @@ const stopDrag = (e) => { if (drag && e.pointerId === drag.id) { drag = null; vp
 vp.addEventListener('pointerup', stopDrag);
 vp.addEventListener('pointercancel', stopDrag);
 
-const sheet = $('sheet');
-const bladOpen = () => ['sheet', 'isheet', 'nsheet', 'tsheet', 'osheet'].some((id) => !$(id).hidden);
+const bladen = [];
+const bladOpen = () => bladen.some((b) => b.open);
 /* In een blad: Escape sluit het, en Tab blijft erbinnen */
 function binnenBlad(e, paneel, sluit) {
   if (e.key === 'Escape') { e.preventDefault(); sluit(); return; }
@@ -1798,9 +1833,34 @@ function binnenBlad(e, paneel, sluit) {
   if (e.shiftKey && (document.activeElement === eerste || document.activeElement === paneel)) { e.preventDefault(); laatste.focus(); }
   else if (!e.shiftKey && document.activeElement === laatste) { e.preventDefault(); eerste.focus(); }
 }
+/* Een blad gaat dicht met het kruisje, met Escape of met een tik ernaast. Daarna staat het toetsenbord weer waar het was. */
+function maakBlad(id, paneelId, kruisId) {
+  const vlak = $(id), paneel = $(paneelId);
+  let terug = null;
+  const b = {
+    get open() { return !vlak.hidden; },
+    /* Zonder veld gaat het toetsenbord naar het blad zelf. Een veld dat meteen moet (nu), opent op de iPhone ook het toetsenbord. */
+    toon: (veld, nu) => {
+      const doel = veld ? $(veld) : paneel;
+      terug = document.activeElement;
+      vlak.hidden = false;
+      if (nu) doel.focus(); else setTimeout(() => { doel.focus({ preventScroll: true }); }, 30);
+    },
+    sluit: () => {
+      vlak.hidden = true;
+      if (terug && document.contains(terug)) terug.focus({ preventScroll: true }); else if (paneel.contains(document.activeElement)) document.activeElement.blur();
+    }
+  };
+  $(kruisId).addEventListener('click', b.sluit);
+  vlak.addEventListener('click', (e) => { if (e.target === vlak) b.sluit(); });
+  vlak.addEventListener('keydown', (e) => binnenBlad(e, paneel, b.sluit));
+  bladen.push(b);
+  return b;
+}
+const koppelBlad = maakBlad('sheet', 'panel', 'b-sluit'), instelBlad = maakBlad('isheet', 'ipanel', 'i-sluit'), invoerBlad = maakBlad('nsheet', 'n-form', 'n-sluit'), dagBlad = maakBlad('tsheet', 'tpanel', 't-sluit'), keuzeBlad = maakBlad('osheet', 'opanel', 'o-sluit');
 addEventListener('keydown', (e) => {
   if (e.defaultPrevented || bladOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.target && e.target.closest && e.target.closest('input')) return;
+  if (dichtbij(e, 'input')) return;
   if (e.key === '/') { e.preventDefault(); openZoek(); return; }
   if (e.key === 'n' && kanSchrijven()) { e.preventDefault(); openInvoer(); return; }
   if (e.key === 'Escape' && ui.sel && (!isBreed() || $('detail').classList.contains('drawer'))) { location.hash = '#' + ui.view; return; }
@@ -1823,29 +1883,34 @@ const probleem = (m, blijvend) => { const e = new Error(m); e.blijvend = blijven
 /* GitHub maakt bij gebruiker en opslagplaats geen verschil tussen hoofdletters en kleine letters */
 const adres = (i) => (i.eig + '/' + i.ops).toLowerCase() + '/' + i.pad;
 const apiUrl = (i) => 'https://api.github.com/repos/' + encodeURIComponent(i.eig) + '/' + encodeURIComponent(i.ops) + '/contents/' + i.pad.split('/').map(encodeURIComponent).join('/');
-/* Geeft het brein. Met versie erbij ook het kenmerk (sha) dat GitHub vraagt om te mogen schrijven. */
-function haal(i, metVersie) {
-  return fetch(apiUrl(i), { headers: { Authorization: 'Bearer ' + i.sl, Accept: metVersie ? 'application/vnd.github.object+json' : 'application/vnd.github.raw+json' }, cache: 'no-store' }).then((r) => {
+/* Geeft het brein, met het merk (ETag) van deze versie. Geef je dat de volgende keer mee en is er niets veranderd, dan antwoordt GitHub
+   met alleen een 304 en geeft haal null. Dat scheelt ophalen, uitpakken, vergelijken en bewaren.
+   Met versie erbij komt ook het kenmerk (sha) mee dat GitHub vraagt om te mogen schrijven. */
+function haal(i, metVersie, merk) {
+  const koppen = { Authorization: 'Bearer ' + i.sl, Accept: metVersie ? 'application/vnd.github.object+json' : 'application/vnd.github.raw+json' };
+  if (merk) koppen['If-None-Match'] = merk;
+  return fetch(apiUrl(i), { headers: koppen, cache: 'no-store' }).then((r) => {
+    if (merk && r.status === 304) return null;
     if (r.status === 401) throw probleem('De sleutel klopt niet of is verlopen.', true);
     if (r.status === 403) throw probleem('GitHub weigert de toegang. Mag deze sleutel de opslagplaats lezen?', true);
     if (r.status === 404) throw probleem('Niet gevonden. Controleer de namen, en of de sleutel bij deze opslagplaats mag.', true);
     if (!r.ok) throw probleem('GitHub gaf foutcode ' + r.status + '.', false);
-    return metVersie ? r.json() : r.text();
-  }, () => { throw probleem('Geen verbinding met GitHub.', false); }).then((a) => {
-    if (metVersie && a.encoding !== 'base64') throw probleem('Je brein is te groot om vanuit de app te wijzigen.', true);
-    const t = metVersie ? new TextDecoder().decode(Uint8Array.from(atob(a.content), (c) => c.charCodeAt(0))) : a;
-    let j = null;
-    try { j = JSON.parse(t); } catch (e) { throw probleem('Het bestand is geen geldige JSON.', true); }
-    if (!j || typeof j !== 'object' || !Array.isArray(j.items)) throw probleem('Het bestand heeft niet de vorm van een brein.', true);
-    return metVersie ? { brein: j, sha: a.sha } : j;
-  });
+    return (metVersie ? r.json() : r.text()).then((a) => {
+      if (metVersie && a.encoding !== 'base64') throw probleem('Je brein is te groot om vanuit de app te wijzigen.', true);
+      const t = metVersie ? new TextDecoder().decode(Uint8Array.from(atob(a.content), (c) => c.charCodeAt(0))) : a;
+      let j = null;
+      try { j = JSON.parse(t); } catch (e) { throw probleem('Het bestand is geen geldige JSON.', true); }
+      if (!j || typeof j !== 'object' || !Array.isArray(j.items)) throw probleem('Het bestand heeft niet de vorm van een brein.', true);
+      return metVersie ? { brein: j, sha: a.sha } : { brein: j, merk: r.headers.get('ETag') || '' };
+    });
+  }, () => { throw probleem('Geen verbinding met GitHub.', false); });
 }
 function voorbeeld() {
   return fetch('voorbeeld.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('Het voorbeeld kon niet laden.'); return r.json(); });
 }
-function toon(b, wie) {
+function toon(b, wie, merk) {
   const r = wie === 'eigen' ? mijnRij() : [];
-  basis = b;
+  basis = b; basisMerk = merk || '';
   if (r.length) { b = JSON.parse(JSON.stringify(b)); pasToe(b, r); }
   const s = wie + r.map((o) => o.nr).join() + JSON.stringify(b);
   if (s === sig && B) return;
@@ -1853,21 +1918,28 @@ function toon(b, wie) {
   prep(b);
   kaartVuil = true;
   route();
-  if (wachtSel && byId[wachtSel]) route();
 }
 function laden() {
   if (!inst) return voorbeeld().then((b) => { toon(b, 'voorbeeld'); laatst = Date.now(); });
   const i = inst, nr = schrijfNr;
-  return haal(i).then((b) => {
+  return haal(i, false, basisMerk).then((v) => {
     /* Intussen zelf iets geschreven? Dan is dit antwoord ouder dan wat je ziet. */
-    if (inst === i && nr === schrijfNr) opgehaaldBrein(i, b);
+    if (inst === i && nr === schrijfNr) opgehaaldBrein(i, v);
+  }, (err) => {
+    /* De volgende keer weer het hele bestand, mocht het aan het merk liggen */
+    if (inst === i) basisMerk = '';
+    throw err;
   });
 }
-function opgehaaldBrein(i, b) {
+/* Zonder v was er niets nieuws: dan verandert alleen het tijdstip */
+function opgehaaldBrein(i, v) {
   opgehaald = laatst = Date.now();
-  store.set(KEY_CACHE, { b: b, t: opgehaald, van: adres(i) });
+  store.set(KEY_TIJD, opgehaald);
   fout = ''; foutBlijvend = false; laatsteFout = '';
-  toon(b, 'eigen');
+  if (v) {
+    store.set(KEY_CACHE, { b: v.brein, t: opgehaald, van: adres(i), merk: v.merk });
+    toon(v.brein, 'eigen', v.merk);
+  }
   zetSub();
 }
 
@@ -1876,7 +1948,7 @@ function opgehaaldBrein(i, b) {
    Heeft iemand anders intussen geschreven, dan weigert GitHub (409) en begint de app opnieuw met het nieuwste bestand.
    Zo raakt werk van Claude of van een ander apparaat nooit kwijt. Dezelfde wijziging twee keer toepassen doet niets extra's. */
 const KEY_RIJ = 'brein.wachtrij', KEY_CONCEPT = 'brein.concept', POGINGEN = 5, WACHT_OPNIEUW = 30000;
-let basis = null, stuurt = false, schrijfFout = '', alleenLezen = false, schrijfNr = 0, laatstePoging = 0;
+let basis = null, basisMerk = '', stuurt = false, schrijfFout = '', alleenLezen = false, schrijfNr = 0, laatstePoging = 0;
 const kanSchrijven = () => !!inst && bron === 'eigen';
 /* Tot versie 2026.12.22.5 stond een tik op Klaar anders in de wachtrij. Het nummer begint met het tijdstip van de tik. */
 const nieuweVorm = (o) => (o.op === 'status' ? { op: 'zet', id: o.id, velden: { status: o.status, klaarop: o.status === 'klaar' ? dagTekst(new Date(parseInt(o.nr, 36))) : '' }, wat: o.status === 'klaar' ? 'Klaar' : 'Weer open', titel: o.titel, nr: o.nr, van: o.van } : o);
@@ -1982,7 +2054,7 @@ function omschrijf(wijzigingen) {
 }
 function schrijf(i, wijzigingen, poging) {
   return haal(i, true).then((v) => {
-    if (!pasToe(v.brein, wijzigingen)) return v.brein;
+    if (!pasToe(v.brein, wijzigingen)) return v;
     const bytes = new TextEncoder().encode(alsTekst(v.brein));
     let ruw = '';
     for (let k = 0; k < bytes.length; k += 8192) ruw += String.fromCharCode.apply(null, bytes.subarray(k, k + 8192));
@@ -1991,7 +2063,7 @@ function schrijf(i, wijzigingen, poging) {
       headers: { Authorization: 'Bearer ' + i.sl, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: omschrijf(wijzigingen), content: btoa(ruw), sha: v.sha })
     }).then((r) => {
-      if (r.ok) return v.brein;
+      if (r.ok) return v;
       if (r.status === 409 && poging < POGINGEN) return new Promise((klaar) => { setTimeout(klaar, 300 * Math.pow(2, poging) + Math.random() * 300); }).then(() => schrijf(i, wijzigingen, poging + 1));
       if (r.status === 401) throw probleem('De sleutel klopt niet of is verlopen.', true);
       return r.text().then((t) => {
@@ -2008,16 +2080,16 @@ function verstuur() {
   if (!r.length || stuurt) return;
   stuurt = true;
   laatstePoging = Date.now();
-  schrijf(i, r, 0).then((b) => {
+  schrijf(i, r, 0).then((v) => {
     const af = r.map((o) => o.nr);
     zetRij(rij().filter((o) => af.indexOf(o.nr) < 0));
     schrijfFout = ''; alleenLezen = false;
-    if (inst && adres(inst) === adres(i)) { schrijfNr += 1; opgehaaldBrein(inst, b); }
+    if (inst && adres(inst) === adres(i)) { schrijfNr += 1; opgehaaldBrein(inst, v); }
   }, (err) => {
     const nieuw = err.message !== schrijfFout;
     schrijfFout = err.message; alleenLezen = err.alleenLezen === true;
     /* Staat Ongedaan maken nog in beeld, dan gaat die knop mee naar deze melding */
-    if (nieuw && sheet.hidden) toast('Nog niet verstuurd. ' + err.message + ' Je wijziging blijft bewaard.', ...(toastKnop || []));
+    if (nieuw && !koppelBlad.open) toast('Nog niet verstuurd. ' + err.message + ' Je wijziging blijft bewaard.', ...(toastKnop || []));
   }).then(() => {
     stuurt = false;
     zetSub();
@@ -2031,7 +2103,7 @@ function wijzig(wat) {
   const oud = (x) => nieuw.some((o) => x.van === o.van && ((o.op === 'zet' && x.op === 'zet' && x.id === o.id && Object.keys(x.velden).every((s) => o.velden[s] !== undefined)) || (o.op === 'postweg' && x.op === 'post' && x.post.id === o.id)));
   const bewaard = zetRij(rij().filter((x) => !oud(x)).concat(nieuw));
   if (!bewaard) { toast('Dit apparaat kan niets bewaren, dus er is niets gewijzigd. Is de opslag vol?'); return false; }
-  toon(basis, 'eigen');
+  toon(basis, 'eigen', basisMerk);
   verstuur();
   return true;
 }
@@ -2070,13 +2142,13 @@ function antwoord(it, keus, dag) {
   }
 }
 document.addEventListener('click', (e) => {
-  const b = e.target.closest ? e.target.closest('[data-klaar], [data-aanvul], [data-weg], [data-antwoord], [data-kies], [data-stap]') : null;
+  const b = dichtbij(e, '[data-klaar], [data-aanvul], [data-weg], [data-antwoord], [data-kies], [data-stap]');
   if (!b || !kanSchrijven()) return;
   if (b.hasAttribute('data-weg')) { if (wijzig({ op: 'postweg', id: b.getAttribute('data-weg') })) toast('Weggehaald.'); return; }
   const it = byId[b.getAttribute('data-klaar') || b.getAttribute('data-aanvul') || b.getAttribute('data-id')], keus = b.getAttribute('data-antwoord');
   if (!it) return;
   /* Op de pc staat het eerste item vanzelf open. Wie daar iets wijzigt, houdt dat item voor zich, ook als de lijst verandert. */
-  if ($('d-body').contains(b) && !/\//.test(location.hash)) history.replaceState(null, '', '#' + ui.view + '/' + encodeURIComponent(it.id));
+  if ($('d-body').contains(b) && !/\//.test(location.hash)) history.replaceState(null, '', adresVan(ui.view, it));
   if (keus === 'later') openLater(it, (dag) => antwoord(it, 'later', dag));
   else if (keus) antwoord(it, keus);
   else if (b.hasAttribute('data-kies')) KIES[b.getAttribute('data-kies')](it, b);
@@ -2087,7 +2159,6 @@ document.addEventListener('click', (e) => {
 
 /* Iets typen: een nieuwe gedachte, een notitie, waar je nu staat of een stap. Wat je typt blijft bewaard, ook als je de app sluit voordat
    je op Bewaar tikt. Een nieuwe gedachte gaat naar het postvak, de rest staat meteen op zijn plek. */
-const nsheet = $('nsheet');
 const INVOER = {
   nieuw: ['Nieuwe gedachte', 'Wat wil je onthouden?', 'Claude deelt dit in bij projecten, ideeën, gedachten of taken. Tot die tijd staat het bovenaan in Stroom.'],
   notitie: ['Aanvullen: ', 'Wat wil je erbij zetten?', 'Staat meteen bij de notities.'],
@@ -2095,7 +2166,7 @@ const INVOER = {
   stap: ['Stap erbij: ', 'Wat moet er gebeuren?', 'Elke regel wordt een eigen stap.'],
   staptekst: ['Stap wijzigen: ', 'Wat moet er gebeuren?', '']
 };
-let invoer = { soort: 'nieuw', id: '', sleutel: '-', stap: null }, nterug = null;
+let invoer = { soort: 'nieuw', id: '', sleutel: '-', stap: null };
 const concepten = () => { const c = store.get(KEY_CONCEPT); return c && typeof c === 'object' && !Array.isArray(c) ? c : {}; };
 function zetConcept(t) {
   const c = concepten(), k = invoer.sleutel;
@@ -2110,7 +2181,6 @@ const zetClaude = (aan) => {
 function openInvoer(soort, it, stap) {
   const s = it ? soort : 'nieuw', t = INVOER[s];
   invoer = { soort: s, id: it ? it.id : '', sleutel: !it ? '-' : (s === 'notitie' ? it.id : s + ':' + it.id), stap: stap || null };
-  nterug = document.activeElement;
   $('nsheet-t').textContent = t[0] + (it ? it.titel : '');
   $('n-tekst').placeholder = t[1];
   $('n-tekst').value = stap ? stap.tekst : concepten()[invoer.sleutel] || '';
@@ -2122,19 +2192,12 @@ function openInvoer(soort, it, stap) {
   $('n-oud').hidden = !oud;
   $('n-oudkop').textContent = 'Nu' + (oud && it.waarsinds ? ', sinds ' + datum(it.waarsinds, true) : '');
   $('n-oudtekst').textContent = oud;
-  nsheet.hidden = false;
-  /* Meteen, niet later: anders opent de iPhone het toetsenbord niet */
-  $('n-tekst').focus();
-}
-function sluitInvoer() {
-  nsheet.hidden = true;
-  if (nterug && nterug.focus && document.contains(nterug)) nterug.focus({ preventScroll: true }); else $('n-tekst').blur();
+  invoerBlad.toon('n-tekst', true);
 }
 $('plus').addEventListener('click', () => openInvoer());
 $('s-nieuw').addEventListener('click', () => openInvoer());
 $('n-claude').addEventListener('click', () => { invoer.gekozen = true; zetClaude($('n-claude').getAttribute('aria-checked') !== 'true'); });
 $('n-over').addEventListener('click', () => { $('n-tekst').value = $('n-oudtekst').textContent; zetConcept($('n-tekst').value); $('n-tekst').focus(); });
-$('n-sluit').addEventListener('click', sluitInvoer);
 $('n-tekst').addEventListener('input', () => {
   const t = $('n-tekst').value;
   zetConcept(t);
@@ -2146,7 +2209,7 @@ $('n-form').addEventListener('submit', (e) => {
   const t = $('n-tekst').value.trim();
   if (!t || !kanSchrijven() || !bewaarInvoer(t, byId[invoer.id])) return;
   zetConcept('');
-  sluitInvoer();
+  invoerBlad.sluit();
 });
 /* Zegt of het bewaard is. Zo niet, dan blijft het blad open met je tekst erin. Verdween het item intussen, dan is het een losse gedachte. */
 function bewaarInvoer(t, it) {
@@ -2181,15 +2244,11 @@ function bewaarInvoer(t, it) {
   return doe(it, 'Stap erbij', regels.map((r) => ({ op: 'stap', tekst: '', nieuw: { tekst: r } })), regels.map((r) => { const k = plekVanStap(r); return { op: 'stap', tekst: r, nieuw: k < 0 ? null : it.stappen[k], plek: k }; }).sort((a, b) => a.plek - b.plek),
     regels.length > 1 ? regels.length + ' stappen erbij.' : 'Stap erbij.');
 }
-nsheet.addEventListener('click', (e) => { if (e.target === nsheet) sluitInvoer(); });
-nsheet.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('n-form').requestSubmit(); return; }
-  binnenBlad(e, $('n-form'), sluitInvoer);
-});
+$('n-form').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('n-form').requestSubmit(); } });
 
 /* Een dag kiezen: later terugzien of een uiterste datum */
-const tsheet = $('tsheet'), DAGEN = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
-let tkies = null, tmin = '', tterug = null;
+const DAGEN = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+let tkies = null, tmin = '';
 function laterOpties() {
   const d = new Date(), dag = d.getDay(), j = d.getFullYear(), m = d.getMonth();
   /* Hoeveel dagen tot de eerste zaterdag of maandag, maar nooit morgen: die staat er al */
@@ -2205,40 +2264,30 @@ function deadlineOpties() {
 const kortWeekdag = (s) => DAGEN[new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)).getDay()] + ' ' + datum(s, true);
 function openDag(o) {
   tkies = o.kies; tmin = o.min;
-  tterug = document.activeElement;
   $('tsheet-t').textContent = o.titel;
   $('t-wat').textContent = o.wat;
   $('t-opties').innerHTML = o.opties.map((x) => '<button type="button" class="optie" data-dag="' + x[1] + '">' + x[0] + '<span>' + kortWeekdag(x[1]) + '</span></button>').join('');
   $('t-datum').min = o.min;
   $('t-datum').value = o.nu || overDagen(14);
   $('t-leeg').hidden = !o.nu;
-  tsheet.hidden = false;
-  setTimeout(() => { $('tpanel').focus({ preventScroll: true }); }, 30);
+  dagBlad.toon();
 }
 /* Op die dag staat het bovenaan bij Aan de beurt */
 const openLater = (it, kies) => openDag({ titel: 'Later terugzien', wat: isProject(it) ? punt(it.titel) + ' Tot die dag staat het bij Wacht nog.' : it.titel, opties: laterOpties(), min: overDagen(1), nu: kies ? '' : (wachtNog(it) ? it.herinner : ''),
   kies: kies || ((dag) => zetVelden(it, { herinner: dag }, 'Later terugzien', dag ? 'Komt terug op ' + dagLabel(dag) + '.' : 'Komt niet meer op een dag terug.')) });
 const openDeadline = (it) => openDag({ titel: 'Uiterste datum', wat: it.titel, opties: deadlineOpties(), min: vandaag(), nu: it.deadline,
   kies: (dag) => zetVelden(it, { deadline: dag }, 'Uiterste datum', dag ? 'Uiterlijk ' + dagLabel(dag) + '.' : 'Heeft geen uiterste datum meer.') });
-function sluitLater() {
-  tsheet.hidden = true;
-  if (tterug && tterug.focus && document.contains(tterug)) tterug.focus({ preventScroll: true });
-}
 function kiesDag(dag) {
   if (!kanSchrijven() || (dag && (!echteDatum(dag) || dag < tmin))) return;
-  sluitLater();
+  dagBlad.sluit();
   tkies(dag);
 }
-$('t-opties').addEventListener('click', (e) => { const b = e.target.closest ? e.target.closest('[data-dag]') : null; if (b) kiesDag(b.getAttribute('data-dag')); });
+$('t-opties').addEventListener('click', (e) => { const b = dichtbij(e, '[data-dag]'); if (b) kiesDag(b.getAttribute('data-dag')); });
 $('t-form').addEventListener('submit', (e) => { e.preventDefault(); if ($('t-datum').value) kiesDag($('t-datum').value); });
 $('t-leeg').addEventListener('click', () => kiesDag(''));
-$('t-sluit').addEventListener('click', sluitLater);
-tsheet.addEventListener('click', (e) => { if (e.target === tsheet) sluitLater(); });
-tsheet.addEventListener('keydown', (e) => binnenBlad(e, $('tpanel'), sluitLater));
 
 /* Een keuze maken: een blad met opties, met zoeken erbij als het er veel kunnen zijn */
-const osheet = $('osheet');
-let okeuze = null, oterug = null;
+let okeuze = null;
 function toonOpties() {
   const w = woorden($('o-zoek').value), lijst = okeuze.opties.filter((x) => { const t = norm(x.naam); return w.every((y) => t.indexOf(y) >= 0); });
   $('o-lijst').innerHTML = lijst.map((x) => '<button type="button" class="optie' + (x.klas ? ' ' + x.klas : '') + '" data-w="' + esc(x.w) + '"' + (x.aan === undefined ? '' : ' aria-pressed="' + x.aan + '"') + '><span class="olinks"><span class="onaam">' +
@@ -2246,29 +2295,23 @@ function toonOpties() {
 }
 function openKeuze(o) {
   okeuze = o;
-  oterug = document.activeElement;
   $('osheet-t').textContent = o.titel;
   $('o-wat').innerHTML = metLinks(o.wat);
   $('o-zoekrij').hidden = !o.zoek;
   $('o-zoek').value = '';
   $('o-lijst').className = o.zoek ? 'zoekt' : o.vorm || '';
   /* Met een zoekveld staat het blad bovenaan, zodat het toetsenbord van een telefoon het veld niet bedekt */
-  osheet.classList.toggle('boven', !!o.zoek);
+  $('osheet').classList.toggle('boven', !!o.zoek);
   toonOpties();
-  osheet.hidden = false;
+  keuzeBlad.toon(o.zoek && metMuis() ? 'o-zoek' : '');
   $('opanel').scrollTop = $('o-lijst').scrollTop = 0;
-  setTimeout(() => { $(o.zoek && metMuis() ? 'o-zoek' : 'opanel').focus({ preventScroll: true }); }, 30);
 }
 /* Met een muis kun je meteen typen. Op een telefoon zou het toetsenbord de lijst bedekken. */
-const metMuis = () => !!window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-function sluitKeuze() {
-  osheet.hidden = true;
-  if (oterug && oterug.focus && document.contains(oterug)) oterug.focus({ preventScroll: true });
-}
+const metMuis = () => window.matchMedia('(pointer: fine)').matches;
 $('o-lijst').addEventListener('click', (e) => {
-  const b = e.target.closest ? e.target.closest('[data-w]') : null, o = okeuze;
+  const b = dichtbij(e, '[data-w]'), o = okeuze;
   if (!b || !kanSchrijven()) return;
-  sluitKeuze();
+  keuzeBlad.sluit();
   o.kies(b.getAttribute('data-w'));
 });
 $('o-zoek').addEventListener('input', toonOpties);
@@ -2278,9 +2321,6 @@ $('o-zoek').addEventListener('keydown', (e) => {
   const l = $('o-lijst').querySelectorAll('[data-w]');
   if (l.length && $('o-zoek').value.trim() && (l.length === 1 || metMuis())) l[0].click(); else $('o-zoek').blur();
 });
-$('o-sluit').addEventListener('click', sluitKeuze);
-osheet.addEventListener('click', (e) => { if (e.target === osheet) sluitKeuze(); });
-osheet.addEventListener('keydown', (e) => binnenBlad(e, $('opanel'), sluitKeuze));
 
 /* Wat de knoppen op een pagina doen */
 const SOORT_UITLEG = { projecten: 'Hier werk je aan, voor de lol', ideeen: 'Wil je misschien doen of maken', gedachten: 'Een overpeinzing of inzicht', 'te-doen': 'Moet je nog doen of beslissen' };
@@ -2356,10 +2396,8 @@ function tikStap(it, k, meer) {
   } });
 }
 
-let terug = null;
 const bericht = (m, ok) => { const e = $('f-msg'); e.textContent = m || ''; e.className = ok ? 'msg ok' : 'msg'; };
 function openSheet(m, ok) {
-  terug = document.activeElement;
   $('f-eig').value = inst ? inst.eig : '';
   $('f-ops').value = inst ? inst.ops : 'Brein-data';
   $('f-pad').value = inst ? inst.pad : 'brein.json';
@@ -2368,16 +2406,10 @@ function openSheet(m, ok) {
   $('b-ververs').hidden = !inst;
   $('b-wis').hidden = !inst;
   bericht(m, ok);
-  sheet.hidden = false;
-  setTimeout(() => { $('panel').focus({ preventScroll: true }); }, 30);
-}
-function sluitSheet() {
-  sheet.hidden = true;
-  if (terug && terug.focus && document.contains(terug)) terug.focus({ preventScroll: true });
+  koppelBlad.toon();
 }
 ['b-gear', 'k-gear', 's-gear'].forEach((id) => { $(id).addEventListener('click', () => openInstellingen()); });
-const isheet = $('isheet');
-let iterug = null, wakeLock = null, wakkerPoging = 0;
+let wakeLock = null, wakkerPoging = 0;
 const kanWakker = 'wakeLock' in navigator;
 function wakker(handmatig) {
   if (!vk.wakker || !kanWakker || wakeLock || document.visibilityState !== 'visible') return;
@@ -2414,22 +2446,13 @@ function vulInstellingen() {
 }
 const UPDATE_UITLEG = 'De app zoekt ook zelf, elke tien minuten';
 function openInstellingen() {
-  iterug = document.activeElement;
   vulInstellingen();
   if (!updateBezig) { $('b-update').disabled = false; $('b-update').textContent = 'Zoek nu'; $('s-update').textContent = UPDATE_UITLEG; $('s-update').className = 'isub'; }
-  isheet.hidden = false;
-  setTimeout(() => { $('ipanel').focus({ preventScroll: true }); }, 30);
+  instelBlad.toon();
 }
-function sluitInstellingen(stilletjes) {
-  isheet.hidden = true;
-  if (!stilletjes && iterug && iterug.focus && document.contains(iterug)) iterug.focus({ preventScroll: true });
-}
-$('i-sluit').addEventListener('click', () => sluitInstellingen());
-isheet.addEventListener('click', (e) => { if (e.target === isheet) sluitInstellingen(); });
-isheet.addEventListener('keydown', (e) => binnenBlad(e, $('ipanel'), sluitInstellingen));
 $('v-start').addEventListener('change', () => { vk.start = $('v-start').value; bewaarVk(); });
 $('v-tekst').addEventListener('click', (e) => {
-  const b = e.target.closest ? e.target.closest('button[data-w]') : null;
+  const b = dichtbij(e, 'button[data-w]');
   if (!b) return;
   vk.tekst = b.getAttribute('data-w');
   bewaarVk();
@@ -2527,7 +2550,7 @@ function controleerMelding() {
     if (meldBezig) return null;
     const weg = !s || Notification.permission !== 'granted';
     if (weg !== meldingWeg) { meldingWeg = weg; if (ui.view === 'nu') renderLijst(); }
-    return caches.match('laatste-melding').then((r) => (r ? r.text() : '')).then((t) => { laatsteMelding = +t || 0; if (!isheet.hidden) vulMelding(); });
+    return caches.match('laatste-melding').then((r) => (r ? r.text() : '')).then((t) => { laatsteMelding = +t || 0; if (instelBlad.open) vulMelding(); });
   }).catch(() => { /* later opnieuw */ });
 }
 $('b-meld').addEventListener('click', () => { if (store.get(KEY_MELD) && !meldingWeg) meldingUit(); else meldingAan(); });
@@ -2536,35 +2559,33 @@ $('b-meldkopie').addEventListener('click', () => {
   navigator.clipboard.writeText(meldCode).then(() => { b.textContent = 'Gekopieerd'; }, () => { b.textContent = 'Kopiëren lukte niet'; })
     .then(() => { setTimeout(() => { b.textContent = 'Kopieer de code'; }, 2500); });
 });
-$('l-body').addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#meldweg')) openInstellingen(); });
+$('l-body').addEventListener('click', (e) => { if (dichtbij(e, '#meldweg')) openInstellingen(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && typeof e.data.ga === 'string' && e.data.ga.charAt(0) === '#') location.hash = e.data.ga; });
-$('v-koppel').addEventListener('click', () => { sluitInstellingen(true); openSheet(achter() ? 'Verversen lukte niet. ' + fout : ''); });
+$('v-koppel').addEventListener('click', () => { instelBlad.sluit(); openSheet(achter() ? 'Verversen lukte niet. ' + fout : ''); });
 document.addEventListener('click', (e) => {
-  if (!(e.target.closest && e.target.closest('.oud'))) return;
-  if (e.target.closest('.wacht') && !alleenLezen) { schrijfFout = ''; toast('Opnieuw versturen…'); verstuur(); return; }
-  if (!isheet.hidden) sluitInstellingen(true);
-  if (e.target.closest('.wacht')) {
+  if (!dichtbij(e, '.oud')) return;
+  const wacht = dichtbij(e, '.wacht');
+  if (wacht && !alleenLezen) { schrijfFout = ''; toast('Opnieuw versturen…'); verstuur(); return; }
+  if (instelBlad.open) instelBlad.sluit();
+  if (wacht) {
     openSheet('Deze sleutel mag je brein alleen lezen. Je wijziging blijft op dit apparaat wachten. Maak een sleutel met Contents op Read and write; dat staat hieronder uitgelegd.');
     $('hulp').open = true;
     return;
   }
   openSheet('Verversen lukte niet. ' + fout);
 });
-$('b-sluit').addEventListener('click', sluitSheet);
-sheet.addEventListener('click', (e) => { if (e.target === sheet) sluitSheet(); });
-sheet.addEventListener('keydown', (e) => binnenBlad(e, $('panel'), sluitSheet));
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   const n = schoon({ eig: $('f-eig').value, ops: $('f-ops').value, pad: $('f-pad').value, sl: $('f-sl').value || (inst ? inst.sl : '') });
   if (!n) { bericht('Vul je GitHub-gebruiker en je sleutel in.'); return; }
   bericht('Laden…', true);
   const oud = inst;
-  inst = n;
+  inst = n; basisMerk = '';
   laden().then(() => {
     store.set(KEY_INST, n);
     store.set(KEY_WELKOM, 1);
     $('f-sl').value = '';
-    sluitSheet();
+    koppelBlad.sluit();
     toast('Je brein is geladen.');
     verstuur();
   }, (err) => { inst = oud; bericht(err.message); });
@@ -2575,7 +2596,7 @@ $('b-ververs').addEventListener('click', () => {
 });
 $('b-voorbeeld').addEventListener('click', () => {
   store.set(KEY_WELKOM, 1);
-  voorbeeld().then((b) => { toon(b, 'voorbeeld'); sluitSheet(); }, (err) => { bericht(err.message); });
+  voorbeeld().then((b) => { toon(b, 'voorbeeld'); koppelBlad.sluit(); }, (err) => { bericht(err.message); });
 });
 let wisZeker = 0;
 $('b-wis').addEventListener('click', () => {
@@ -2586,6 +2607,8 @@ $('b-wis').addEventListener('click', () => {
   }
   store.del(KEY_INST);
   store.del(KEY_CACHE);
+  store.del(KEY_TIJD);
+  store.del(KEY_OPEN);
   store.del(KEY_RIJ);
   store.del(KEY_CONCEPT);
   schrijfFout = ''; alleenLezen = false;
@@ -2675,7 +2698,7 @@ setInterval(() => {
 addEventListener('online', verstuur);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
-  if (nieuweVersie && nsheet.hidden && !stuurt && herlaad()) return;
+  if (nieuweVersie && !invoerBlad.open && !stuurt && herlaad()) return;
   verstuur();
   nieuweDag();
   if (B) renderNav();
@@ -2685,7 +2708,7 @@ document.addEventListener('visibilitychange', () => {
   if (Date.now() - laatsteVersieCheck > VERSIE_ELKE) controleerVersie();
 });
 const opBreedte = () => { finish(); route(); };
-if (mq.addEventListener) mq.addEventListener('change', opBreedte); else if (mq.addListener) mq.addListener(opBreedte);
+mq.addEventListener('change', opBreedte);
 
 const start = () => {
   /* Tot versie 2026.12.22.5 onthield het apparaat zelf wat je die dag afvinkte. Nu staat dat als klaarop in je brein. */
@@ -2696,9 +2719,10 @@ const start = () => {
   if (h && h.v === VERSIE) { sessie.del(); setTimeout(() => { toast('De app is bijgewerkt.'); }, 400); }
   const o = store.get(KEY_OPEN);
   if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((k) => { if (o[k] === true) st.open[k] = true; });
-  route();
+  /* Staat er een bewaard brein, dan meteen dat, en anders Laden tot het er is */
   const c = store.get(KEY_CACHE);
-  if (inst && c && c.b && Array.isArray(c.b.items)) { opgehaald = typeof c.t === 'number' ? c.t : 0; toon(c.b, 'eigen'); }
+  if (inst && c && c.b && Array.isArray(c.b.items)) { opgehaald = Math.max(+c.t || 0, +store.get(KEY_TIJD) || 0); toon(c.b, 'eigen', c.van === adres(inst) ? c.merk : ''); }
+  else route();
   laden().then(() => {
     if (!inst && !store.get(KEY_WELKOM)) openSheet();
     verstuur();

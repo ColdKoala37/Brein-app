@@ -7,6 +7,8 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | Test | Wat hij controleert |
 | :- | :- |
 | `test_projecten_op_telefoon` | Projectkaarten, filters, de projectpagina en terug |
+| `test_terug_naar_dezelfde_plek_in_de_lijst` | Van een pagina terug naar de lijst: dezelfde plek, met wat je wijzigde |
+| `test_adres_dat_niet_bestaat` | Een vreemd adres opent gewoon de lijst |
 | `test_ideeen_zonder_extra_ruimte` | Ideekaartjes, vastgezet bovenaan, geen extra ruimte boven de titel |
 | `test_stroom_filters` | De stroom en het filter Gedachten |
 | `test_stroom_per_item` | Per dag één blok per item, en wat nieuw was eerst |
@@ -25,6 +27,7 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_tik_op_melding_opent_de_goede_plek` | Tikken opent de taak; vreemde adressen tellen niet |
 | `test_kaart_overlapt_niet` | De kaart: alle takken open zonder overlap |
 | `test_kaart_alles_open` | De knop Alles open: alles zichtbaar zonder overlap, en terug |
+| `test_kaart_maakt_alleen_wat_open_is` | De kaart maakt een kaartje pas als het in beeld komt, op zijn plek in de volgorde |
 | `test_kaart_kapt_titels_niet_af` | Een lange titel loopt door op een volgende regel, zonder puntjes |
 | `test_kaart_opent_met_alles_open` | De instelling Kaart opent met alles open |
 | `test_kaart_begint_leesbaar` | Op een telefoon begint de kaart met alleen de takken, op de pc zoals je hem achterliet |
@@ -34,8 +37,10 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_eigen_brein_en_instellingen` | Je eigen brein laden, Bijgewerkt in de instellingen, voorkeuren bewaren |
 | `test_melding_bij_verlopen_sleutel` | De melding Niet ververst sinds, en dat hij weer verdwijnt |
 | `test_korte_storing_eerst_zonder_melding` | Bij een korte storing pas na vijf minuten een melding |
+| `test_niets_nieuws_haalt_niets_op` | Is er niets veranderd, dan haalt en bewaart de app niets opnieuw |
 | `test_opent_zonder_internet` | Openen zonder internet, met je laatst geladen brein |
 | `test_service_worker_laat_nieuwe_versie_door` | Een nieuwe versie komt ook met de offline-laag binnen |
+| `test_lettertypes_uit_de_bewaarde_kopie` | Lettertypes komen van het apparaat, de rest eerst van het net |
 | `test_nieuwe_versie_laadt_vanzelf` | De app laadt een nieuwe versie vanzelf, zonder herlaadlus |
 | `test_knop_zoek_nu` | De knop Zoek nu: nieuwste versie, geen verbinding en een nieuwe versie laden |
 | `test_klaar_op_de_kaart_en_ongedaan` | Klaar, ongedaan maken en weer openzetten; alleen dat item verandert |

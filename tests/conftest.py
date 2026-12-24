@@ -80,7 +80,8 @@ class NepGitHub:
     Schrijven gaat zoals bij GitHub: alleen met de sha van het bestand dat er nu staat, anders een 409.
     alleen_lezen geeft een 403, net als bij een sleutel zonder schrijfrecht. tussendoor(self) loopt één keer, vlak
     voor een schrijfverzoek aankomt: zo schrijft er iemand anders tussendoor. antwoord_kwijt slaat het schrijven wel
-    op, maar het antwoord komt niet aan.
+    op, maar het antwoord komt niet aan. Elk antwoord op een leesverzoek krijgt een ETag; stuurt de app die mee en is er
+    niets veranderd, dan volgt een 304 zonder inhoud (geteld in ongewijzigd).
     """
 
     def __init__(self, data=None, alleen_lezen=False):
@@ -92,6 +93,7 @@ class NepGitHub:
         self.antwoord_kwijt = False
         self.geschreven = []    # (boodschap, tekst) per gelukte keer
         self.geweigerd = 0
+        self.ongewijzigd = 0
 
     def tekst(self):
         return json.dumps(self.data, ensure_ascii=False)
@@ -123,7 +125,8 @@ class NepGitHub:
 
     def __call__(self, route):
         # Dezelfde CORS-regels als api.github.com
-        cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+        cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, If-None-Match',
+                'Access-Control-Expose-Headers': 'ETag',
                 'Access-Control-Allow-Methods': 'GET, POST, PATCH, PUT, DELETE'}
         if route.request.method == 'OPTIONS':
             route.fulfill(status=204, headers=cors)
@@ -140,8 +143,11 @@ class NepGitHub:
             inhoud = base64.encodebytes(self.tekst().encode()).decode()
             route.fulfill(status=200, headers={**cors, 'Content-Type': 'application/json'},
                           body=json.dumps({'type': 'file', 'encoding': 'base64', 'content': inhoud, 'sha': self.sha()}))
+        elif route.request.headers.get('if-none-match') == '"' + self.sha() + '"':
+            self.ongewijzigd += 1
+            route.fulfill(status=304, headers={**cors, 'ETag': '"' + self.sha() + '"'})
         else:
-            route.fulfill(status=200, headers={**cors, 'Content-Type': 'application/vnd.github.raw+json'},
+            route.fulfill(status=200, headers={**cors, 'Content-Type': 'application/vnd.github.raw+json', 'ETag': '"' + self.sha() + '"'},
                           body=self.tekst())
 
 
