@@ -30,7 +30,7 @@ Zoeken (het vergrootglas, of `/` op een toetsenbord) doorzoekt titels, stand van
 
 Dit werkt met je eigen brein en een sleutel die mag schrijven. In het voorbeeld zie je de knoppen niet.
 
-- **Klaar**: tik op het rondje bij een taak, of op Klaar op de pagina van een project, idee of gedachte. De app zet dat meteen in je `brein.json`. Een vergissing draai je terug met Ongedaan maken, of door nog eens op het rondje te tikken: een afgevinkte taak blijft tot de volgende dag op zijn plek staan. Daarna vind je hem bij Klaar. Van de kaart verdwijnt hij meteen. Op de pagina van een item heet de knop Toch niet klaar.
+- **Klaar**: tik op het rondje bij een taak, of op Klaar op de pagina van een project, idee of gedachte. De app zet dat meteen in je `brein.json`. Een vergissing draai je terug met Ongedaan maken, of door nog eens op het rondje te tikken: een afgevinkte taak blijft tot de volgende dag bij Aan de beurt staan. Bij Klaar vind je hem altijd terug. Van de kaart en uit Alle taken verdwijnt hij meteen. Op de pagina van een item heet de knop Toch niet klaar.
 - **Nieuwe gedachte**: tik op de plus, of op een toetsenbord op `n`. De tekst komt in het veld `postvak` van je `brein.json`. Claude, of jijzelf, deelt hem daarna in. Met Weghalen trek je hem terug.
 - **Aanvullen**: op de pagina van een item zet je er tekst bij. Die staat meteen bij de notities. Moet Claude er iets mee doen, zet dan de schakelaar eronder aan; de tekst gaat dan via het postvak. Begint een zin met Herinner me of Claude, dan gaat die schakelaar vanzelf aan.
 
@@ -70,7 +70,7 @@ Taken en beslissingen staan in de tak `te-doen`. Dit tabblad toont niet alles te
 - **Aanvulling**: daarna komen andere taken erbij, tot 4 punten samen. Een kleine taak kost 1 punt, een middelgrote 2 en een grote 4. Bij zware taken zie je er dus minder. Een taak die je afvinkt, telt tot maandag mee. Er schuift dan niets nieuws aan en de week is af te krijgen.
 - **Weer even bekijken**: elke dag één idee of gedachte. Zie hieronder.
 
-Bij **Alle taken** staat de hele lijst, op volgorde van urgentie en belang. Afgeronde taken staan bij **Klaar**, net als ideeën en gedachten die klaar zijn.
+Bij **Alle taken** staan alle open taken, op volgorde van urgentie en belang. Afgeronde taken staan bij **Klaar**, net als ideeën en gedachten die klaar zijn.
 
 ## Weer even bekijken
 

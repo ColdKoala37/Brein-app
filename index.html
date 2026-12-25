@@ -546,7 +546,7 @@ ol:first-of-type > .stp:first-child{border-top:0}
 
 <script>
 {
-const VERSIE = '2026.12.25.2';
+const VERSIE = '2026.12.25.3';
 const $ = (id) => document.getElementById(id);
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const PALET = ['#FF8A4C', '#FFD447', '#5EE6F5', '#B18CFF', '#7CF29A', '#FF5C8A'];
@@ -894,7 +894,7 @@ const afgerondeItems = () => items.filter((it) => it.status === 'klaar' && !isPr
 const haastig = (it) => (!!it.deadline && dagenTot(it.deadline) <= WEEK) || herinnerd(it);
 const plekNu = (it) => (haastig(it) ? Math.min(plekVan(it), 1) : plekVan(it));
 const opPlek = (a, b) => plekNu(a) - plekNu(b) || opDeadline(a, b);
-/* Wat je vandaag op Klaar zette, of wat nog niet verstuurd is. Dat blijft tot morgen op zijn plek staan,
+/* Wat je vandaag op Klaar zette, of wat nog niet verstuurd is. Dat blijft tot morgen op zijn plek staan, behalve bij Alle taken,
    ook als je Stil en klaar verbergen aan hebt, zodat je een vergissing daar kunt terugdraaien. */
 function pasAfgerond() {
   const o = {};
@@ -1022,7 +1022,7 @@ function bekijkKaart(it, label) {
 const sindsLabel = (it) => soortNaam(it) + (it.sinds ? ', ' + datum(it.sinds, true) : '');
 function nuHtml() {
   if (ui.nfilter === 'alles') {
-    const open = openTaken().concat(pasKlaar()).sort(opDeadline);
+    const open = openTaken().sort(opDeadline);
     if (!open.length) return leeg('Geen open taken.');
     return Object.keys(MATRIX).concat('').map((m) => {
       const r = open.filter((it) => it.matrix === m);

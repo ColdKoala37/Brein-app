@@ -45,6 +45,7 @@ GitHub draait ze vanzelf bij elke nieuwe versie; zie het tabblad Actions van de 
 | `test_knop_zoek_nu` | De knop Zoek nu: nieuwste versie, geen verbinding en een nieuwe versie laden |
 | `test_klaar_op_de_kaart_en_ongedaan` | Klaar, ongedaan maken en weer openzetten; alleen dat item verandert |
 | `test_afgevinkt_blijft_tot_morgen_staan` | Een afgevinkte taak blijft die dag op zijn plek, ook met Stil en klaar verbergen aan |
+| `test_klare_taak_niet_bij_alle_taken` | Een afgevinkte taak gaat meteen weg bij Alle taken en is terug te zetten bij Klaar en bij Nu |
 | `test_week_is_af_te_krijgen` | Wat je afvinkt telt tot maandag mee, dus er schuift niets nieuws aan |
 | `test_oude_wachtrij_gaat_mee` | Wat in de vorige versie nog niet verstuurd was, gaat alsnog mee |
 | `test_elke_dag_een_gedachte` | Weer even bekijken: de volgorde, de vier antwoorden en de rust erna |

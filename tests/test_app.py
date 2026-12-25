@@ -923,11 +923,10 @@ def test_afgevinkt_blijft_tot_morgen_staan(maak, server):
     pg.click('[data-klaar="haast"]')
     wacht(pg, 400)
     assert item(gh, 'haast')['status'] == 'klaar'
-    # Na opnieuw openen, bij Alle taken en zonder de knop onderin zet je hem op dezelfde plek terug
+    # Na opnieuw openen en zonder de knop onderin zet je hem op dezelfde plek terug
     pg.reload()
     wacht(pg)
     assert 'Tik nog eens om terug te zetten' in pg.text_content('#l-body') and 'Al gedaan' not in pg.text_content('#l-body')
-    pg.click('#l-rij .chip[data-w="alles"]')
     assert pg.get_attribute('[data-klaar="haast"]', 'aria-pressed') == 'true'
     pg.click('[data-klaar="haast"]')
     wacht(pg, 400)
@@ -942,6 +941,38 @@ def test_afgevinkt_blijft_tot_morgen_staan(maak, server):
     # De volgende dag is hij weg
     naar(pg, '2026-12-26')
     assert item(gh, 'haast')['status'] == 'klaar' and 'Haast' not in tekst(pg, '#l-body .titel')
+
+
+def test_klare_taak_niet_bij_alle_taken(maak, server):
+    gh = NepGitHub(kopie())
+    pg = eigen(maak, server, 'nu', gh)
+    kies = lambda w: (pg.click('#l-rij .chip[data-w="%s"]' % w), wacht(pg, 200))
+    kies('alles')
+    voor = tekst(pg, '#l-body .titel')
+    assert 'Al gedaan' not in voor and {'Haast', 'Grote klus'} <= set(voor)
+    # Afvinken haalt de taak daar meteen weg, en Ongedaan maken zet hem terug
+    pg.click('[data-klaar="haast"]')
+    wacht(pg, 400)
+    zonder = [t for t in voor if t != 'Haast']
+    assert item(gh, 'haast')['status'] == 'klaar' and tekst(pg, '#l-body .titel') == zonder
+    assert 'Alle taken %d' % len(zonder) in tekst(pg, '#l-rij .chip')
+    pg.click('#toast button')
+    wacht(pg, 400)
+    assert 'status' not in item(gh, 'haast') and tekst(pg, '#l-body .titel') == voor
+    # Terugzetten kan bij Klaar, en die dag ook bij Nu, zelfs als de taak daar niet stond
+    for w in ['klaar', 'nu']:
+        kies('nu')
+        assert 'Grote klus' not in tekst(pg, '#l-body .titel')
+        kies('alles')
+        pg.click('[data-klaar="groot"]')
+        wacht(pg, 400)
+        assert 'Grote klus' not in tekst(pg, '#l-body .titel')
+        kies(w)
+        pg.click('[data-klaar="groot"][aria-pressed="true"]')
+        wacht(pg, 400)
+        assert 'status' not in item(gh, 'groot'), w
+        kies('alles')
+        assert tekst(pg, '#l-body .titel') == voor, w
 
 
 def test_klare_taak_niet_op_de_kaart(maak, server):
